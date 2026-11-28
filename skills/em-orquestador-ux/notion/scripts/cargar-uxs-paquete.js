@@ -44,10 +44,10 @@ const scr = unicos(s4.split("\n").map((l) => (/^\| (SCR-\d+) \|/.exec(l) || [])[
 const preg = unicos(s5.split("\n").map((l) => (/^\| ((?:UXR|FLW|SCR)-\d+-Q\d+) \|/.exec(l) || [])[1]).filter(Boolean));
 // Veredictos: se transcriben de la tabla «6. Preparación por consumidor»
 const veredicto = (consumidor) => (new RegExp("\\| " + consumidor + " \\| \\**(READY|CONDITIONAL|NOT READY)").exec(sec(6)) || [])[1] || null;
-// El veredicto de la exploración visual (Claude Design) queda en el cuerpo de la UXS. La propiedad de la base se llama hoy «Veredicto Stitch» y NO se usa para ese veredicto
+// El veredicto de la exploración en baja fidelidad (antes «Claude Design (exploración visual)») queda en el cuerpo de la UXS. La propiedad de la base se llama hoy «Veredicto Stitch» y NO se usa para ese veredicto
 // (quedaría mal etiquetado). Si algún día existe una propiedad propia, definir NOTION_PROP_DISENO con su nombre.
 const PROP_DISENO = process.env.NOTION_PROP_DISENO || null;
-const vDiseno = veredicto("Claude Design \\(exploración visual\\)"), vQA = veredicto("QA");
+const vDiseno = veredicto("(?:Claude Design \\(exploración visual\\)|Exploración en baja fidelidad \\(fase 4, antes de la UXS\\))"), vQA = veredicto("QA");
 const fechaEsp = (/^\s+at:\s*"(\d{4}-\d{2}-\d{2})/m.exec(txt) || [, hoy])[1];
 
 const meta = {

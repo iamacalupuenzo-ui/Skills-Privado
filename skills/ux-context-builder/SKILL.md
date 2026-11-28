@@ -1,96 +1,75 @@
 ---
 name: ux-context-builder
-description: >
-  Arma la UXS (UX Design Specification, el «UX Context Pack») de un paquete DSP-NNN desde los artefactos reales del KB:
-  indexa sus UXR, flujos, pantallas y decisiones, calcula con evidencia el veredicto por consumidor (Claude Design, Stitch,
-  Figma, Desarrollo, QA), lista las preguntas abiertas con su responsable y deja la validación humana pendiente. Úsalo cuando
-  pidan «arma la UXS», «consolida el paquete», «el UX context pack», «cierra el paquete de diseño», cuando `audit_ux.py` avise
-  PAQUETE_SIN_UXS o UXS_NO_INDEXA, o cuando el hook de la UXS frene el push de una rama `ux/*`. No redacta UXR, flujos ni
-  pantallas (usa ux-requirements-analyzer, user-flow-designer y ui-spec-writer), no explora diseño (usa ux-design-explorer)
-  ni aprueba nada: la UXS nace en draft.
+description: Arma y mantiene la UXS (Especificación UX, el «UX Context Pack») de un paquete DSP-NNN desde los artefactos reales de la KB de Comsatel. Indexa sus UXR, flujos, pantallas, exploración y decisiones; calcula con evidencia el veredicto por consumidor (exploración, Desarrollo, QA, Stitch, Figma); lista las preguntas abiertas con su responsable y deja la validación humana pendiente. Es el cierre del diseño de un paquete y va después de la exploración, porque la agrupa. Úsalo cuando pidan «arma la UXS», «consolida el paquete», «el UX context pack», «cierra el paquete de diseño», «actualiza la UXS», cuando `audit_ux.py` avise PAQUETE_SIN_UXS o UXS_NO_INDEXA, o cuando el hook de la UXS frene el push de una rama `ux/*`. No redacta UXR, flujos ni pantallas (usa ux-requirements-analyzer, user-flow-designer y ui-spec-writer), no explora (usa ux-design-explorer) ni aprueba nada: la UXS nace en draft.
 metadata:
-  version: "1.2.0"
+  version: "2.0.0"
+  origen: "Nació en el catálogo de Ilver; adaptado a la KB de Comsatel el 2026-11-28"
 ---
 
-# ux-context-builder
+# Constructor de la UXS
 
-Es el especialista de `em-orquestador-ux` que **cierra un paquete de diseño**. Los demás skills producen artefactos sueltos
-(UXR, flujos, pantallas); este los consolida en una UXS que es lo que leen Claude Design, QA y Desarrollo. Hace lo mismo que
-`af-requirement-context-builder` en requisitos y `architecture-context-builder` en arquitectura, pero para UX.
+Consolida un paquete de diseño en una UXS que leen Desarrollo, QA y quien continúe el paquete: qué
+artefactos hay, qué falta, quién responde cada pregunta y si cada consumidor puede avanzar. Es la
+fase 4b de `em-orquestador-ux` (compuerta GU) y el último eslabón del orden de propagación.
 
-**Lo que haces:** reunir lo que el paquete ya tiene, medirlo con las herramientas (validador y auditoría), redactar la UXS con lo que
-la evidencia permite afirmar y dejar a la vista lo que falta.
-**Lo que NO haces:** inventar lo que no está en los artefactos, producir los artefactos que faltan, aprobar, ni subir la rama.
+## Verificación de arranque
 
-## Cuándo se necesita (gatilladores)
+1. Ciclo de retroalimentación (B1): informe de inicio de otro agente antes de armar.
+2. La KB se lee de `origin/develop`; se escribe en un worktree `ux/<slug>`.
+3. El paquete tiene scope pack y artefactos con la etiqueta `dsp-NNN`; las SCR pasan la compuerta G3.
+4. La exploración (IB) va antes: si falta, la UXS lo dice como hallazgo Mayor; no se arma en su lugar (B3).
 
-| Señal | Qué hacer |
+## Modos
+
+| Modo | Señales | Leer |
+|---|---|---|
+| `CREAR` | Paquete sin UXS; PAQUETE_SIN_UXS; el hook frenó el push | `references/anatomia-de-la-uxs.md` y `references/criterios-de-veredicto.md` |
+| `ACTUALIZAR` | Cambió un artefacto del paquete; UXS_NO_INDEXA; lo construido difiere | `references/actualizar-sin-perder.md` |
+| `REVISAR` | «¿Está lista la UXS?», «¿qué falta para cerrar el paquete?» | `references/criterios-de-veredicto.md` |
+
+Declarar el modo y el paquete en la primera línea.
+
+## Guías por paso
+
+| Cuándo | Leer |
 |---|---|
-| Un paquete DSP-NNN ya tiene pantallas especificadas y ninguna UXS lo indexa | Armar la UXS (este skill) |
-| `audit_ux.py` avisa `PAQUETE_SIN_UXS` o `UXS_NO_INDEXA` | Armarla o regenerarla (`--actualizar`) |
-| El hook de la UXS frenó el push de una rama `ux/*` | Armarla, commitearla en esa rama y volver a subir |
-| Cambiaron artefactos del paquete (nuevas pantallas, preguntas cerradas, decisiones) | Regenerarla con `--actualizar` |
-| El paquete se construyó directo en front end sin pasar por Claude Design | Armarla igual: es el cierre de la vía directa |
-| Se pide el «UX Context Pack» para `ux-design-explorer` | Es esta UXS |
+| Al armar o revisar las secciones | `references/anatomia-de-la-uxs.md` |
+| Al decidir o comprobar un veredicto | `references/criterios-de-veredicto.md` |
+| Si la UXS ya existe | `references/actualizar-sin-perder.md` |
+| Antes de escribir en la KB | `references/reglas.md` |
 
-## GUARD — verificar contexto
-
-1. Estás en un worktree de la knowledge-base (`design/` y `requirements/`). Si trabajas escribiendo archivos, la rama es `ux/<slug>`.
-2. El paquete existe: tiene scope pack en `requirements/scope-packs/` y artefactos con la etiqueta `dsp-NNN` en su frontmatter.
-3. Usar la fuente fresca comprobada por el ciclo canónico (B8); no asumir el estado de una conversación anterior.
+Plantilla en `templates/UXS.plantilla.md`; ejemplo resuelto en `examples/UXS-007-resumido.md`.
 
 ## Cómo se arma
 
+```bash
+python scripts/build_uxs.py <kb> --paquete DSP-NNN --dry-run                       # en seco: conteos y veredictos
+python scripts/build_uxs.py <kb> --paquete DSP-NNN --construido "<qué y dónde>" --responsable "<rol>"
+python scripts/build_uxs.py <kb> --paquete DSP-NNN --actualizar --salida <tmp>      # regenerar para fusionar
+python scripts/validar_uxs.py <kb>/design/specs/UXS-NNN-*.md                       # forma
+python <em-orquestador-ux>/scripts/audit_ux.py <kb> --exigir-uxs --paquetes DSP-NNN
 ```
-python "${CLAUDE_SKILL_DIR}/scripts/build_uxs.py" <knowledge-base> --paquete DSP-005 \
-  --construido "SCR-075 a SCR-079 construidos en microui-bo-tenants (rama X, MR !N)" \
-  --responsable "<rol que valida>" [--corte "..."] [--modulo "..."] [--a-posteriori] [--dry-run]
-```
 
-1. **Primero en seco** (`--dry-run`): muestra paquete, número, conteos, preflight y veredictos sin escribir nada.
-2. **Pasa por parámetro lo que el script no puede saber:** qué está construido y dónde (`--construido`), quién valida (`--responsable`),
-   el corte de la entrega. Si no lo sabes, no lo inventes: queda «sin información» y se pregunta a quien sabe.
-3. **Escribe** `design/specs/UXS-NNN-<slug>.md`, agrega su fila a `index.md` y su entrada a `changelog.md` (`--sin-indice` lo omite).
-4. **Verifica**: `python "${CLAUDE_SKILL_DIR}/../em-orquestador-ux/scripts/audit_ux.py" <kb> --exigir-uxs --paquetes DSP-005` debe dejar de marcar el paquete.
-5. **Revisa lo redactado** contra `references/criterios-de-veredicto.md`: cada veredicto necesita su razón; las preguntas abiertas, su responsable.
-6. **Detente para la revisión humana.** No subas la rama ni abras el MR sin confirmación (ver B6).
+Lo que el script no puede saber (qué está construido y dónde, quién valida) lo dice una persona;
+sin ese dato queda «sin información» (B4). `--actualizar` nunca sobrescribe la UXS de la KB.
 
-Si el paquete ya tiene UXS, el script se bloquea; `--actualizar` la regenera conservando su número y su archivo.
+## Reglas de bloqueo
 
-## Qué contiene la UXS que arma
+Detalle, excusas comunes y señales de alerta en `references/reglas.md`.
 
-Las ocho secciones de la plantilla de `em-orquestador-ux`: alcance y escenario, artefactos del conjunto, resultado de la auditoría con hallazgos
-(Q-UXS-n), matriz de trazabilidad por pantalla, preguntas abiertas y decisiones humanas, preparación por consumidor, registro de orquestación y
-validación humana. Es el formato que lee el cargador de Notion del orquestador (base «Especificaciones UX»).
+- **B1 — Ciclo de retroalimentación obligatorio.** Inicio y cierre según el [protocolo](https://github.com/iamacalupuenzo-ui/Skills-Privado/blob/main/skills/em-orquestador-ux/references/ciclo-retroalimentacion.md) de `em-orquestador-ux`.
+- **B2** — Sin pantallas del paquete no hay UXS; no se rellena con UXR sueltos.
+- **B3** — La exploración va antes; si falta o no tiene capturas, la UXS lo muestra, no lo tapa.
+- **B4** — No se inventa: lo construido, el responsable y el corte los dice una persona.
+- **B5** — Una UXS por paquete; actualizar fusiona por sección y conserva lo curado.
+- **B6** — Nace en `draft` con la validación humana pendiente; nunca `approved` ni `verified`.
+- **B7** — Los artefactos sin etiqueta `dsp-NNN` no se adivinan; se pide etiquetarlos.
+- **B8** — Cada veredicto lleva su razón; un CONDITIONAL dice qué pregunta, quién responde y qué se pospone.
+- **B9** — No se esconde un hallazgo para mejorar un veredicto.
+- **B10** — Armar no autoriza subir: push y MR en la KB siguen las reglas de GitLab de Comsatel.
 
-## Referencias disponibles
+## Cierre
 
-- `references/criterios-de-veredicto.md` — cómo se decide READY / CONDITIONAL / NOT READY por consumidor y qué hace cada hallazgo. **Leer antes de revisar lo generado.**
-
-## Comportamientos bloqueantes
-
-- **B8 — Ciclo de retroalimentación obligatorio.** Al inicio y al cierre de cada desarrollo, mejora, análisis o definición, invocar a `em-orquestador-ux` y leer su [protocolo canónico](https://github.com/iamacalupuenzo-ui/Skills-Privado/blob/main/skills/em-orquestador-ux/references/ciclo-retroalimentacion.md) (resolver primero la versión local de ese skill o la fuente central). Sin informe de un agente de verificación previa distinto de quien construye, no empezar; sin sincronización comprobada, no declarar terminado. El orquestador conserva los formatos y dueños de artefactos; si falta el protocolo, detenerse y reportarlo.
-- **B1 — Sin pantallas no hay UXS.** Un paquete sin SCR con su etiqueta `dsp-NNN` no se consolida: el script se detiene y dice qué producir antes. No se rellena con UXR sueltos.
-- **B2 — No se inventa lo que no está en los artefactos.** Lo construido, quién decide y el corte de la entrega los dice una persona; sin ese dato queda «sin información». Los veredictos salen de la evidencia, no de la impresión.
-- **B3 — Una UXS existente no se pisa.** Regenerar exige `--actualizar` y conserva número y archivo; nunca se crea una segunda UXS para el mismo paquete.
-- **B4 — La UXS nace en `draft` y con la validación humana pendiente.** Nunca `verified` ni `approved`: aprobar es de una persona con nombre y rol.
-- **B5 — Los artefactos sin etiqueta de paquete no se adivinan.** Si faltan las etiquetas `dsp-NNN`, se avisa y se pide etiquetarlos; el script no asigna un paquete por semejanza de historias (las historias se comparten entre paquetes).
-- **B6 — Armar la UXS no autoriza subirla.** Commitear en la rama de diseño es del skill; subir la rama, abrir el MR y cargar Notion son acciones separadas que piden confirmación.
-- **B7 — No se esconde un hallazgo para que el veredicto quede mejor.** Si el preflight está BLOCKED, si hay preguntas bloqueantes o decisiones en borrador, la UXS lo dice.
-
-## Racionalizaciones comunes
-
-| Excusa | Realidad |
-|---|---|
-| «Es solo un artefacto o una revisión; sincronizo después» | Invocar al orquestador conserva su autoridad y exige las dos compuertas también en encargos directos (B8). |
-| «Ya lo construimos y funciona, la UXS sobra» | La UXS es lo que lee Claude Design, QA y quien continúe el paquete; la vía directa también se cierra con ella (B1 y gatillador). |
-| «Los UXR y flujos ya dicen todo» | Sin matriz por pantalla ni veredicto por consumidor nadie sabe qué falta ni quién responde. |
-| «Pongo CONDITIONAL y listo» | Un CONDITIONAL sin la pregunta, el responsable y lo pospuesto no sirve (B7). |
-| «Armo la UXS a mano, es más rápido» | Un archivo a mano no pasa la auditoría ni el cargador de Notion; usa el script y edita después. |
-| «Lo construido lo sé yo, no hace falta preguntar» | Pregúntalo: la UXS afirma estados de construcción que otros leerán (B2). |
-
-## Formato de respuesta
-
-- Declarar el paquete y el modo (en seco o escritura) en la primera línea.
-- Cerrar con: archivo creado, conteos, veredictos por consumidor, hallazgos abiertos (Q-UXS), resultado de la auditoría, y lo que queda por decidir y quién lo decide.
-- Español, conciso. Lo no verificado se dice como tal.
+Paquete y modo; UXS creada o actualizada con su ruta; conteos; veredictos por consumidor con su
+razón; hallazgos abiertos (Q-UXS); resultado de `validar_uxs.py` y de `audit_ux.py --exigir-uxs`;
+qué decide quién. Siguiente: `accessibility-reviewer` sobre lo construido o `ux-development-handoff`.

@@ -16,7 +16,8 @@ Opciones:
     --fecha AAAA-MM-DDTHH:MM:SS-05:00   Marca de generación (por defecto, ahora).
     --salida DIR            Escribe aquí en vez de en design/specs (no toca index.md ni changelog.md).
     --sin-indice            No actualiza index.md ni changelog.md.
-    --actualizar            Permite sobrescribir una UXS que ya cubre el paquete (conserva su número).
+    --actualizar            Regenera una UXS que ya cubre el paquete (conserva su número). Exige --salida: nunca
+                            sobrescribe la UXS de la KB; el resultado se fusiona por sección.
     --dry-run               Imprime el resumen JSON y no escribe nada.
 
 No inventa: todo sale del frontmatter y de las tablas de preguntas de los artefactos, de los DTM y del preflight del
@@ -123,12 +124,13 @@ def juntar(kb, paquete):
                 scr.append({"id": str(s["id"]), "rel": rel, "flow": str(s.get("flow", "")), "reqs": [str(x) for x in listify(s.get("requirements"))],
                             "estados": len(estados), "completo": all(s.get(k) for k in ("flow", "requirements", "required_states", "a11y_requirements"))})
     ids_paquete = {x["id"] for x in uxr} | {x["id"] for x in flw} | {x["id"] for x in scr}
-    for p in md(design / "decisiones", "DEC-*.md"):
+    carpetas_dec = [design / "decisiones", kb / "decisions" / "ux-ui" / "decisiones"]
+    for p in [x for c in carpetas_dec for x in md(c, "DEC-*.md")]:
         fm = frontmatter(p)
         texto = read(p)
         menciona = paquete in texto and any(i in texto for i in ids_paquete)
         if etiqueta_paquete(fm, paquete) or menciona:
-            dec.append({"id": str(fm.get("id") or "-".join(p.name.split("-")[:2])), "rel": f"design/decisiones/{p.name}", "estado": str(fm.get("status", ""))})
+            dec.append({"id": str(fm.get("id") or "-".join(p.name.split("-")[:2])), "rel": p.relative_to(kb).as_posix(), "estado": str(fm.get("status", ""))})
     dtm = {}
     for p in md(design / "traceability", "DTM-*.md"):
         for e in listify(frontmatter(p).get("traceability")):
@@ -138,15 +140,20 @@ def juntar(kb, paquete):
 
 
 def intent_briefs(design, flujos):
-    """(todos los IB, los que mencionan algún flujo del paquete)."""
-    todos, cubren = [], []
+    """(todos los IB, los que mencionan algún flujo del paquete, estado y capturas de cada uno)."""
+    todos, cubren, info = [], [], {}
+    kb = design.parent
     for p in md(design / "explorations", "IB-*.md"):
         ib = "-".join(p.name.split("-")[:2])
         todos.append(ib)
         t = read(p)
         if any(re.search(rf"\b{re.escape(f)}\b", t) for f in flujos):
             cubren.append(ib)
-    return sorted(todos), sorted(cubren)
+            fm = frontmatter(p)
+            capturas = [str(c) for c in listify(fm.get("captures"))]
+            info[ib] = {"estado": str(fm.get("status", "")),
+                        "capturas": bool(capturas) and all((kb / c).is_file() for c in capturas)}
+    return sorted(todos), sorted(cubren), info
 
 
 def preflight(kb, paquete, pantallas):
@@ -234,6 +241,9 @@ def construir(kb, paquete, a):
     numero = a.numero
     if existentes and not a.actualizar:
         raise SystemExit(f"BLOQUEADO: {paquete} ya tiene UXS ({', '.join(p.name for p in existentes)}). Usa --actualizar para regenerarla.")
+    if existentes and a.actualizar and not a.salida:
+        raise SystemExit(f"BLOQUEADO: --actualizar no sobrescribe {existentes[0].name}: la UXS tiene contenido curado (hallazgos, registro, validación). "
+                         "Genera con --salida <carpeta> y fusiona por sección (references/actualizar-sin-perder.md).")
     if existentes and a.actualizar and not numero:
         numero = "-".join(existentes[0].name.split("-")[:2])
     numero = numero or siguiente_numero(design / "specs")
@@ -256,7 +266,10 @@ def construir(kb, paquete, a):
     for f in pf.get("findings", []):
         codigos[f["code"]] = codigos.get(f["code"], 0) + 1
     pf_texto = f"**{pf.get('status', 'sin resultado')}**" + (" (" + ", ".join(f"{c} ×{n}" for c, n in codigos.items()) + ")" if codigos else "")
-    ib_todos, ib_cubren = intent_briefs(design, [x["id"] for x in d["flw"]])
+    ib_todos, ib_cubren, ib_info = intent_briefs(design, [x["id"] for x in d["flw"]])
+    ib_sin_capturas = [i for i in ib_cubren if not ib_info[i]["capturas"]]
+    ib_pendientes = [i for i in ib_cubren if ib_info[i]["estado"] not in ("accepted", "validated")]
+    exploracion_hecha = bool(ib_cubren) and not ib_sin_capturas and not ib_pendientes
     sin_dtm = [s["id"] for s in d["scr"] if s["id"] not in d["dtm"]]
     gobernado = all(isinstance(d["dtm"].get(s["id"], {}).get("governed_design"), dict) and d["dtm"][s["id"]]["governed_design"] for s in d["scr"])
     borradores = [x for x in d["dec"] if x["estado"] != "accepted"]
@@ -275,11 +288,11 @@ def construir(kb, paquete, a):
     p("type: UX Design Specification")
     p(f'title: "{numero} — {nombre}: especificación de diseño UX/UI"')
     p(f'description: "Especificación consolidada del paquete {paquete}: {len(d["uxr"])} UX Requirements, {len(d["flw"])} {plural(len(d["flw"]), "flujo", "flujos")} y {len(d["scr"])} {plural(len(d["scr"]), "pantalla especificada", "pantallas especificadas")}; '
-      f'{"con" if ib_cubren else "sin"} exploración en Claude Design y {"con" if gobernado else "sin"} diseño gobernado registrado."')
+      f'{"con" if ib_cubren else "sin"} exploración en baja fidelidad y {"con" if gobernado else "sin"} diseño gobernado registrado."')
     p(f"tags: [ux-design-specification, {paquete.lower()}, ux-ui]")
     p("status: draft")
     p("generated:")
-    p('  by: "ux-context-builder/1.0"')
+    p('  by: "ux-context-builder/2.0"')
     p(f'  at: "{a.fecha}"')
     p("sources:")
     p(f"  - id: {paquete}")
@@ -305,7 +318,7 @@ def construir(kb, paquete, a):
     p(f"- **Producto / iniciativa:** CL2 Flotas, {nombre} (paquete {paquete}), {a.modulo}.")
     escenario_b = ", con cambios posteriores por decisión (escenario B)" if d["dec"] else ""
     p(f"- **Escenario orquestado:** A (iniciativa nueva de diseño) hasta C (especificar pantallas){escenario_b}. "
-      f"{'Hay' if ib_cubren else 'No hay'} exploración visual en Claude Design y {'hay' if gobernado else 'no hay'} diseño gobernado: "
+      f"{'Hay' if ib_cubren else 'No hay'} exploración en baja fidelidad y {'hay' if gobernado else 'no hay'} diseño gobernado: "
       f"{'se llegó a D' if ib_cubren else 'no se llegó a D'} ni a E.")
     if scope:
         p(f"- **RQS de origen:** [{paquete}](../../requirements/scope-packs/{scope.name}).")
@@ -342,7 +355,7 @@ def construir(kb, paquete, a):
     p()
     p("## 3. Resultado de la auditoría")
     p()
-    p(f"- **Herramientas:** audit_ux.py no se ejecut? en este generador; pantallas de este paquete sin entrada en el DTM: {len(sin_dtm)} de {len(d['scr'])}. "
+    p(f"- **Herramientas:** audit_ux.py no se ejecutó en este generador; pantallas de este paquete sin entrada en el DTM: {len(sin_dtm)} de {len(d['scr'])}. "
       f"Preflight (la verificación de Stitch) sobre {len(d['scr'])} pantallas: {pf_texto}. Gate formal de producción: {gate_real['result']}.")
     p("- **Hallazgos de juicio (references/quality-criteria.md):**")
     p()
@@ -357,12 +370,14 @@ def construir(kb, paquete, a):
         p(f"| Q-UXS-{q['n']} | {texto} | {sev} | {donde} | {skill} | {estado} |")
 
     flujos = [x["id"] for x in d["flw"]]
-    if ib_cubren:
-        h("ib", f"Hay Intent Brief de estos flujos ({', '.join(ib_cubren)}); falta registrar la decisión de diseño (DD) de una persona", "Menor",
+    if ib_sin_capturas:
+        h("ib", f"{', '.join(ib_sin_capturas)} no lista sus capturas en `captures`: la compuerta G4 marca la exploración sin capturas", "Menor",
           "`design/explorations`", "`ux-design-explorer`")
-    else:
-        h("ib", f"No hay Intent Brief ni exploración en Claude Design de los flujos {rango(flujos)}: {', '.join(ib_todos[:1])} a {ib_todos[-1] if ib_todos else '—'} son de otros paquetes. "
-                "No bloquea la construcción en código, pero sí un diseño explorado y elegido por una persona", "Mayor", f"{rango(flujos)}; `design/explorations`", "`ux-design-explorer`")
+    if ib_pendientes:
+        h("ibval", f"{', '.join(ib_pendientes)} sin la validación de estructura y flujo de {resp}", "Menor", "`design/explorations`", "`ux-design-explorer`")
+    if not ib_cubren:
+        h("ib", f"No hay exploración en baja fidelidad (IB) de los flujos {rango(flujos)}. La exploración es la fase 4 y no se salta, aunque el front ya esté construido "
+                "(Enzo, 2026-11-26); la UXS la agrupa", "Mayor", f"{rango(flujos)}; `design/explorations`", "`ux-design-explorer`")
     if codigos.get("DANGLING_REFERENCE"):
         h("hu", "Las referencias `HU-NN-NN` de los SCR y flujos **no resuelven** para el validador (`DANGLING_REFERENCE`): las historias declaran `id: CL2-US-NNN` y `legacy_id: HU-NN-NN`",
           "Mayor", "Frontmatter `requirements` de los SCR y FLW de este paquete", "`ui-spec-writer` y `user-flow-designer` (citar el id canónico), o ajuste del validador a `legacy_id`")
@@ -420,8 +435,9 @@ def construir(kb, paquete, a):
         p("| — | Ninguna pregunta abierta | — | — | — | — |")
     for x in borradores:
         p(f"| {x['id']} | Confirmar o corregir las decisiones del borrador | {resp} | Media | No | Cierra el registro de decisiones de este paquete |")
-    p(f"| {refs['ib']} | Decidir, flujo por flujo, cómo se gobierna el diseño: explorando en Claude Design (Intent Brief y elección entre alternativas) o pasando directo a front end y validando el prototipo al terminar de construir. "
-      f"El gate admite Claude Design o prototipo con una DD humana de la versión exacta y evidencia comprobada; resultado de producción: {gate_real['result']} | {resp} | Media | Claude Design | Diseño gobernado y el handoff formal |")
+    if not exploracion_hecha:
+        clave = refs.get("ib") or refs.get("ibval")
+        p(f"| {clave} | {'Hacer la exploración en baja fidelidad de los flujos del paquete' if not ib_cubren else 'Completar la exploración: capturas en `captures` y validación de estructura y flujo'} | {resp} | Media | No | La compuerta G4 y el cierre del paquete |")
     if "hu" in refs:
         p(f"| {refs['hu']} | Elegir cómo se resuelve el id canónico de las historias (citar `CL2-US-NNN` o ajustar el validador a `legacy_id`) | {resp} y quien mantiene el validador | Media | El preflight de todos los paquetes y la entrada de Claude Design | Que el preflight deje de dar `FAILED` |")
     p()
@@ -432,14 +448,14 @@ def construir(kb, paquete, a):
     incompletas = [s["id"] for s in d["scr"] if not s["completo"]]
     if incompletas:
         cd, cd_razon = "NOT READY", f"Faltan campos obligatorios en {', '.join(incompletas[:6])}{'…' if len(incompletas) > 6 else ''} (flow, requirements, required_states o a11y_requirements)."
-    elif abiertas:
-        cd, cd_razon = "CONDITIONAL", ("Los SCR tienen `flow`, `requirements`, `required_states`, `responsive`, `a11y_requirements`, componentes y tokens, el Design System está identificado "
-                                         f"y {'ninguna pregunta abierta bloquea el diseño' if not bloqueantes else 'hay preguntas que bloquean parte del diseño'}. Quedan {n} {plural(n, 'pregunta abierta', 'preguntas abiertas')} (Sección 5), "
-                                         f"que pueden cambiar textos o condiciones{', y ' + refs['hu'] if 'hu' in refs else ''}. Falta el Intent Brief, que redacta el propio skill. "
-                                         "Si se avanza, se pospone: los textos finales y lo que dependa de las respuestas de otro rol")
+    elif exploracion_hecha:
+        cd, cd_razon = "READY", f"La exploración en baja fidelidad ({', '.join(ib_cubren)}) recorrió los flujos del paquete, tiene sus capturas y la validación de {resp}."
+    elif ib_cubren:
+        cd, cd_razon = "CONDITIONAL", (f"Hay exploración ({', '.join(ib_cubren)})" + (f"; faltan las capturas en `captures` de {', '.join(ib_sin_capturas)}" if ib_sin_capturas else "")
+                                         + (f"; falta la validación de {', '.join(ib_pendientes)}" if ib_pendientes else "") + ".")
     else:
-        cd, cd_razon = "READY", "Los SCR están completos, el Design System está identificado y no hay preguntas abiertas. Falta el Intent Brief, que redacta el propio skill."
-    p(f"| Claude Design (exploración visual) | **{cd}** | {cd_razon} | `ux-design-explorer` |")
+        cd, cd_razon = "NOT READY", "Las SCR están completas, pero falta la exploración en baja fidelidad (fase 4), que no se salta."
+    p(f"| Exploración en baja fidelidad (fase 4, antes de la UXS) | **{cd}** | {cd_razon} | `ux-design-explorer` |")
     if a.stitch == "usado":
         sv = "READY" if pf.get("status") == "READY" else "NOT READY"
         p(f"| Stitch | **{sv}** | Preflight: {pf_texto} | `stitch-ui-generator` |")
@@ -461,7 +477,7 @@ def construir(kb, paquete, a):
     else:
         dev = "**CONDITIONAL** (prototipo en código, que gobierna el diseño y se valida al terminar de construir); **NOT READY** para el gate formal `DESIGN_READY_FOR_DEV`"
         dev_razon = ("La vía directa (SCR, Design System y decisiones) es viable porque " + ("ninguna pregunta abierta bloquea una pantalla" if not bloqueantes else "las preguntas bloqueantes afectan solo al backend, no a la pantalla")
-                     + f" y la accesibilidad se apoya en los componentes del Design System. {construido} Gate formal de producción: {gate_real['result']}; registrar la DD y evidencia exacta no sustituye ejecutar y aprobar el gate. "
+                     + f" y la accesibilidad se apoya en los componentes del Design System. {construido} Gate formal de producción: {gate_real['result']}; registrar la decisión (DEC) y la evidencia exacta no sustituye ejecutar y aprobar el gate. "
                        "Queda pospuesto: la validación del prototipo al terminar de construir, los textos provisionales y lo que respondan Arquitectura, el PO y Seguridad")
     p(f"| Desarrollo | {dev} | {dev_razon} | construcción directa; `ux-development-handoff` si se registra el diseño gobernado |")
     total_estados = sum(s["estados"] for s in d["scr"])
@@ -470,27 +486,28 @@ def construir(kb, paquete, a):
       f"Los casos de accesibilidad se derivan del contrato de cada componente del Design System; lo propio de cada pantalla se verifica al validar lo construido ({refs['a11y']}). "
       f"{'Los textos son provisionales mientras haya preguntas abiertas' if abiertas else 'No hay preguntas abiertas'} | `test-case-generator` |")
     p()
-    p("Si se avanza igual en un CONDITIONAL, queda pospuesto: para Claude Design y para la construcción directa, los textos finales y lo que respondan los demás roles; para QA, los casos de accesibilidad.")
+    p("Si se avanza igual en un CONDITIONAL, queda pospuesto: para la construcción directa, los textos finales y lo que respondan los demás roles; para QA, los casos de accesibilidad.")
     p()
     p("## 7. Registro de orquestación")
     p()
     p("| Pasada | Skill | Artefactos creados o actualizados | Resultado de su verificación |")
     p("|---|---|---|---|")
-    p(f"| 1 | `ux-requirements-analyzer`, `user-flow-designer`, `ui-spec-writer` | {rango([x['id'] for x in d['uxr']]) if d['uxr'] else '—'}; {rango(flujos)}; {rango([s['id'] for s in d['scr']])} | Sin pasar por la consolidación; audit_ux.py no se ejecut? en este generador; consultar su informe |")
+    p(f"| 1 | `ux-requirements-analyzer`, `user-flow-designer`, `ui-spec-writer` | {rango([x['id'] for x in d['uxr']]) if d['uxr'] else '—'}; {rango(flujos)}; {rango([s['id'] for s in d['scr']])} | Sin pasar por la consolidación; audit_ux.py no se ejecutó en este generador; consultar su informe |")
     p(f"| 2 | `ux-context-builder` | {numero} | Preflight: {pf_texto}; gate formal: {gate_real['result']} |")
     p()
-    p("**Aislamiento:** rama `ux/<slug>` en un worktree propio. **Efectos externos:** ninguno (no se creó ningún proyecto Stitch, no se usó Claude Design ni se tocó Figma).")
+    p("**Aislamiento:** rama `ux/<slug>` en un worktree propio. **Efectos externos:** ninguno de este generador (no crea proyectos Stitch ni toca Figma).")
     p()
     p("## 8. Validación humana")
     p()
     p("- **Estado:** Pendiente")
     p(f"- **Responsable:** {resp}")
     p("- **Fecha:** —")
-    p(f"- **Decisión humana requerida:** confirmar que esta consolidación refleja el estado del paquete {paquete}, y decidir sobre {refs['ib']} (explorar en Claude Design o pasar directo a front end)"
-      + (f" y {refs['hu']}" if "hu" in refs else "") + ".")
+    pendientes_val = [refs[k] for k in ("ib", "ibval", "hu") if k in refs]
+    p(f"- **Decisión humana requerida:** confirmar que esta consolidación refleja el estado del paquete {paquete}"
+      + (f" y resolver {', '.join(pendientes_val)}" if pendientes_val else "") + ".")
     p()
     resumen = {"paquete": paquete, "numero": numero, "nombre": nombre, "archivo": f"design/specs/{numero}-{slug}.md", "uxr": len(d["uxr"]), "flw": len(d["flw"]), "scr": len(d["scr"]),
-               "preguntas_abiertas": n, "preflight": pf.get("status"), "veredictos": {"claude_design": cd, "stitch": "NOT READY", "figma": fv, "qa": qa},
+               "preguntas_abiertas": n, "preflight": pf.get("status"), "veredictos": {"exploracion": cd, "stitch": "NOT READY", "figma": fv, "qa": qa},
                "actualiza": bool(existentes)}
     return "\n".join(L), resumen
 
@@ -507,7 +524,7 @@ def actualizar_indice(kb, resumen, nombre, fecha, eol):
     if idx.exists():
         t = read(idx).replace("\r\n", "\n")
         fila = (f"| {resumen['numero']} | [UXS de {resumen['paquete']}: {nombre}]({resumen['archivo']}) | UX Design Specification | draft · {resumen['uxr']} UXR, {resumen['flw']} {plural(resumen['flw'], 'flujo', 'flujos')}, "
-                f"{resumen['scr']} {plural(resumen['scr'], 'pantalla', 'pantallas')}; Claude Design {resumen['veredictos']['claude_design']}, Stitch y Figma NOT READY, QA {resumen['veredictos']['qa']} |")
+                f"{resumen['scr']} {plural(resumen['scr'], 'pantalla', 'pantallas')}; exploración {resumen['veredictos']['exploracion']}, Stitch y Figma NOT READY, QA {resumen['veredictos']['qa']} |")
         if resumen["numero"] not in t:
             lineas = t.split("\n")
             ultimo = max((i for i, l in enumerate(lineas) if l.startswith("| UXS-")), default=None)

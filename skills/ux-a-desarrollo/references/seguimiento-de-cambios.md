@@ -24,6 +24,8 @@ rama de la KB, con el skill dueño del artefacto, no a mano:
 | UXR | `ux-requirements-analyzer` | `ACTUALIZAR` (o `CONTRASTAR` si es una pantalla entera); `scripts/validar_uxr.py` sin errores |
 | FLW | `user-flow-designer` | `ACTUALIZAR` (pasos, ramas y `screens`, sin renumerar IDs); `scripts/validar_flw.py` sin errores |
 | SCR | `ui-spec-writer` | `ACTUALIZAR` (estados, textos e inventario del DS con `[Construido]`, sin renumerar IDs); `scripts/validar_scr.py` sin errores |
+| IB (exploración) | `ux-design-explorer` | `ACTUALIZAR`: nota «superada por DEC-NNN» o pizarra nueva con su captura; `scripts/validar_ib.py` sin errores |
+| UXS | `ux-context-builder` | `ACTUALIZAR`, siempre al final: `build_uxs.py --actualizar --salida <tmp>` y fusión por sección; `scripts/validar_uxs.py` sin errores |
 | Desvío de la fuente | Este skill | DEC en `registro-de-decisiones.md` |
 
 **Orden de propagación (hacia atrás, Enzo, 2026-11-28).** El cambio empieza en el artefacto más
