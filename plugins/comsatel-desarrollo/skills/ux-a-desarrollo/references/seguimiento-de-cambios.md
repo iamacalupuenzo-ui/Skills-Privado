@@ -23,7 +23,7 @@ rama de la KB, con el skill dueño del artefacto, no a mano:
 |---|---|---|
 | UXR | `ux-requirements-analyzer` | `ACTUALIZAR` (o `CONTRASTAR` si es una pantalla entera); `scripts/validar_uxr.py` sin errores |
 | FLW | `user-flow-designer` | `ACTUALIZAR` (pasos, ramas y `screens`, sin renumerar IDs); `scripts/validar_flw.py` sin errores |
-| SCR | `ui-spec-writer` | Actualiza estados, componentes y criterios de la pantalla |
+| SCR | `ui-spec-writer` | `ACTUALIZAR` (estados, textos e inventario del DS con `[Construido]`, sin renumerar IDs); `scripts/validar_scr.py` sin errores |
 | Desvío de la fuente | Este skill | DEC en `registro-de-decisiones.md` |
 
 **Orden de propagación (hacia atrás, Enzo, 2026-11-28).** El cambio empieza en el artefacto más
@@ -41,8 +41,8 @@ que ya no cambia:
   «superada por DEC-NNN, AAAA-MM-DD» y se enlaza el DEC.
 - La historia (HU) nunca se edita: se le propone un comentario al analista.
 
-El paso no se da por cerrado hasta que `validar_flw.py` y `validar_uxr.py` pasan sobre los
-flujos y UXR tocados y ningún ID cambió. Si la diferencia toca negocio, permisos, datos o alcance, queda como pregunta abierta
+El paso no se da por cerrado hasta que `validar_scr.py`, `validar_flw.py` y `validar_uxr.py` pasan
+sobre las SCR, los flujos y los UXR tocados y ningún ID cambió. Si la diferencia toca negocio, permisos, datos o alcance, queda como pregunta abierta
 para el PO; lo demás lo valida y lo escribe el agente.
 
 ## 3. La documentación cambia: el aviso al iniciar la sesión
