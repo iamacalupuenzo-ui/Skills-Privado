@@ -86,7 +86,7 @@ Orden canónico (omite lo que el escenario no necesite):
 | 2 Flujos | `user-flow-designer` | Happy path, excepciones, permisos y estados; `screens` declarado |
 | 3 Especificación | `ui-spec-writer` (+ `web-atomic-component-designer` si hay librería) | `validators/cli.py preflight` sin `BLOCKED`; cada SCR con `flow`, `requirements`, `required_states`, `a11y_requirements`; investigación dentro de Pantallas con INV y DEC; `audit_ux.py --compuerta G3` sin error |
 | 3b Componentes preliminares | `ui-spec-writer` | Cada SCR con su tabla pieza → componente del Design System (existe o brecha con su código de GAPS.md) |
-| 4 Exploración en baja fidelidad (**obligatoria**, Enzo 2026-11-26) | `claude-design-orchestrator` (Claude Design, Figma, código u otra); registra el IB | Lee las SCR y su lista preliminar, no la UXS; valida estructura y flujo; brechas nuevas a la SCR y a GAPS.md (`npm run gap:report` en ui-components); capturas guardadas; `audit_ux.py --compuerta G4` sin error |
+| 4 Exploración en baja fidelidad (**obligatoria**, Enzo 2026-11-26) | `ux-design-explorer` (Claude Design, Figma, código u otra); registra el IB | Lee las SCR y su lista preliminar, no la UXS; valida estructura y flujo; brechas nuevas a la SCR y a GAPS.md (`npm run gap:report` en ui-components); capturas guardadas; `audit_ux.py --compuerta G4` sin error |
 | 4b Consolidación (**GU**): la UXS agrupa todo, exploración incluida | `ux-context-builder` | `audit_ux.py --exigir-uxs` sin `PAQUETE_SIN_UXS` para el paquete; veredicto por consumidor con su razón; preguntas abiertas con responsable; validación humana pendiente |
 | 5 Accesibilidad durante la construcción | `accessibility-reviewer`, sobre micro UI, shell y DS implementados | ARP creado y actualizado mientras se construye, con accesibilidad evaluada sobre lo implementado antes de Validado; ARP con versión evaluada, resultados y evidencia; ningún `pass` sin evaluar; `fail`/`inconclusive` visibles |
 | 6 Diseño gobernado | Claude Design (DD humano), el prototipo validado al terminar de construir, o `figma-design-validator` | Figma es opcional; código validado con Enzo, captura y ARP permite pasar G6 sin Figma. Con Figma/Stitch, `governed_design` por SCR y divergencia `none` o `resolved` |
@@ -111,7 +111,7 @@ Enruta cada hallazgo al skill que puede resolverlo y repite hasta el punto fijo 
 | SCR sin `required_states`, `responsive` o `a11y_requirements` | `ui-spec-writer` |
 | Componente repetido o no reutilizable; boundary de librería | `web-atomic-component-designer` |
 | Pantalla sin exploración o con contenido inventado por Stitch | `stitch-ui-generator` |
-| Hay que comparar alternativas o elegir entre Stitch y Figma | `claude-design-orchestrator` (el DD lo decide un humano) |
+| Hay que comparar alternativas o elegir entre Stitch y Figma | `ux-design-explorer` (el DD lo decide un humano) |
 | Referencia Figma obsoleta (`STALE_FIGMA_REFERENCE`) o sin `governed_design` | `figma-design-validator` |
 | Contraste, foco, teclado, nombres accesibles, objetivos táctiles | `accessibility-reviewer` |
 | Gate `FAILED`/`BLOCKED` | El skill upstream dueño del código de error (ver `references/role-readiness.md`); nunca parchear en el HOF |
@@ -141,7 +141,7 @@ Tope: tres pasadas. Si tras la tercera siguen apareciendo brechas, detente y rep
 
 | Consumidor | Qué puede hacer cuando está READY | Skill siguiente |
 |---|---|---|
-| Claude Design (exploración visual) | Revisar la exploración contra el paquete completo; la exploración en sí se hace antes de la UXS, desde las SCR | `claude-design-orchestrator` |
+| Claude Design (exploración visual) | Revisar la exploración contra el paquete completo; la exploración en sí se hace antes de la UXS, desde las SCR | `ux-design-explorer` |
 | Stitch | Generar exploración sin inventar (hoy no se usa) | `stitch-ui-generator` |
 | Figma | Validar y gobernar el diseño (descartado como diseño gobernado el 2026-10-04) | `figma-design-validator` |
 | Desarrollo (Developer + agente IA) | Construir directo en front end desde los SCR, el Design System y las decisiones (CONDITIONAL), o pasar el gate formal con diseño gobernado (READY) | construcción directa; `ux-development-handoff` → `development-handoff-builder` |

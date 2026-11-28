@@ -36,7 +36,7 @@ El SCR existe con `flow`, requisitos, `required_states`, `responsive`, component
 ## Workflow
 1. Leer el SCR y su entrada DTM; leer el nodo Figma.
 2. Comparar con el SCR (estados, responsive, CMP, TKN, naming) y con el artefacto Stitch si existe; listar diferencias.
-3. Si Stitch y Figma divergen: pedir una decisión humana (`DD-*`; puede producirla `claude-design-orchestrator`). Sin decisión: `divergence: open`.
+3. Si Stitch y Figma divergen: pedir una decisión humana (`DD-*`; puede producirla `ux-design-explorer`). Sin decisión: `divergence: open`.
 4. Registrar: `python ../ux-development-handoff/validators/cli.py register-governed --kb knowledge-base --dtm <DTM> --screen <SCR> --file-ref … --node-ref … --version … --divergence none|resolved|open [--approved-by human:<id> --decision-ref DD-…] --states … --breakpoints …`.
 5. Emitir el reporte, actualizar `index.md` y `changelog.md`, y detenerse para revisión humana.
 

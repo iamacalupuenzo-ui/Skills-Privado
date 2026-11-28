@@ -1,6 +1,6 @@
 {
   "skill_name": "em-orquestador-ux",
-  "version": "2.0.0",
+  "version": "2.0.2",
   "descripcion": "Casos del orquestador UX: ruteo a sus siete especialistas, ciclo de retroalimentación, compuerta GU y límites de lo que decide.",
   "evals": [
     {

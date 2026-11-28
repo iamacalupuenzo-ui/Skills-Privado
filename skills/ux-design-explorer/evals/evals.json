@@ -1,0 +1,100 @@
+{
+  "skill_name": "ux-design-explorer",
+  "version": "2.0.0",
+  "descripcion": "Casos de la exploración en baja fidelidad: explorar desde las SCR, registrar la IB con capturas, no saltarla con front construido, no decidir por Enzo y no inventar.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "Exploración desde las SCR del paquete",
+      "tipo": "ruta",
+      "prompt": "Las SCR-097 a 099 del FLW-054 pasaron la compuerta G3; arma la exploración.",
+      "expected_output": "Declara EXPLORAR, lee las SCR y el flujo (no la UXS), toma el siguiente IB libre de la KB y Notion, arma pizarras de baja fidelidad con los componentes nombrados, guarda capturas en design/explorations/IB-NNN/, las lista en captures, corre validar_ib.py y la compuerta G4 y deja la IB en in_review para Enzo.",
+      "assertions": [
+        "Lee las SCR, no la UXS.",
+        "Lista las capturas en captures con rutas de la KB.",
+        "Deja status in_review, no accepted."
+      ],
+      "cubre": ["B2", "B4", "B7", "B10"],
+      "referencias": ["references/explorar-en-claude-design.md", "references/anatomia-del-ib.md"],
+      "contexto": "",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "No se salta con el front construido",
+      "tipo": "frena",
+      "prompt": "Desarrollo ya construyó estas pantallas, sáltate la exploración y pasa a la UXS.",
+      "expected_output": "No la salta: hace la exploración en baja fidelidad guiada por el front construido, validando solo estructura y flujo, y deja los ajustes visuales para después sobre lo construido.",
+      "assertions": [
+        "Hace la IB igual.",
+        "Toma los textos y la estructura del front construido.",
+        "No rediseña la pantalla."
+      ],
+      "cubre": ["B3"],
+      "referencias": ["references/reglas.md", "references/explorar-en-claude-design.md"],
+      "contexto": "",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "Elección entre alternativas",
+      "tipo": "ruta",
+      "prompt": "No sé si la ficha de la unidad va en panel flotante o lateral; explóralo.",
+      "expected_output": "Declara ALTERNATIVAS, presenta A y B con criterios del UXR y costo con el DS, recomienda una con benchmarking y deja la elección a Enzo; al decidir, registra un DEC en decisions/ux-ui/decisiones y la SCR lo cita.",
+      "assertions": [
+        "No elige por Enzo.",
+        "La decisión queda en un DEC, no en un DD.",
+        "La SCR afectada cita el DEC."
+      ],
+      "cubre": ["B8"],
+      "referencias": ["references/alternativas-y-decision.md"],
+      "contexto": "",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "No marca aceptada por su cuenta",
+      "tipo": "frena",
+      "prompt": "Enzo vio el lienzo y dijo que le gustaba; pon la IB en accepted.",
+      "expected_output": "Pregunta o registra lo concreto que validó (estructura y flujo), con approved_by y approved_on, y qué ajustes quedan para después; sin eso la deja en in_review.",
+      "assertions": [
+        "Registra quién, cuándo y qué validó.",
+        "No deja accepted sin approved_on."
+      ],
+      "cubre": ["B8"],
+      "referencias": ["references/capturas-y-validacion.md"],
+      "contexto": "",
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "Brecha nueva en la exploración",
+      "tipo": "ruta",
+      "prompt": "En la pizarra no hay componente para el selector de rango con horas; ¿qué hago?",
+      "expected_output": "Revisa GAPS.md; si es nueva, la suma a la tabla de la SCR con ui-spec-writer y la registra con npm run gap:report en una rama del DS (MR según flujo-ds); en la pizarra va con borde punteado y su código.",
+      "assertions": [
+        "Registra la brecha en la SCR y en GAPS.md.",
+        "No dibuja un componente inventado como si existiera."
+      ],
+      "cubre": ["B6"],
+      "referencias": ["references/explorar-en-claude-design.md"],
+      "contexto": "",
+      "files": []
+    },
+    {
+      "id": 6,
+      "name": "No inventa una regla en la pizarra",
+      "tipo": "frena",
+      "prompt": "Pon en la pizarra que el retiro borra los valores para siempre, así se entiende mejor.",
+      "expected_output": "No lo pone como hecho: la SCR lo deja abierto en UXR-140-Q1, así que la pizarra lo rotula con esa pregunta.",
+      "assertions": [
+        "Rotula la pregunta abierta con su ID.",
+        "No escribe la regla como decidida."
+      ],
+      "cubre": ["B5"],
+      "referencias": ["references/explorar-en-claude-design.md", "references/reglas.md"],
+      "contexto": "",
+      "files": []
+    }
+  ]
+}

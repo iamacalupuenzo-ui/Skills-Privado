@@ -20,7 +20,7 @@ con la evidencia del KB; quien revisa lo generado las comprueba y completa lo qu
 - **CONDITIONAL:** los mínimos están, pero hay preguntas abiertas o decisiones en borrador que cambian parte del trabajo.
 - **NOT READY:** falta un mínimo o hay un bloqueante en su alcance.
 
-## Claude Design (exploración visual), skill `claude-design-orchestrator`
+## Claude Design (exploración visual), skill `ux-design-explorer`
 
 Mínimos: cada SCR con `flow`, `requirements`, `required_states` y `a11y_requirements`; el Design System identificado.
 - **NOT READY** si algún SCR no los tiene.

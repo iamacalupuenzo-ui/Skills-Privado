@@ -22,7 +22,7 @@ su especialista, su tarea y su compuerta antes de ejecutar (paso 2 de `reference
 | 1–2 · `ux-requirements-analyzer` y `user-flow-designer` | IDV-UX · 02 — UXR y flujo de la herencia de identidad | G1 y G2: lineage a US y AC; FLW-004 declara sus pantallas |
 | 3 · `ui-spec-writer` | IDV-UX · 03 (Web Cliente) y · 04 (BackOffice) | G3: SCR con estados, accesibilidad, INV y DEC |
 | 3b · `ui-spec-writer` | IDV-UX · 05 — Componentes del DS por pantalla | Tabla pieza → componente, con brechas en GAPS.md |
-| 4 · `claude-design-orchestrator` | Dentro de · 03 y · 04 (front ya construido) | G4: IB con capturas; solo estructura y flujo |
+| 4 · `ux-design-explorer` | Dentro de · 03 y · 04 (front ya construido) | G4: IB con capturas; solo estructura y flujo |
 | 4b · `ux-context-builder` | IDV-UX · 06 — UXS-001 de la identidad visual | GU: `audit_ux.py --exigir-uxs` sin `PAQUETE_SIN_UXS` |
 | 5 · `accessibility-reviewer` | IDV-FRONT · 03 y · 04 — Revisión de lo construido | G5: ARP sobre lo implementado, sin `pass` sin evaluar |
 | 7 · `ux-development-handoff` | IDV-FRONT · 06 — Entrega a Desarrollo | G7: HOF y `DESIGN_READY_FOR_DEV` con todo validado |

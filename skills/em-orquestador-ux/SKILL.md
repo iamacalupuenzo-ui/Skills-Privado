@@ -1,8 +1,8 @@
 ---
 name: em-orquestador-ux
-description: Orquesta el diseño UX/UI de Comsatel con siete especialistas (ux-requirements-analyzer, user-flow-designer, ui-spec-writer, claude-design-orchestrator, ux-context-builder, accessibility-reviewer y ux-development-handoff) para llevar historias validadas hasta la Especificación UX (UXS) del paquete y un handoff DESIGN_READY_FOR_DEV, con trazabilidad US→UXR→FLW→SCR→UXS→DTM y compuertas humanas. Es el dueño del ciclo obligatorio de retroalimentación. Úsalo cuando pidan gestionar, completar, auditar o retomar el diseño UX/UI de un paquete, preparar pantallas para Desarrollo, cerrar un paquete de diseño (la UXS), evaluar si una pantalla está lista o decidir qué skill UX/UI va y en qué orden, aunque no nombren ninguno. No redacta artefactos propios, no aprueba diseños y no escribe código.
+description: Orquesta el diseño UX/UI de Comsatel con siete especialistas (ux-requirements-analyzer, user-flow-designer, ui-spec-writer, ux-design-explorer, ux-context-builder, accessibility-reviewer y ux-development-handoff) para llevar historias validadas hasta la Especificación UX (UXS) del paquete y un handoff DESIGN_READY_FOR_DEV, con trazabilidad US→UXR→FLW→SCR→UXS→DTM y compuertas humanas. Es el dueño del ciclo obligatorio de retroalimentación. Úsalo cuando pidan gestionar, completar, auditar o retomar el diseño UX/UI de un paquete, preparar pantallas para Desarrollo, cerrar un paquete de diseño (la UXS), evaluar si una pantalla está lista o decidir qué skill UX/UI va y en qué orden, aunque no nombren ninguno. No redacta artefactos propios, no aprueba diseños y no escribe código.
 metadata:
-  version: "2.0.1"
+  version: "2.0.2"
   reemplaza: "ux-ui-orchestrator 1.2.0 (nació del catálogo de Ilver; el original sigue en skillcatalog)"
 ---
 
@@ -21,7 +21,7 @@ No redacta contenido propio: delega y verifica. Arranca donde termina
 | `ux-requirements-analyzer` | Requerimientos UX (UXR) y preguntas abiertas |
 | `user-flow-designer` | Flujos (FLW) que declaran sus `screens` |
 | `ui-spec-writer` | Pantallas (SCR), componentes (CMP), tokens y criterios de aceptación (AC) |
-| `claude-design-orchestrator` | Exploración en baja fidelidad (IB) y decisión de diseño (DD); no se salta |
+| `ux-design-explorer` | Exploración en baja fidelidad (IB) con capturas; la elección entre alternativas va en un DEC; no se salta |
 | `ux-context-builder` | La UXS del paquete, con veredicto por consumidor |
 | `accessibility-reviewer` | Informe de accesibilidad (ARP) sobre lo implementado |
 | `ux-development-handoff` | Handoff (HOF) y compuerta `DESIGN_READY_FOR_DEV`, con todo validado |
