@@ -66,7 +66,7 @@ Huérfanos detectados: <UXR sin FLW, SCR sin DTM, CMP sin uso, diseños sin SCR 
 
 | Consumidor | Veredicto | Razón y bloqueos | Skill siguiente |
 |---|---|---|---|
-| Claude Design (exploración visual) | <READY/CONDITIONAL/NOT READY> | <mínimos no cumplidos, IDs de preguntas> | `ux-design-explorer` |
+| Exploración en baja fidelidad (fase 4, antes de la UXS) | <READY/CONDITIONAL/NOT READY> | <IB con capturas y validación; qué falta> | `ux-design-explorer` |
 | Stitch | | <«no se usa» o sus mínimos> | `stitch-ui-generator` |
 | Figma | | | `figma-design-validator` |
 | Desarrollo | | <NOT READY para el gate formal; CONDITIONAL para construir directo en front end> | construcción directa; `ux-development-handoff` si se gobierna el diseño |
