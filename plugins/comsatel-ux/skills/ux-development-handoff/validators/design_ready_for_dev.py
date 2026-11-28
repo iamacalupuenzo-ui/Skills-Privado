@@ -34,6 +34,11 @@ class GateResult:
                 "chain": self.chain}
 
 
+def _pantallas(valor) -> list[str]:
+    """`a11y_review.screen` puede ser un SCR-NNN o una lista (un ARP por grupo de pantallas)."""
+    return [str(v) for v in (valor if isinstance(valor, list) else [valor]) if v]
+
+
 def _human_review(hof_fm: dict) -> dict:
     """Only a human reviewer can make the status `approved`; anything else reads as pending/rejected."""
     hr = ((hof_fm.get("gate") or {}).get("human_review")) or {}
@@ -96,7 +101,7 @@ def evaluate(kb_root, hof_id: str, profile: str = "production", only_screens: li
         res.findings += lineage.check_design_entry(kb, scr, e, initiative)
         ok_report = any(
             c.type == "Accessibility Report" and c.id in reports
-            and (c.fm.get("a11y_review") or {}).get("screen") == scr
+            and scr in _pantallas((c.fm.get("a11y_review") or {}).get("screen"))
             and (c.fm.get("a11y_review") or {}).get("result") == "pass"
             for c in kb.concepts)
         if not ok_report:

@@ -1,53 +1,72 @@
 ---
 name: accessibility-reviewer
-description: Evalúa WCAG 2.2 AA sobre el prototipo en código mientras se construye (micro UI, shell y Design System), crea y actualiza el ARP por SCR y bloquea Validado cuando falta evidencia sobre lo implementado. También puede revisar una especificación o Figma como diagnóstico preliminar, sin que eso sustituya la evaluación de la implementación.
+description: Evalúa WCAG 2.2 AA sobre lo construido (micro UI, Shell y Design System levantados en local con datos simulados) y deja en la KB de Comsatel un ARP (Accessibility Report) por pantalla o grupo de pantallas, enlazado desde la SCR. Mide con navegador, axe y teclado; dice si cada hallazgo es de la pantalla, del Shell o del Design System y lleva lo del DS a GAPS.md; reevalúa cada versión sin perder el historial y frena el Validado mientras falte evidencia sobre lo implementado. Úsalo cuando pidan «evalúa la accesibilidad», «haz el ARP», «revisa WCAG de esta pantalla» o «reevalúa tras el arreglo», o cuando audit_ux.py avise CONSTRUCCION_SIN_ARP, A11Y_SIN_PASS o VALIDADO_SIN_A11Y_IMPLEMENTADA. Sobre una SCR o Figma solo hace un diagnóstico preliminar, que nunca da pass. No corrige el front (usa ux-a-desarrollo), no cambia el Design System (usa flujo-ds) ni aprueba; la prueba con Enzo en el navegador es humana.
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
+  origen: "Nació en el catálogo de Ilver; adaptado a la KB de Comsatel el 2026-11-28"
 ---
 
-# accessibility-reviewer
+# Revisor de accesibilidad
 
-## Propósito y entradas
+Evalúa lo que Desarrollo construyó, mientras se construye, y deja la evidencia en un ARP que leen
+la compuerta G5, el Validado de la SCR y el handoff. Lo que vale es lo medido sobre la versión
+construida; la especificación o Figma solo orientan.
 
-Crea y actualiza el informe de accesibilidad **durante la construcción** del prototipo en código, sobre micro UI, shell y componentes del DS integrados. No esperes al final para documentarlo. Necesitas SCR existente con a11y_requirements, fuentes canónicas, versión de implementación y acceso al navegador. Un diagnóstico de Figma o de una especificación no cierra G5.
+## Verificación de arranque
 
-## Salida comprobable
+1. Ciclo de retroalimentación (B1): informe de inicio de otro agente antes de evaluar.
+2. La SCR existe, pasa la compuerta G3 y trae `a11y_requirements` y `required_states`.
+3. Lo construido se levanta en local con datos simulados (nunca DEV, QA ni backend real) y se
+   anotan los commits de Shell y micro UI y la versión del DS: eso es `version`.
+4. Sin SCR, sin requisitos o sin algo que levantar: BLOCKED, y se devuelve al especialista dueño.
 
-Un ARP por SCR, OKF v0.2, status: draft, generated.by: accessibility-reviewer/1.2; nunca inventes verified ni una aprobación humana. Conserva el identificador y actualiza el informe al cambiar la versión evaluada:
+## Modos
 
-```yaml
-a11y_review:
-  screen: SCR-021
-  target: implemented
-  result: pass # pass, fail o inconclusive según lo realmente evaluado
-  version: revision-del-prototipo
-  requirements_checked: [WCAG-2.2-AA]
+| Modo | Señales | Leer |
+|---|---|---|
+| `EVALUAR` | Pantalla en construcción sin ARP; CONSTRUCCION_SIN_ARP | `references/como-evaluar.md` y `references/anatomia-del-arp.md` |
+| `REEVALUAR` | Cambió la versión; «ya lo arreglaron»; A11Y_SIN_PASS | `references/reevaluar-y-enlazar.md` |
+| `PRELIMINAR` | Solo hay SCR o Figma; «revisa la spec» | `references/como-evaluar.md`, sección 5 |
+
+Declarar el modo, las pantallas y la versión evaluada en la primera línea.
+
+## Guías por paso
+
+| Cuándo | Leer |
+|---|---|
+| Al preparar el entorno y medir | `references/como-evaluar.md` |
+| Al escribir el informe | `references/anatomia-del-arp.md` |
+| Al clasificar un hallazgo y decidir si bloquea | `references/hallazgos-y-responsables.md` |
+| Al reevaluar, enlazar la SCR o pasar compuertas | `references/reevaluar-y-enlazar.md` |
+| Antes de escribir en la KB | `references/reglas.md` |
+
+Plantilla en `templates/ARP.plantilla.md`; ejemplo resuelto en `examples/ARP-055-resumido.md`.
+
+## Cómo se valida
+
+```bash
+python scripts/validar_arp.py <kb>/design/accessibility/ARP-NNN-*.md --kb <kb>   # forma y enlace con la SCR
+python <em-orquestador-ux>/scripts/audit_ux.py <kb> --compuerta G5               # compuerta de construcción
 ```
 
-Registra por criterio la prueba, resultado, URL o entorno, versión, evidencia y hallazgos pendientes. pass solo si se evaluó y se cumplió; lo que no se puede evaluar queda inconclusive, con pregunta abierta. Para diagnósticos preliminares puedes conservar target: spec o figma-node, pero no autorizan Validado.
+## Reglas de bloqueo
 
-## Trabajo durante la construcción
+Detalle, excusas comunes y señales de alerta en `references/reglas.md`.
 
-1. Verifica SCR, versión y objetivo implementado. Sin SCR, a11y_requirements u objetivo accesible: BLOCKED; devuelve el vacío al especialista responsable.
-2. Revisa contraste, foco, teclado, nombres accesibles, errores, objetivos táctiles, reflow y estados reales, incluido el comportamiento del shell. El contrato del DS orienta; no prueba su integración.
-3. Actualiza el ARP en cada iteración afectada. Un fail o inconclusive queda visible; propone correcciones sin decidir producto ni fabricar evidencia.
-4. Enlaza el informe desde validation.accessibility del SCR y registra target: implemented, status, report y version. Enzo aprueba los cambios documentales de la iteración antes de escribirlos.
+- **B1 — Ciclo de retroalimentación obligatorio.** Inicio y cierre según el [protocolo](https://github.com/iamacalupuenzo-ui/Skills-Privado/blob/main/skills/em-orquestador-ux/references/ciclo-retroalimentacion.md) de `em-orquestador-ux`.
+- **B2** — Se evalúa lo construido, durante la construcción; no se espera al final.
+- **B3** — Un diagnóstico de SCR o Figma no da pass ni abre el Validado.
+- **B4** — `version` dice exactamente qué se midió: commits de Shell y micro UI y versión del DS.
+- **B5** — Lo que no se midió se escribe como no evaluado; no se presume que pasa.
+- **B6** — El informe queda en draft o in_review; aprobar y aceptar riesgos es de Enzo.
+- **B7** — La evidencia (capturas, salidas de axe) vive en la KB y se enlaza con ruta relativa.
+- **B8** — Cada hallazgo nombra su dueño: pantalla, Shell o Design System; lo del DS va a GAPS.md.
+- **B9** — Un bloqueante abierto es `fail`; no se baja a observación para pasar la compuerta.
+- **B10** — Evaluar no autoriza corregir el front, el Shell ni el DS, ni subir a la KB.
 
-## Qué bloquea el avance
+## Cierre
 
-`audit_ux.py <kb> --compuerta G5` del orquestador frena sin ARP sobre lo implementado o con hallazgos sin resolver. Validado requiere además la prueba con Enzo en el navegador, captura y coincidencia de versión entre iteration, validation y el propio ARP; los códigos son CONSTRUCCION_SIN_ARP, A11Y_SIN_PASS y VALIDADO_SIN_A11Y_IMPLEMENTADA. El hook guardia-uxs bloquea subir un diseño Validado sin esa evidencia. Sin pasar la verificación no avances al estado siguiente.
-
-El gate formal DESIGN_READY_FOR_DEV sigue consumiendo a11y_review.screen y result por SCR. La ruta validada en código se comprueba con G5/G6 del orquestador; Figma es opcional. El informe terminado conserva trazabilidad, fuentes, hallazgos y la revisión humana real: nunca se cierra por lo que una herramienta afirme sin pruebas.
-
-## Definition of Done
-Informe por SCR con `a11y_review` legible, hallazgos con evidencia, vacíos como preguntas abiertas y revisión humana pendiente.
-
-## Comportamientos bloqueantes
-
-- **B1 — Ciclo de retroalimentación obligatorio.** Al inicio y al cierre de cada desarrollo, mejora, análisis o definición, invocar a `em-orquestador-ux` y leer su [protocolo canónico](https://github.com/iamacalupuenzo-ui/Skills-Privado/blob/main/skills/em-orquestador-ux/references/ciclo-retroalimentacion.md) (resolver primero la versión local de ese skill o la fuente central). Sin informe de un agente de verificación previa distinto de quien construye, no empezar; sin sincronización comprobada, no declarar terminado. El orquestador conserva los formatos y dueños de artefactos; si falta el protocolo, detenerse y reportarlo.
-
-## Racionalizaciones comunes
-
-| Racionalización | Realidad |
-|---|---|
-| «Es solo un artefacto o una revisión; sincronizo después» | Invocar al orquestador conserva su autoridad y exige las dos compuertas también en encargos directos (B1). |
+Modo, pantallas y versión; ARP creado o actualizado con su ruta; resultado y bloqueantes con su
+dueño; qué quedó sin evaluar; brechas llevadas a GAPS.md; `validation.accessibility` de la SCR
+actualizado; resultado de `validar_arp.py --kb` y de `audit_ux.py --compuerta G5`; qué decide
+Enzo. Siguiente: corregir con `ux-a-desarrollo` y reevaluar, o `ux-development-handoff` si pasa.

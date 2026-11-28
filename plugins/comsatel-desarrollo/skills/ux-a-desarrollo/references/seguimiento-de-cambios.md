@@ -25,6 +25,7 @@ rama de la KB, con el skill dueño del artefacto, no a mano:
 | FLW | `user-flow-designer` | `ACTUALIZAR` (pasos, ramas y `screens`, sin renumerar IDs); `scripts/validar_flw.py` sin errores |
 | SCR | `ui-spec-writer` | `ACTUALIZAR` (estados, textos e inventario del DS con `[Construido]`, sin renumerar IDs); `scripts/validar_scr.py` sin errores |
 | IB (exploración) | `ux-design-explorer` | `ACTUALIZAR`: nota «superada por DEC-NNN» o pizarra nueva con su captura; `scripts/validar_ib.py` sin errores |
+| ARP (accesibilidad) | `accessibility-reviewer` | `REEVALUAR` sobre la nueva versión construida, en el mismo ARP con su iteración; `validation.accessibility` de la SCR con la misma versión; `scripts/validar_arp.py --kb` sin errores |
 | UXS | `ux-context-builder` | `ACTUALIZAR`, siempre al final: `build_uxs.py --actualizar --salida <tmp>` y fusión por sección; `scripts/validar_uxs.py` sin errores |
 | Desvío de la fuente | Este skill | DEC en `registro-de-decisiones.md` |
 

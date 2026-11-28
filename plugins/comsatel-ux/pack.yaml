@@ -27,7 +27,7 @@ skills:
   description: Explora y critica alternativas de diseño en Claude Design
 - name: accessibility-reviewer
   role: specialist
-  description: Evalúa una especificación, HTML o nodo contra WCAG 2.2 AA y registra hallazgos
+  description: Evalúa WCAG 2.2 AA sobre lo construido y deja el ARP por pantalla enlazado desde la SCR
 - name: ux-development-handoff
   role: specialist
   description: Paquete de entrega a Desarrollo y puerta DESIGN_READY_FOR_DEV
