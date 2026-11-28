@@ -6,7 +6,7 @@ description: >
   Figma, Desarrollo, QA), lista las preguntas abiertas con su responsable y deja la validación humana pendiente. Úsalo cuando
   pidan «arma la UXS», «consolida el paquete», «el UX context pack», «cierra el paquete de diseño», cuando `audit_ux.py` avise
   PAQUETE_SIN_UXS o UXS_NO_INDEXA, o cuando el hook de la UXS frene el push de una rama `ux/*`. No redacta UXR, flujos ni
-  pantallas (usa ux-requirements-analyzer, user-flow-designer y ui-spec-writer), no explora diseño (usa claude-design-orchestrator)
+  pantallas (usa ux-requirements-analyzer, user-flow-designer y ui-spec-writer), no explora diseño (usa ux-design-explorer)
   ni aprueba nada: la UXS nace en draft.
 metadata:
   version: "1.2.0"
@@ -31,7 +31,7 @@ la evidencia permite afirmar y dejar a la vista lo que falta.
 | El hook de la UXS frenó el push de una rama `ux/*` | Armarla, commitearla en esa rama y volver a subir |
 | Cambiaron artefactos del paquete (nuevas pantallas, preguntas cerradas, decisiones) | Regenerarla con `--actualizar` |
 | El paquete se construyó directo en front end sin pasar por Claude Design | Armarla igual: es el cierre de la vía directa |
-| Se pide el «UX Context Pack» para `claude-design-orchestrator` | Es esta UXS |
+| Se pide el «UX Context Pack» para `ux-design-explorer` | Es esta UXS |
 
 ## GUARD — verificar contexto
 

@@ -31,7 +31,7 @@
     "ux-context-builder",
     "ux-development-handoff",
     "design-qa",
-    "claude-design-orchestrator",
+    "ux-design-explorer",
     "figma-design-validator",
     "accessibility-reviewer",
     "anatomy",
@@ -67,7 +67,7 @@
         "web-atomic-component-designer",
         "ux-context-builder",
         "stitch-ui-generator",
-        "claude-design-orchestrator",
+        "ux-design-explorer",
         "figma-design-validator",
         "accessibility-reviewer",
         "design-qa"

@@ -22,7 +22,7 @@ skills:
 - name: ux-context-builder
   role: specialist
   description: Arma la UXS (UX Context Pack) de un paquete DSP-NNN con veredicto por consumidor, hallazgos y preguntas abiertas; cierra el paquete de diseño
-- name: claude-design-orchestrator
+- name: ux-design-explorer
   role: specialist
   description: Explora y critica alternativas de diseño en Claude Design
 - name: accessibility-reviewer
@@ -137,7 +137,7 @@ tasks:
 # Vía directa a front end: tras GU, orquestador-desarrollo construye desde los SCR, el Design System y las decisiones; el diseño se gobierna con
 # el prototipo validado al terminar de construir (G6). Esa vía también pasa por GU: la UXS se arma aunque no haya exploración.
 - id: T-05
-  skill: claude-design-orchestrator
+  skill: ux-design-explorer
   depends_on:
   - T-03b
   gate: G4

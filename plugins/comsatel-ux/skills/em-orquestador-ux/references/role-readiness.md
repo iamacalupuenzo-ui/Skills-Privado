@@ -4,7 +4,7 @@ La UXS emite un veredicto por consumidor para decidir si ya se puede ejecutar la
 
 ## Contenido
 - Regla general de veredicto
-- Claude Design → `claude-design-orchestrator`
+- Claude Design → `ux-design-explorer`
 - Stitch → `stitch-ui-generator`
 - Figma → `figma-design-validator`
 - Desarrollo → `ux-development-handoff`
@@ -18,15 +18,15 @@ La UXS emite un veredicto por consumidor para decidir si ya se puede ejecutar la
 - **CONDITIONAL:** los mínimos están, pero hay preguntas abiertas que afectan parte del trabajo. Lista cada una y qué decisión pospone.
 - **NOT READY:** falta un mínimo o hay un bloqueante en su alcance.
 
-## Claude Design → `claude-design-orchestrator`
+## Claude Design → `ux-design-explorer`
 
-Es el consumidor de exploración visual del equipo. Su entrada es la UXS del paquete (el UX Context Pack) y las pantallas con su flujo.
+Es el consumidor de exploración visual del equipo. Su entrada son las pantallas (SCR) con su flujo y su inventario del DS, **no la UXS**: la UXS va después y agrupa la exploración (Enzo, 2026-11-26).
 
 Mínimos:
 - SCR con `flow`, `requirements`, `required_states`, `a11y_requirements`, componentes y tokens.
 - FLW que lista el SCR y UXR con lineage a US/AC.
 - Design System identificado.
-- La UXS del paquete (compuerta GU).
+- Las SCR pasan la compuerta G3.
 
 El Intent Brief lo redacta el propio skill: su ausencia no bloquea. **CONDITIONAL** si hay preguntas abiertas que pueden cambiar textos o condiciones; **NOT READY** si algún SCR no cumple los mínimos.
 
@@ -93,7 +93,7 @@ El gate y el preflight devuelven códigos. No se parchean en el HOF: se corrigen
 | FLW↔SCR no coinciden | `user-flow-designer` (declara) y `ui-spec-writer` (confirma) |
 | UXR sin lineage o sin actor/permisos | `ux-requirements-analyzer` |
 | Sin entrada de exploración / `register-exploration` falla | `stitch-ui-generator` |
-| `STITCH_FIGMA_DIVERGENCE` | `claude-design-orchestrator` (DD humano) y luego `figma-design-validator` |
+| `STITCH_FIGMA_DIVERGENCE` | `ux-design-explorer` (DD humano) y luego `figma-design-validator` |
 | `STALE_FIGMA_REFERENCE`, sin `governed_design` | `figma-design-validator` |
 | ARP ausente, `fail` o `inconclusive` bloqueante | `accessibility-reviewer` |
 | Pregunta crítica abierta | Responsable humano (UXR/FLW/SCR) o `af-requirements-orchestrator` si es de negocio |

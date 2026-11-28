@@ -359,10 +359,10 @@ def construir(kb, paquete, a):
     flujos = [x["id"] for x in d["flw"]]
     if ib_cubren:
         h("ib", f"Hay Intent Brief de estos flujos ({', '.join(ib_cubren)}); falta registrar la decisión de diseño (DD) de una persona", "Menor",
-          "`design/explorations`", "`claude-design-orchestrator`")
+          "`design/explorations`", "`ux-design-explorer`")
     else:
         h("ib", f"No hay Intent Brief ni exploración en Claude Design de los flujos {rango(flujos)}: {', '.join(ib_todos[:1])} a {ib_todos[-1] if ib_todos else '—'} son de otros paquetes. "
-                "No bloquea la construcción en código, pero sí un diseño explorado y elegido por una persona", "Mayor", f"{rango(flujos)}; `design/explorations`", "`claude-design-orchestrator`")
+                "No bloquea la construcción en código, pero sí un diseño explorado y elegido por una persona", "Mayor", f"{rango(flujos)}; `design/explorations`", "`ux-design-explorer`")
     if codigos.get("DANGLING_REFERENCE"):
         h("hu", "Las referencias `HU-NN-NN` de los SCR y flujos **no resuelven** para el validador (`DANGLING_REFERENCE`): las historias declaran `id: CL2-US-NNN` y `legacy_id: HU-NN-NN`",
           "Mayor", "Frontmatter `requirements` de los SCR y FLW de este paquete", "`ui-spec-writer` y `user-flow-designer` (citar el id canónico), o ajuste del validador a `legacy_id`")
@@ -372,7 +372,7 @@ def construir(kb, paquete, a):
     if not gobernado:
         h("gob", "El diseño se gobierna de dos formas: en Claude Design, o con el prototipo construido en código y validado al terminar de construir. "
                  "Para este paquete ninguna está registrada todavía: no hay validación del prototipo" + ("" if ib_cubren else " ni exploración en Claude Design") +
-                 ", y ningún DTM cubre estas pantallas", "Mayor", "DTM; prototipo en `microui-*`", "`claude-design-orchestrator`, o la validación del prototipo con Desarrollo")
+                 ", y ningún DTM cubre estas pantallas", "Mayor", "DTM; prototipo en `microui-*`", "`ux-design-explorer`, o la validación del prototipo con Desarrollo")
     if codigos.get("MISSING_STITCH_PROJECT"):
         h("stitch", "El preflight queda **BLOCKED** por `MISSING_STITCH_PROJECT` (no hay proyecto Stitch): Stitch no se usa en este paquete, así que no bloquea nada y se deja constancia",
           "Menor", "Preflight", "`stitch-ui-generator`", "No aplica")
@@ -439,7 +439,7 @@ def construir(kb, paquete, a):
                                          "Si se avanza, se pospone: los textos finales y lo que dependa de las respuestas de otro rol")
     else:
         cd, cd_razon = "READY", "Los SCR están completos, el Design System está identificado y no hay preguntas abiertas. Falta el Intent Brief, que redacta el propio skill."
-    p(f"| Claude Design (exploración visual) | **{cd}** | {cd_razon} | `claude-design-orchestrator` |")
+    p(f"| Claude Design (exploración visual) | **{cd}** | {cd_razon} | `ux-design-explorer` |")
     if a.stitch == "usado":
         sv = "READY" if pf.get("status") == "READY" else "NOT READY"
         p(f"| Stitch | **{sv}** | Preflight: {pf_texto} | `stitch-ui-generator` |")
