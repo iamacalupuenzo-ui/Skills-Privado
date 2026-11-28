@@ -116,7 +116,7 @@ validation:
     version: revision-del-prototipo
 ```
 
-Los archivos tienen que existir dentro del KB; no sirve una ruta externa. El propio ARP declara a11y_review.screen, target: implemented, result: pass y la misma version. Durante la construcción se crea y actualiza el ARP; no se espera a terminar ni se acepta Figma como sustituto. Falta de propuesta, documentos, captura o aprobación bloquea con ITERACION_SIN_PROPUESTA_CAPTURA o ITERACION_SIN_APROBACION. Validado sin prueba o ARP implementado de esa versión bloquea con VALIDADO_SIN_PRUEBA o VALIDADO_SIN_A11Y_IMPLEMENTADA. Para exploraciones, captures lista capturas existentes; la herramienta es libre.
+Los archivos tienen que existir dentro del KB; no sirve una ruta externa. El propio ARP declara a11y_review.screen (un SCR-NNN o una lista de ellos, nunca texto), target: implemented, result: pass y la misma version. Durante la construcción se crea y actualiza el ARP; no se espera a terminar ni se acepta Figma como sustituto. Falta de propuesta, documentos, captura o aprobación bloquea con ITERACION_SIN_PROPUESTA_CAPTURA o ITERACION_SIN_APROBACION. Validado sin prueba o ARP implementado de esa versión bloquea con VALIDADO_SIN_PRUEBA o VALIDADO_SIN_A11Y_IMPLEMENTADA. Para exploraciones, captures lista capturas existentes; la herramienta es libre.
 
 Para cerrar el paquete ejecuta `audit_ux.py <kb> --cerrar-paquete --conciliacion <informe.json>`. Además de la UXS, exige informe completo sin diferencias, de HEAD limpio: CONCILIACION_INCOMPLETA, CONCILIACION_PENDIENTE y CONCILIACION_DESACTUALIZADA bloquean. La cascada sin resolver bloquea con CASCADA_PENDIENTE o CASCADA_INCOMPLETA. El informe solo propone; no se alteran datos para hacer pasar la compuerta.
 

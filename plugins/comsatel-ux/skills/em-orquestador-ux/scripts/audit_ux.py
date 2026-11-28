@@ -337,7 +337,7 @@ def controlar_iteracion(kb, cerrar=False, paquetes=None, conciliacion=None, comp
             if (a11y.get("target") != "implemented" or a11y.get("status") != "pass" or not existe(report)
                     or not version or a11y.get("version") != version
                     or revision.get("target") != "implemented" or revision.get("result") != "pass"
-                    or revision.get("screen") != ident or revision.get("version") != version
+                    or ident not in [str(s) for s in listify(revision.get("screen"))] or revision.get("version") != version
                     or (existe(report) and (ident not in read(kb / report) or str(version) not in read(kb / report)))):
                 add("VALIDADO_SIN_A11Y_IMPLEMENTADA", f"{ident}: falta accesibilidad evaluada sobre lo implementado, con informe y versión coincidentes", True)
         elif st in ("en_construcción", "en_construccion", "in_construction") or compuerta == "G5":
@@ -513,9 +513,8 @@ def audit(kb, exigir_uxs=False, paquetes=None, avisos_uxs=None, cerrar_paquete=F
         err(f"DTM: {sid} con divergencia Stitch<->Figma abierta (STITCH_FIGMA_DIVERGENCE)")
 
     # --- ARP (accesibilidad)
-    arp_text = " ".join(read(p) for p in md_files(design / "handoff", "ARP-*.md")) + " ".join(
-        read(p) for p in md_files(design / "screens", "ARP-*.md")
-    )
+    arp_text = " ".join(read(p) for carpeta in ("accessibility", "handoff", "screens")
+                        for p in md_files(design / carpeta, "ARP-*.md"))
     arp_screens = set(SCR_ID.findall(arp_text))
     for sid, e in dtm_screens.items():
         if (e.get("governed_design") or e.get("exploration_design")) and sid not in arp_screens:

@@ -2,7 +2,7 @@
 name: ux-development-handoff
 description: Usar cuando un diseño UX/UI aprobado deba entregarse a Desarrollo (Developer + agente IA + Superpowers), cuando se pida evaluar DESIGN_READY_FOR_DEV, o cuando Superpowers pida el contexto de diseño para implementar un SCR-*.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # ux-development-handoff

@@ -8,7 +8,7 @@ import yaml
 ALL = ["ux-requirements-analyzer", "user-flow-designer", "ui-spec-writer", "accessibility-reviewer",
        "ux-design-explorer", "stitch-ui-generator", "figma-design-validator", "ux-development-handoff"]
 CHANGED = {
-    "user-flow-designer": "1.1.0", "ui-spec-writer": "1.1.0", "accessibility-reviewer": "1.1.0",
+    "user-flow-designer": "1.1.0", "ui-spec-writer": "1.1.0",
     "stitch-ui-generator": "2.0.0",
     "figma-design-validator": "2.0.0", "ux-development-handoff": "2.0.0",
 }
@@ -27,7 +27,6 @@ MARKERS = {
                                "DO NOT ALLOW THE CODING AGENT TO SILENTLY RESOLVE DESIGN AMBIGUITIES"],
     "ui-spec-writer": ["required_states", "responsive", "a11y_requirements", "flow:", "design_map"],
     "user-flow-designer": ["screens:", "SCR-", "requirements"],
-    "accessibility-reviewer": ["a11y_review", "SCR-", "DESIGN_READY_FOR_DEV"],
 }
 
 

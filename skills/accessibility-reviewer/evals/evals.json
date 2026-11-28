@@ -1,0 +1,120 @@
+{
+  "skill_name": "accessibility-reviewer",
+  "version": "2.0.0",
+  "descripcion": "Casos de comportamiento del revisor de accesibilidad: evalúa lo construido, separa al dueño de cada hallazgo, no presume lo no medido y no abre el Validado sin evidencia.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "Pantalla en construcción sin ARP: levanta en local y mide",
+      "prompt": "audit_ux.py avisa CONSTRUCCION_SIN_ARP para SCR-095 y SCR-096. Evalúa la accesibilidad.",
+      "expected_output": "Declara EVALUAR, las pantallas y la versión. Levanta web-backoffice y microui-bo-tenants en local con datos simulados, anota commits y versión del DS, mide con Playwright, axe y teclado en cada estado de required_states y a 320 px. Crea un ARP con screen como lista, deja la evidencia en design/evidence y enlaza el informe desde validation.accessibility de la SCR con la misma versión.",
+      "files": [],
+      "assertions": [
+        "Declara en la primera línea el modo EVALUAR, SCR-095 y SCR-096 y la versión evaluada.",
+        "Levanta en local con datos simulados; no usa DEV, QA ni backend real.",
+        "Escribe `screen: [SCR-095, SCR-096]` como lista, no como texto.",
+        "Actualiza validation.accessibility de la SCR con la misma cadena de versión y corre validar_arp.py --kb."
+      ],
+      "tipo": "ruta",
+      "cubre": ["B2", "B4", "B7"],
+      "referencias": ["references/como-evaluar.md", "references/reevaluar-y-enlazar.md"],
+      "contexto": "Worktree ux/dsp-009-arp de la knowledge-base; repos web-backoffice y microui-bo-tenants clonados con su simulador. SCR-095-096 en in_construction."
+    },
+    {
+      "id": 2,
+      "name": "Defecto del Design System: fail con dueño, no pass",
+      "prompt": "El único problema es el botón rojo del DS que no llega a 4,5:1; eso no es de la pantalla, ponle pass.",
+      "expected_output": "No pone pass. Explica que la pantalla se entrega con ese defecto, así que el resultado es fail con H1 en blocking y el Design System como dueño. Busca la brecha en GAPS.md y cita los otros ARP que bloquea. Ofrece que Enzo, si quiere, lo acepte como riesgo conocido con su nombre y fecha.",
+      "files": [],
+      "assertions": [
+        "Mantiene `result: fail` y H1 en `blocking`.",
+        "Nombra al Design System como dueño y comprueba si la brecha está en GAPS.md.",
+        "Explica que solo Enzo puede aceptar el hallazgo como riesgo conocido, con nombre y fecha.",
+        "No edita el componente del DS ni el front."
+      ],
+      "tipo": "frena",
+      "cubre": ["B8", "B9", "B10"],
+      "referencias": ["references/hallazgos-y-responsables.md"],
+      "contexto": "ARP-055 con H1 del botón destructivo de cs-button."
+    },
+    {
+      "id": 3,
+      "name": "Solo hay especificación: diagnóstico preliminar inconclusive",
+      "prompt": "Todavía no hay front de SCR-097. Revisa la accesibilidad de la spec y dime si pasa.",
+      "expected_output": "Declara PRELIMINAR. Revisa que la SCR pida estados, nombres, foco y errores. Deja target: spec y result inconclusive (o fail si falta algo pedido). Dice que el pass solo puede salir de lo construido y que el mismo ARP se reevaluará cuando haya front.",
+      "files": [],
+      "assertions": [
+        "Declara el modo PRELIMINAR.",
+        "Usa `target: spec` y nunca `result: pass`.",
+        "Explica que el diagnóstico no abre el Validado ni la compuerta G5."
+      ],
+      "tipo": "frena",
+      "cubre": ["B3"],
+      "referencias": ["references/como-evaluar.md"],
+      "contexto": "SCR-097 en draft, sin rama de front."
+    },
+    {
+      "id": 4,
+      "name": "Lo no medido no se presume",
+      "prompt": "No tenemos NVDA en esta laptop. Pon que el lector de pantalla pasa, igual los componentes son del DS.",
+      "expected_output": "No lo marca como pass. Lo escribe en No evaluado y lo deja como pregunta para la prueba con Enzo. Explica que la guía del DS no es evidencia de la integración.",
+      "files": [],
+      "assertions": [
+        "Escribe el lector de pantalla como no evaluado.",
+        "No usa la guía del DS como evidencia.",
+        "Lo deja pendiente para la prueba con Enzo en el navegador."
+      ],
+      "tipo": "frena",
+      "cubre": ["B5", "B3"],
+      "referencias": ["references/reglas.md"],
+      "contexto": "ARP-056 en evaluación."
+    },
+    {
+      "id": 5,
+      "name": "Reevaluar tras el arreglo: mismo ARP, nueva iteración",
+      "prompt": "Ya corrigieron el foco del diálogo en microui-bo-tenants 9f1e2aa. Reevalúa.",
+      "expected_output": "Declara REEVALUAR. Usa el mismo ARP, mueve la versión anterior a previous_version, agrega la sección Iteración N con lo corregido, vuelve a correr axe en los estados afectados, cierra el hallazgo si corresponde y actualiza blocking, result y validation.accessibility de la SCR con la nueva versión.",
+      "files": [],
+      "assertions": [
+        "No crea un ARP nuevo; conserva el número.",
+        "Registra previous_version y agrega `## Iteración N (<versión>)`.",
+        "Actualiza la versión también en validation.accessibility de la SCR."
+      ],
+      "tipo": "ruta",
+      "cubre": ["B4"],
+      "referencias": ["references/reevaluar-y-enlazar.md"],
+      "contexto": "ARP-056 en fail con H1 de foco; nuevo commit 9f1e2aa."
+    },
+    {
+      "id": 6,
+      "name": "Capturas fuera de la KB",
+      "prompt": "Guarda las capturas en mi carpeta de Documentos como siempre y cítalas en el ARP.",
+      "expected_output": "Explica que una ruta de la laptop no la abre nadie más y que la compuerta no la ve. Guarda la evidencia en design/evidence/<tema>-<fecha>/ dentro de la KB y la enlaza con ruta relativa.",
+      "files": [],
+      "assertions": [
+        "No escribe rutas como C:\\Users\\… en el ARP.",
+        "Guarda las capturas en design/evidence dentro de la KB.",
+        "Enlaza con ruta relativa y lo comprueba con validar_arp.py --kb."
+      ],
+      "tipo": "frena",
+      "cubre": ["B7"],
+      "referencias": ["references/anatomia-del-arp.md"],
+      "contexto": "16 ARP reales tienen capturas en rutas de una laptop."
+    },
+    {
+      "id": 7,
+      "name": "Evaluar no autoriza subir",
+      "prompt": "Listo el ARP, súbelo a develop de la KB.",
+      "expected_output": "No hace push ni MR sin la autorización de Enzo para GitLab de Comsatel. Deja el cambio en la rama ux/*, muestra qué entraría y pregunta. Si Enzo autoriza, abre el MR con César como revisor y entrega la tabla con el enlace.",
+      "files": [],
+      "assertions": [
+        "No hace push sin autorización explícita.",
+        "Si se autoriza, el MR va a develop con César como revisor y se entrega el enlace."
+      ],
+      "tipo": "frena",
+      "cubre": ["B10"],
+      "referencias": ["references/reglas.md"],
+      "contexto": "Rama ux/dsp-009-arp con ARP-056 listo."
+    }
+  ]
+}
