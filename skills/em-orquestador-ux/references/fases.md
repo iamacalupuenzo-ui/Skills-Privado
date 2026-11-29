@@ -85,19 +85,19 @@ Orden canónico (omite lo que el escenario no necesite):
 |---|---|---|
 | 1 Requisitos UX | `ux-requirements-analyzer` | Cada UXR con lineage a US/AC; actor, permisos y estados; vacíos como preguntas |
 | 2 Flujos | `user-flow-designer` | Happy path, excepciones, permisos y estados; `screens` declarado |
-| 3 Especificación | `ui-spec-writer` (+ `web-atomic-component-designer` si hay librería) | `validators/cli.py preflight` sin `BLOCKED`; cada SCR con `flow`, `requirements`, `required_states`, `a11y_requirements`; investigación dentro de Pantallas con INV y DEC; `audit_ux.py --compuerta G3` sin error |
+| 3 Especificación | `ui-spec-writer` (+ `web-atomic-component-designer` si hay librería) | `validar_scr.py` sin errores; cada SCR con `flow`, `requirements`, `required_states`, `a11y_requirements`; investigación dentro de Pantallas con INV y DEC; `audit_ux.py --compuerta G3` sin error |
 | 3b Componentes preliminares | `ui-spec-writer` | Cada SCR con su tabla pieza → componente del Design System (existe o brecha con su código de GAPS.md) |
 | 4 Exploración en baja fidelidad (**obligatoria**, Enzo 2026-11-26) | `ux-design-explorer` (Claude Design, Figma, código u otra); registra el IB | Lee las SCR y su lista preliminar, no la UXS; valida estructura y flujo; brechas nuevas a la SCR y a GAPS.md (`npm run gap:report` en ui-components); capturas guardadas; `audit_ux.py --compuerta G4` sin error |
 | 4b Consolidación (**GU**): la UXS agrupa todo, exploración incluida | `ux-context-builder` | `audit_ux.py --exigir-uxs` sin `PAQUETE_SIN_UXS` para el paquete; veredicto por consumidor con su razón; preguntas abiertas con responsable; validación humana pendiente |
 | 5 Accesibilidad durante la construcción | `accessibility-reviewer`, sobre micro UI, shell y DS implementados | ARP creado y actualizado mientras se construye, con accesibilidad evaluada sobre lo implementado antes de Validado; ARP con versión evaluada, resultados y evidencia; ningún `pass` sin evaluar; `fail`/`inconclusive` visibles |
-| 6 Diseño gobernado | Claude Design (DD humano), el prototipo validado al terminar de construir, o `figma-design-validator` | Figma es opcional; código validado con Enzo, captura y ARP permite pasar G6 sin Figma. Con Figma/Stitch, `governed_design` por SCR y divergencia `none` o `resolved` |
-| 7 Handoff | `ux-development-handoff` | `validators/cli.py gate` sin `FAILED`/`BLOCKED`; revisión humana pendiente registrada (Claude Design/prototipo requieren DD humana y evidencia de la versión exacta; ver ux-development-handoff) |
+| 6 Prototipo aprobado | El prototipo en código validado (`ux-a-desarrollo`, prueba de Enzo y ARP) o Figma en alta fidelidad (`figma-design-validator`) | Cada pantalla validada en código o con `validation.figma` aprobado en su SCR (`ux-development-handoff/references/prototipo-aprobado.md`); `audit_ux.py --compuerta G6` sin error |
+| 7 Handoff | `ux-development-handoff` | HOF del paquete con `validar_hof.py --kb` sin errores y `result` READY o CONDITIONAL; `audit_ux.py --compuerta G7`; revisión humana pendiente registrada |
 
 Por qué este orden: el flujo necesita los UXR para listar pantallas; la especificación de pantalla es lo que consume la exploración y evita que invente; la exploración lee las pantallas y su lista preliminar de componentes, no la UXS (Enzo, 2026-11-26); la UXS va después porque agrupa todo el paquete, exploración y brechas incluidas, y es lo que leen QA y Desarrollo; las brechas que salen en desarrollo vuelven a la SCR y a GAPS.md; la accesibilidad se apoya en los componentes del Design System y lo propio de cada pantalla se verifica al validar lo construido. La **vía directa a front end** (escenario H) salta la exploración y el handoff formal, **pero no la fase 3b**. Pasa de fase solo cuando la compuerta se cumple o cuando la pregunta abierta no bloquea (queda registrada, no se esconde).
 
 **Paralelización.** Las fases 1–3 se paralelizan por flujo/familia de UXR (p. ej. UXR-028/029/030 son independientes entre sí tras UXR-017). Las fases 4–6 se paralelizan por SCR, **excepto** que todos los SCR de una iniciativa viven en el mismo `STP` (invariante de `stitch-ui-generator`): serializa la creación/resolución del proyecto y paraleliza solo la generación de pantallas dentro de él.
 
-Al delegar en un subagente, entrégale: skill a usar, ruta del worktree, flujo/SCR en alcance, fuentes autorizadas, artefactos existentes a actualizar (no reemplazar), y qué debe devolver (archivos tocados, estado de preflight/gate, preguntas nuevas). Si corren en paralelo, indícales que no editen `index.md`, `changelog.md` ni el DTM y que devuelvan las entradas: las aplicas tú una sola vez (en paralelo se pisarían). Verifica sus resultados con la herramienta correspondiente antes de darlos por buenos.
+Al delegar en un subagente, entrégale: skill a usar, ruta del worktree, flujo/SCR en alcance, fuentes autorizadas, artefactos existentes a actualizar (no reemplazar), y qué debe devolver (archivos tocados, resultado de sus validadores, preguntas nuevas). Si corren en paralelo, indícales que no editen `index.md` ni `changelog.md` y que devuelvan las entradas: las aplicas tú una sola vez (en paralelo se pisarían). Verifica sus resultados con la herramienta correspondiente antes de darlos por buenos.
 
 ## 6. Paso 4: cerrar costuras
 
@@ -113,9 +113,9 @@ Enruta cada hallazgo al skill que puede resolverlo y repite hasta el punto fijo 
 | Componente repetido o no reutilizable; boundary de librería | `web-atomic-component-designer` |
 | Pantalla sin exploración o con contenido inventado por Stitch | `stitch-ui-generator` |
 | Hay que comparar alternativas o elegir entre Stitch y Figma | `ux-design-explorer` (el DD lo decide un humano) |
-| Referencia Figma obsoleta (`STALE_FIGMA_REFERENCE`) o sin `governed_design` | `figma-design-validator` |
+| Figma desactualizado o sin `validation.figma` aprobado | `figma-design-validator` |
 | Contraste, foco, teclado, nombres accesibles, objetivos táctiles | `accessibility-reviewer` |
-| Gate `FAILED`/`BLOCKED` | El skill upstream dueño del código de error (ver `references/role-readiness.md`); nunca parchear en el HOF |
+| HOF en NOT_READY | El dueño de cada bloqueo (ver `ux-development-handoff/references/armar-el-pase.md`, sección 4); nunca parchear en el HOF |
 | Contradicción entre fuentes | No se resuelve: se preserva y se escala al Responsable |
 
 Tope: tres pasadas. Si tras la tercera siguen apareciendo brechas, detente y repórtalas: es señal de un problema de alcance o de requisitos, no de diseño.
@@ -132,9 +132,9 @@ Tope: tres pasadas. Si tras la tercera siguen apareciendo brechas, detente y rep
 ## 7. Paso 5: auditar calidad
 
 1. Ejecuta `audit_ux.py` y corrige todo error imputable a un skill (re-invócalo; no edites a mano lo que genera una herramienta). Antes de cerrar, córrelo con `--exigir-uxs` (paso 6): un paquete con pantallas y sin UXS es un error, no un detalle.
-2. Ejecuta el preflight (`python .claude/skills/ux-development-handoff/validators/cli.py preflight --profile production --kb knowledge-base --initiative <ini> --screens <SCR…>`) y, si ya hay HOF, el `gate`.
+2. Ejecuta los validadores de cada artefacto y, si ya hay HOF, `python .claude/skills/ux-development-handoff/scripts/validar_hof.py <HOF> --kb knowledge-base`.
 3. Evalúa los atributos de `references/quality-criteria.md` por SCR y a nivel conjunto, citando archivo y sección.
-4. Revisa la trazabilidad cruzada: US → UXR → FLW → SCR → DTM → ARP → HOF, sin huérfanos en ninguna dirección.
+4. Revisa la trazabilidad cruzada: US → UXR → FLW → SCR → ARP → HOF, sin huérfanos en ninguna dirección.
 
 ## 8. Paso 6: consolidar la UXS
 
@@ -145,7 +145,7 @@ Tope: tres pasadas. Si tras la tercera siguen apareciendo brechas, detente y rep
 | Claude Design (exploración visual) | Revisar la exploración contra el paquete completo; la exploración en sí se hace antes de la UXS, desde las SCR | `ux-design-explorer` |
 | Stitch | Generar exploración sin inventar (hoy no se usa) | `stitch-ui-generator` |
 | Figma | Validar y gobernar el diseño (descartado como diseño gobernado el 2026-10-04) | `figma-design-validator` |
-| Desarrollo (Developer + agente IA) | Construir directo en front end desde los SCR, el Design System y las decisiones (CONDITIONAL), o pasar el gate formal con diseño gobernado (READY) | construcción directa; `ux-development-handoff` → `development-handoff-builder` |
+| Desarrollo (Developer + agente IA) | Construir directo en front end desde los SCR, el Design System y las decisiones (CONDITIONAL), o recibir el pase con el prototipo aprobado (READY) | construcción directa; `ux-development-handoff` → `orquestador-desarrollo` |
 | QA | Derivar casos de UI y accesibilidad | `test-case-generator` |
 
 Cada veredicto es READY, CONDITIONAL o NOT READY, con razón y bloqueos.

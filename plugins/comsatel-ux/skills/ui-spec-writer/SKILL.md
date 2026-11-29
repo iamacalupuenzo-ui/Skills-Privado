@@ -2,7 +2,7 @@
 name: ui-spec-writer
 description: Escribe y mantiene las especificaciones de pantalla (SCR) de la KB de Comsatel a partir de los flujos (FLW): por pantalla, su flujo, requisitos, estados requeridos, responsive, accesibilidad, componentes del Design System y tokens; la jerarquía, los estados y sus textos; la investigación (INV) y la decisión (DEC) que la sostienen; y el inventario pieza → componente del DS con sus brechas en GAPS.md. Es el primer eslabón cuando lo construido cambia. Úsalo cuando pidan "especifica las pantallas del FLW-0NN", "qué estados tiene esta pantalla", "qué componentes del DS usa", "actualiza la SCR porque Desarrollo construyó otra cosa", "arma el inventario del DS" o cuando el orquestador UX lo llame en las fases 3 y 3b. No diseña la exploración visual (usa ux-design-explorer), no escribe código ni decide negocio.
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   origen: "Nació del catálogo de Ilver (1.1.0); adaptado a la KB de Comsatel el 2026-11-28"
 ---
 
@@ -63,7 +63,7 @@ Detalle, excusas comunes y señales de alerta en `references/reglas.md`.
 - **B4** — Accesibilidad declarada: al menos `WCAG-2.2-AA` y teclado, más lo propio de la pantalla.
 - **B5** — Solo tokens del sistema (`--color-…`, `--layout-…`); nunca un hex ni un valor suelto.
 - **B6** — Componentes del DS publicado; lo que falta es brecha en GAPS.md, no un componente inventado.
-- **B7** — Sin referencias a herramientas externas en la SCR (Stitch, Figma): viven en el DTM.
+- **B7** — Sin referencias a herramientas externas en la SCR (Stitch, Figma), salvo `validation.figma`.
 - **B8** — Investigación y decisión enlazadas (`research`); «no-aplica» solo con motivo.
 - **B9** — Cada afirmación con su marca (fuente, reutiliza, construido, `PENDIENTE: <ID>`); los textos son provisionales hasta UX writing.
 - **B10** — Actualizar, no reemplazar; `status: draft` y etiqueta `dsp-NNN`. Validado solo con la prueba de Enzo.

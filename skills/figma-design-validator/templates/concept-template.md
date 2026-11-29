@@ -9,7 +9,7 @@ generated:
   at: "YYYY-MM-DDTHH:MM:SS-05:00"
 sources:
   - id: dtm
-    resource: /knowledge-base/design/traceability/DTM-NNN.md
+    resource: /knowledge-base/design/screens/SCR-NNN.md
 ---
 
 # Design Validation Report

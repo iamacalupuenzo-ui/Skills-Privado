@@ -45,7 +45,7 @@ screens:
 - Una sola pantalla puede escribir los campos de `screens[0]` directamente en la raíz.
 - `validation` (accesibilidad sobre lo implementado, iteración) lo agregan `accessibility-reviewer`
   y `ux-a-desarrollo`; este skill no lo inventa.
-- `design_map: DTM-…` es solo un puntero; nunca `project_ref`, `artifact_ref` ni nodos de Figma (B7).
+- Nunca `project_ref`, `artifact_ref` ni nodos de Figma en la especificación (B7). La única excepción es `validation.figma`, que escribe `figma-design-validator` cuando Enzo aprueba un prototipo en Figma.
 
 ## 3. Cuerpo, en orden
 

@@ -37,7 +37,7 @@ Hoy no se usa en el equipo (la exploración es en Claude Design). Sigue disponib
 Mínimos:
 - SCR con `flow`, `requirements`, `required_states`, `responsive`, `a11y_requirements`, `components` y `tokens`.
 - FLW que lista el SCR (coincidencia en ambos sentidos) y UXR con lineage a US/AC.
-- Preflight `READY` (`validators/cli.py preflight`).
+- `validar_scr.py` sin errores en cada SCR.
 - Design System / `TKN-SET-*` identificado, o su ausencia como pregunta abierta.
 - `STP-*` activo verificado en vivo, o autorización humana explícita para crearlo.
 
@@ -48,21 +48,21 @@ Riesgo típico de un CONDITIONAL: Design System ausente; Stitch aplicará estilo
 Necesita algo que validar y contra qué validar.
 
 Mínimos:
-- SCR del alcance con entrada en el DTM (y exploración registrada si se parte de Stitch).
+- SCR del alcance listas para comparar con el nodo de Figma.
 - Acceso autorizado al archivo/nodo Figma por SCR. Sin acceso: NOT READY (`BLOCKED`).
 - ARP del SCR revisado; ningún criterio marcado `pass` sin haberse evaluado.
 - CMP/TKN vinculados para comparar naming y variables.
 
 Riesgo típico de un CONDITIONAL: divergencia Stitch↔Figma sin DD; el SCR queda `divergence: open` y no puede aprobarse.
 
-## Desarrollo → `ux-development-handoff` → `development-handoff-builder`
+## Desarrollo → `ux-development-handoff` → `orquestador-desarrollo`
 
 Hay dos vías. El gate formal necesita diseño gobernado y sin ambigüedad que el agente tendría que resolver solo. La **vía directa a front end** (escenario H) construye desde los SCR, el Design System y las decisiones, y gobierna el diseño con el prototipo validado al terminar de construir.
 
-Veredicto en la UXS: **NOT READY** para el gate formal si no hay `governed_design`; **CONDITIONAL** para empezar a construir cuando los SCR e INV/DEC están completos y no hay preguntas bloqueantes; **READY para la vía en código** después de G5/G6, cierre de iteración y conciliación/cascada sin pendientes, con aprobación de Enzo. La vía en código pasa G5/G6 con prueba de Enzo, captura y ARP implementado de la misma versión; Figma y HOF formal son opcionales en esa ruta. El validador legado del HOF conserva su contrato Figma/Stitch: no lo uses para bloquear la validación del prototipo en código.
+Veredicto en la UXS: **NOT READY** si ninguna pantalla tiene prototipo aprobado; **CONDITIONAL** para empezar a construir cuando los SCR e INV/DEC están completos y no hay preguntas bloqueantes; **READY para la vía en código** después de G5/G6, cierre de iteración y conciliación/cascada sin pendientes, con aprobación de Enzo. La vía en código pasa G5/G6 con prueba de Enzo, captura y ARP implementado de la misma versión; Figma es opcional en esa ruta; el HOF se arma al final, cuando todo está validado.
 
-Mínimos (gate `DESIGN_READY_FOR_DEV`):
-- `governed_design` por SCR, con `file_ref`, `node_ref` y `version` reales y no obsoletos.
+Mínimos del HOF (`validar_hof.py --kb`):
+- Cada pantalla validada en código (prueba de Enzo, captura y ARP pass de la misma versión) o con `validation.figma` aprobado y vigente.
 - Divergencia Stitch↔Figma `none` o `resolved` (DD humano); Stitch solo como `exploration_lineage`.
 - ARP por SCR sin `fail`; `inconclusive` solo si queda como pregunta no bloqueante.
 - Estados y responsive observados en Figma (`states_covered`, `responsive_covered`) que cubren `required_states` y `responsive` del SCR.
@@ -85,7 +85,7 @@ Riesgo típico de un CONDITIONAL: mensajes de error sin texto definido; QA no pu
 
 ## Códigos de error → skill dueño
 
-El gate y el preflight devuelven códigos. No se parchean en el HOF: se corrigen upstream en el skill dueño.
+Los validadores devuelven errores. No se parchean en el HOF: se corrigen en el skill dueño.
 
 | Código / síntoma | Skill dueño |
 |---|---|
@@ -94,11 +94,11 @@ El gate y el preflight devuelven códigos. No se parchean en el HOF: se corrigen
 | UXR sin lineage o sin actor/permisos | `ux-requirements-analyzer` |
 | Sin entrada de exploración / `register-exploration` falla | `stitch-ui-generator` |
 | `STITCH_FIGMA_DIVERGENCE` | `ux-design-explorer` (DD humano) y luego `figma-design-validator` |
-| `STALE_FIGMA_REFERENCE`, sin `governed_design` | `figma-design-validator` |
+| Figma desactualizado o sin `validation.figma` aprobado | `figma-design-validator` |
 | ARP ausente, `fail` o `inconclusive` bloqueante | `accessibility-reviewer` |
 | Pregunta crítica abierta | Responsable humano (UXR/FLW/SCR) o `af-requirements-orchestrator` si es de negocio |
 
-Si aparece un código que no está en esta tabla, consulta `ux-development-handoff/validators/codes.py` y asígnalo al skill que produce el artefacto afectado.
+Si aparece un código que no está en esta tabla, consulta la salida del validador que lo emitió y asígnalo al skill que produce el artefacto afectado.
 
 ## Cómo redactar un CONDITIONAL
 

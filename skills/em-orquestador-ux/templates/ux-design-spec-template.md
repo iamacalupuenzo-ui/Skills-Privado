@@ -37,11 +37,10 @@ sources:
 | Accessibility Report | <ARP-…> | <enlace> | | |
 | Design Decision | <DD-NNN> | <enlace> | | |
 | Handoff | <HOF-…> | <enlace> | | |
-| Traceability Map | <DTM-…> | <enlace> | | |
 
 ## 3. Resultado de la auditoría
 
-- **Herramientas:** `audit_ux.py` — errores restantes: <n>; preflight: <READY/BLOCKED + códigos>; gate: <PASSED/FAILED/BLOCKED + códigos, o "no aplica">
+- **Herramientas:** `audit_ux.py` — errores restantes: <n>; HOF: <READY/CONDITIONAL/NOT_READY, o "no existe">
 - **Hallazgos de juicio (references/quality-criteria.md):**
 
 | ID | Hallazgo | Severidad | Artefacto y sección | Skill dueño | Estado |
@@ -54,7 +53,7 @@ sources:
 |---|---|---|---|---|---|---|---|---|---|
 | <SCR-NNN-NN> | | | | | <IB / STP / —> | <Figma ref / —> | none / resolved / open | <pass / fail / inconclusive> | |
 
-Huérfanos detectados: <UXR sin FLW, SCR sin DTM, CMP sin uso, diseños sin SCR — o "ninguno">.
+Huérfanos detectados: <UXR sin FLW, CMP sin uso, diseños sin SCR — o "ninguno">.
 
 ## 5. Preguntas abiertas y decisiones humanas pendientes
 
@@ -78,7 +77,7 @@ Para cada CONDITIONAL: qué parte del trabajo del consumidor queda pospuesta si 
 
 | Pasada | Skill | Artefactos creados o actualizados | Resultado de su verificación |
 |---|---|---|---|
-| <1> | <skill> | <IDs> | <p. ej. preflight: READY> |
+| <1> | <skill> | <IDs> | <p. ej. validar_scr.py sin errores> |
 
 **Aislamiento:** <worktree ux/<slug> | sin aislamiento — motivo>. **Efectos externos:** <proyectos Stitch / nodos Figma creados o modificados, o "ninguno">.
 

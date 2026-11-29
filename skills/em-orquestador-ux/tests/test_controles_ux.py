@@ -193,6 +193,65 @@ class ControlesUX(unittest.TestCase):
         self.assertTrue(audit_ux.controlar_compuerta(self.kb, "G0"))
         self.assertTrue(audit_ux.controlar_compuerta(self.kb, "G7"))
 
+    FIGMA = {"file": "https://www.figma.com/design/abc/flotas", "node": "1:2", "version": "2026-11-28",
+             "states_covered": ["default"], "breakpoints": [1440], "approved_by": "Enzo Macalupu", "approved_at": "2026-11-28"}
+
+    def test_g6_borrador_sin_prototipo_bloquea(self):
+        self.guardar()
+        faltas = json.dumps(audit_ux.controlar_compuerta(self.kb, "G6"), ensure_ascii=False)
+        self.assertIn("SCR-901 sin prototipo aprobado", faltas)
+
+    def test_g6_figma_aprobado_en_screens_pasa(self):
+        self.fm["screens"][0]["validation"] = {"figma": dict(self.FIGMA)}
+        self.guardar()
+        self.assertEqual(audit_ux.controlar_compuerta(self.kb, "G6"), [])
+
+    def test_g6_figma_aprobado_en_la_raiz_pasa(self):
+        self.fm["validation"] = {"figma": dict(self.FIGMA)}
+        self.guardar()
+        self.assertEqual(audit_ux.controlar_compuerta(self.kb, "G6"), [])
+
+    def test_g6_figma_sin_aprobacion_bloquea(self):
+        figma = dict(self.FIGMA)
+        del figma["approved_by"]
+        self.fm["validation"] = {"figma": figma}
+        self.guardar()
+        self.assertTrue(audit_ux.controlar_compuerta(self.kb, "G6"))
+
+    def hof(self, resultado):
+        cuerpo = {"handoff": {"package": "DSP-901", "screens": ["SCR-901"]}}
+        if resultado:
+            cuerpo["handoff"]["result"] = resultado
+        self.write("design/handoff/HOF-901-prueba.md", "---\n" + yaml.safe_dump(cuerpo) + "---\n# HOF-901\n")
+
+    def test_g7_hof_not_ready_bloquea(self):
+        self.hof("NOT_READY")
+        faltas = audit_ux.controlar_compuerta(self.kb, "G7")
+        self.assertEqual([c["codigo"] for c in faltas], ["COMPUERTA_SIN_ARTEFACTO"])
+        self.assertIn("NOT_READY", faltas[0]["mensaje"])
+
+    def test_g7_hof_sin_resultado_bloquea(self):
+        self.hof(None)
+        self.assertIn("falta handoff.result", json.dumps(audit_ux.controlar_compuerta(self.kb, "G7"), ensure_ascii=False))
+
+    def test_g7_hof_ready_o_conditional_pasa(self):
+        for resultado in ("READY", "CONDITIONAL"):
+            self.hof(resultado)
+            self.assertEqual(audit_ux.controlar_compuerta(self.kb, "G7"), [], resultado)
+
+    def test_auditoria_sin_dtm_y_arp_de_pantalla_con_figma(self):
+        self.fm["screens"][0]["validation"] = {"figma": dict(self.FIGMA)}
+        self.fm["screens"][0]["project_ref"] = "stitch/123"
+        self.guardar()
+        r = audit_ux.audit(self.kb)
+        texto = json.dumps(r, ensure_ascii=False)
+        self.assertNotIn("DTM", texto)
+        self.assertTrue(any("SCR-901: tiene prototipo aprobado" in w for w in r["warnings"]))
+        self.assertTrue(any("solo se admiten dentro de validation.figma" in e for e in r["errors"]))
+        self.write("design/accessibility/ARP-901.md", "# ARP de SCR-901\n")
+        r = audit_ux.audit(self.kb)
+        self.assertFalse(any("tiene prototipo aprobado" in w for w in r["warnings"]))
+
     def test_g0_exige_tareas_y_revision_de_la_kb(self):
         self.write("design/MEMORY.md", "Escenario A. Plan: requisitos, flujos y pantallas.")
         faltas = json.dumps(audit_ux.controlar_compuerta(self.kb, "G0"), ensure_ascii=False)

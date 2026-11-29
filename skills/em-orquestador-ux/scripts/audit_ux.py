@@ -13,12 +13,14 @@ Comprueba, de forma determinista, lo que no requiere juicio:
   - UXR: frontmatter, historias HU-* referenciadas que existen, UXR sin flujo.
   - FLW: pantallas SCR-* declaradas y coincidencia FLW <-> SCR en ambos sentidos.
   - SCR: campos obligatorios (flow, requirements, required_states, a11y_requirements),
-    FLW existente, sin referencias externas (project_ref/artifact_ref) en el SCR.
-  - DTM: una entrada por SCR; exploration_design/governed_design y divergencia sin resolver.
-  - ARP: SCR sin informe de accesibilidad.
+    FLW existente, sin referencias externas (project_ref/artifact_ref) fuera de validation.figma.
+  - Prototipo aprobado: G6 exige que cada pantalla esté validada en código o tenga validation.figma
+    aprobado (ux-development-handoff/references/prototipo-aprobado.md).
+  - ARP: pantalla con prototipo aprobado (Figma o código validado) sin informe de accesibilidad.
+  - HOF: G7 exige un handoff cuyo handoff.result sea READY o CONDITIONAL.
   - Enlaces markdown rotos y 'verified' fabricado.
 Lo que requiere juicio (ver references/quality-criteria.md) lo evalúa el orquestador.
-El preflight y el gate de ux-development-handoff/validators/cli.py son complementarios.
+El HOF del paquete lo valida ux-development-handoff/scripts/validar_hof.py, que es complementario.
 
 Código de salida: 0 sin errores, 1 con errores, 2 uso incorrecto.
 """
@@ -42,6 +44,8 @@ DSP_TAG = re.compile(r"\bdsp-(\d{3})\b", re.I)
 RANGO = re.compile(r"\b(UXR|FLW|SCR)-(\d+)\s*(?:a|al|–|—)\s*(?:(?:UXR|FLW|SCR)-)?(\d+)\b")
 ID_UXS = re.compile(r"\b(UXR|FLW|SCR)-(\d+)(?:-(\d+))?\b")
 EXTERNAL_REFS = ("project_ref", "artifact_ref", "node_ref", "file_ref")
+CAMPOS_FIGMA = ("file", "node", "version", "approved_by", "approved_at")
+RESULTADOS_HOF = ("READY", "CONDITIONAL")
 
 
 def read(path):
@@ -95,6 +99,24 @@ def load_screens(design):
             if isinstance(s, dict) and s.get("id"):
                 screens[s["id"]] = (p.name, s)
     return screens, errors
+
+
+def figma_aprobado(fm_raiz, pantalla):
+    """True si la pantalla tiene validation.figma con file, node, version, approved_by y approved_at.
+
+    El bloque puede estar en el elemento de screens: o en la raíz de la SCR, igual que validation.accessibility.
+    """
+    for fuente in (pantalla, fm_raiz):
+        val = (fuente or {}).get("validation") if isinstance(fuente, dict) else None
+        fig = val.get("figma") if isinstance(val, dict) else None
+        if isinstance(fig, dict) and all(fig.get(c) for c in CAMPOS_FIGMA):
+            return True
+    return False
+
+
+def estado_pantalla(fm_raiz, pantalla):
+    """Estado de la pantalla en minúsculas: el de la SCR si lo declara; si no, el del elemento de screens:."""
+    return str((fm_raiz or {}).get("status", (pantalla or {}).get("status", ""))).strip().lower()
 
 
 def paquetes_de(fm):
@@ -402,13 +424,24 @@ def controlar_compuerta(kb, compuerta):
         if compuerta == "G5" and not any(s in ("in_construction", "validated", "en construcción", "validado") for s in estados):
             faltas.append("G5: no hay implementación declarada para evaluar accesibilidad")
         if compuerta == "G6":
-            codigo = bool(estados) and all(s in ("validated", "validado") for s in estados)
-            dtm = [frontmatter(p) or {} for p in md_files(d / "traceability", "DTM-*.md")]
-            gobernadas = {e.get("screen") for fm in dtm for e in listify(fm.get("traceability")) if isinstance(e, dict)
-                          and isinstance(e.get("governed_design"), dict) and e["governed_design"].get("status") == "approved"
-                          and e["governed_design"].get("approved_by")}
-            if not codigo and not (screens and set(screens) <= gobernadas):
-                faltas.append("G6: falta código validado con evidencia o diseño gobernado aprobado; Figma es opcional")
+            # Cada pantalla usa una fuente de prototipo aprobado: código validado o validation.figma aprobado.
+            sin_prototipo = []
+            for sid, (f, s) in screens.items():
+                raiz = frontmatter(d / "screens" / f) or {}
+                if estado_pantalla(raiz, s) not in ("validated", "validado") and not figma_aprobado(raiz, s):
+                    sin_prototipo.append(sid)
+            if not screens:
+                faltas.append("G6: no hay pantallas especificadas con prototipo aprobado")
+            elif sin_prototipo:
+                faltas.append(f"G6: {', '.join(sorted(sin_prototipo))} sin prototipo aprobado: falta código validado con evidencia "
+                              f"o validation.figma con file, node, version, approved_by y approved_at")
+    if compuerta == "G7":
+        for p in md_files(d / "handoff", "HOF-*.md"):
+            hof = (frontmatter(p) or {}).get("handoff")
+            resultado = str(hof.get("result", "")).strip().upper() if isinstance(hof, dict) else ""
+            if resultado not in RESULTADOS_HOF:
+                detalle = f"handoff.result es {resultado}" if resultado else "falta handoff.result"
+                faltas.append(f"G7: {p.name}: {detalle}; solo READY o CONDITIONAL permiten entregar a Desarrollo")
     return [{"codigo": "COMPUERTA_SIN_ARTEFACTO", "paquete": "", "nivel": "error", "mensaje": m} for m in faltas]
 
 
@@ -485,40 +518,17 @@ def audit(kb, exigir_uxs=False, paquetes=None, avisos_uxs=None, cerrar_paquete=F
             warn(f"{fname}: {sid} sin responsive")
         leaked = [k for k in EXTERNAL_REFS if k in s]
         if leaked:
-            err(f"{fname}: {sid} guarda referencias externas {leaked} (viven solo en el DTM)")
-
-    # --- DTM
-    dtm_screens, divergences = {}, []
-    for p in md_files(design / "traceability", "DTM-*.md"):
-        fm = frontmatter(p)
-        if fm is None:
-            err(f"{p.name}: sin frontmatter OKF legible")
-            continue
-        for e in listify(fm.get("traceability")):
-            if isinstance(e, dict) and e.get("screen"):
-                dtm_screens[e["screen"]] = e
-                sf = e.get("stitch_figma") or {}
-                if isinstance(sf, dict) and sf.get("divergence") == "open":
-                    divergences.append(e["screen"])
-                gd = e.get("governed_design") or {}
-                if isinstance(gd, dict) and gd.get("status") == "approved" and not gd.get("approved_by"):
-                    err(f"{p.name}: {e['screen']} governed_design approved sin approved_by")
-    for sid in screens:
-        if sid not in dtm_screens:
-            warn(f"{sid}: sin entrada en ningún DTM (aún sin exploración ni diseño gobernado)")
-    for sid in dtm_screens:
-        if sid not in screens:
-            err(f"DTM: {sid} no existe en design/screens")
-    for sid in divergences:
-        err(f"DTM: {sid} con divergencia Stitch<->Figma abierta (STITCH_FIGMA_DIVERGENCE)")
+            err(f"{fname}: {sid} guarda referencias externas {leaked} (solo se admiten dentro de validation.figma)")
 
     # --- ARP (accesibilidad)
     arp_text = " ".join(read(p) for carpeta in ("accessibility", "handoff", "screens")
                         for p in md_files(design / carpeta, "ARP-*.md"))
     arp_screens = set(SCR_ID.findall(arp_text))
-    for sid, e in dtm_screens.items():
-        if (e.get("governed_design") or e.get("exploration_design")) and sid not in arp_screens:
-            warn(f"{sid}: tiene diseño pero no se halla Accessibility Report (ARP)")
+    for sid, (fname, s) in screens.items():
+        raiz = frontmatter(design / "screens" / fname) or {}
+        aprobada = figma_aprobado(raiz, s) or estado_pantalla(raiz, s) in ("validated", "validado")
+        if aprobada and sid not in arp_screens:
+            warn(f"{sid}: tiene prototipo aprobado (Figma o código validado) pero ningún Accessibility Report (ARP) la nombra")
 
     # --- UXS: control de cierre de paquete
     controles, resumen_uxs = controlar_uxs(design, inventario_por_paquete(design), exigir_uxs, paquetes, avisos_uxs or [])
@@ -538,7 +548,6 @@ def audit(kb, exigir_uxs=False, paquetes=None, avisos_uxs=None, cerrar_paquete=F
             "tokens": len(md_files(design / "tokens")),
             "explorations": len(md_files(design / "explorations")) + len(md_files(design / "generations")),
             "design_projects": len(md_files(design / "projects")),
-            "traceability_maps": len(md_files(design / "traceability")),
             "handoffs": len(md_files(design / "handoff", "HOF-*.md")),
             "specs": len(md_files(design / "specs")),
         },

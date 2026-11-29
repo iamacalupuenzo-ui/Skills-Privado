@@ -25,7 +25,7 @@ su especialista, su tarea y su compuerta antes de ejecutar (paso 2 de `reference
 | 4 · `ux-design-explorer` | Dentro de · 03 y · 04 (front ya construido) | G4: IB con capturas; solo estructura y flujo |
 | 4b · `ux-context-builder` | IDV-UX · 06 — UXS-001 de la identidad visual | GU: `audit_ux.py --exigir-uxs` sin `PAQUETE_SIN_UXS` |
 | 5 · `accessibility-reviewer` | IDV-FRONT · 03 y · 04 — Revisión de lo construido | G5: ARP sobre lo implementado, sin `pass` sin evaluar |
-| 7 · `ux-development-handoff` | IDV-FRONT · 06 — Entrega a Desarrollo | G7: HOF y `DESIGN_READY_FOR_DEV` con todo validado |
+| 7 · `ux-development-handoff` | IDV-FRONT · 06 — Entrega a Desarrollo | G7: HOF con `result` READY o CONDITIONAL, con todo validado |
 
 Cada fase abre su tarea con AVANCE y la cierra con CERRAR en `em-gestion-tareas`. Una fase sin
 tarea es trabajo nuevo: va a AJUSTAR antes de ejecutarse.
