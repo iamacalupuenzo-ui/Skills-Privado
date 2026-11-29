@@ -5,7 +5,7 @@
 1. Cuándo hay alternativas
 2. Cómo se presentan
 3. La decisión (DEC)
-4. Stitch y Figma
+4. Figma
 
 ## 1. Cuándo hay alternativas
 
@@ -32,8 +32,8 @@ construido la resolvió, no se abren alternativas (B3).
 - Los skills antiguos llaman «DD» (Design Decision) a esta decisión; en la KB de Comsatel es el
   DEC. `design/database/DD-*` es diseño de base de datos, no esto.
 
-## 4. Stitch y Figma
+## 4. Figma
 
-Hoy no se usan en el flujo del equipo. Si vuelven, la divergencia entre ambos también se cierra con
-un DEC humano y la valida `figma-design-validator`; este skill no escribe proyectos de Stitch ni
-referencias de Figma.
+Hoy no se usa en el flujo del equipo (Stitch tampoco: su skill se retiró el 2026-11-28). Si Figma
+vuelve y difiere de la SCR, la elección se cierra con un DEC humano y la valida
+`figma-design-validator`; este skill no escribe referencias de Figma.

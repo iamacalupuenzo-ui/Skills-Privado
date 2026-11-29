@@ -64,7 +64,7 @@ Lee además `knowledge-base/index.md`, `changelog.md`, `design/MEMORY.md` si exi
 | B. Cambio sobre diseño existente | Hay artefactos de diseño y cambia una historia, regla o decisión |
 | C. Especificar pantallas | Hay UXR/FLW; faltan SCR/CMP/TKN o están incompletos |
 | D. Exploración visual | SCR especificados y listos; falta explorar con la herramienta elegida (Claude Design, Figma, código u otra), con capturas |
-| E. Diseño gobernado | Hay exploración; falta gobernar el diseño (Claude Design con DD humano, o el prototipo validado), o divergencia Stitch↔Figma si se usan |
+| E. Diseño gobernado | Hay exploración; falta gobernar el diseño (Claude Design con DD humano, o el prototipo validado), o validar Figma si se usa |
 | F. Auditoría y gate | Hay que saber si un SCR/flujo está listo para Desarrollo, o si un paquete puede cerrarse (UXS) |
 | G. Decisión humana recibida | Un humano respondió preguntas, eligió alternativa o aprobó |
 | H. Construcción directa en front end | Se construye desde los SCR, el Design System y las decisiones sin explorar antes: cierra igual con la UXS y se gobierna con el prototipo validado al terminar de construir |
@@ -73,9 +73,9 @@ Si es ambiguo, pregunta una sola cosa concreta (iniciativa/flujo o historia de p
 
 ## 4. Paso 2: planificar y aislar
 
-Presenta un plan corto: escenario, skills en orden, **la tarea de cada fase** (p. ej. fase 2 → IDV-UX · 02), artefactos que se crearán o actualizarán, qué se paraleliza y qué decisiones humanas se esperan. Una fase sin tarea es trabajo nuevo: se agrega al mapeo (modo AJUSTAR de `em-gestion-tareas`) antes de ejecutarla. Espera confirmación si crea más de cinco archivos, toca artefactos `approved`, o va a **crear un proyecto Stitch** o escribir en Figma (acciones externas). Si el usuario ya pidió ejecutar sin preguntar, procede, salvo la creación de un `STP-*`, que exige autorización humana explícita (`human:<id>`).
+Presenta un plan corto: escenario, skills en orden, **la tarea de cada fase** (p. ej. fase 2 → IDV-UX · 02), artefactos que se crearán o actualizarán, qué se paraleliza y qué decisiones humanas se esperan. Una fase sin tarea es trabajo nuevo: se agrega al mapeo (modo AJUSTAR de `em-gestion-tareas`) antes de ejecutarla. Espera confirmación si crea más de cinco archivos, toca artefactos `approved`, o va a escribir en Figma (acción externa). Si el usuario ya pidió ejecutar sin preguntar, procede.
 
-**Aislar en un worktree.** Si va a crear o modificar archivos, trabaja en un worktree `ux/<slug>` siguiendo `references/worktree-protocol.md` (extiende el de `af-requirements-orchestrator`). Las ejecuciones que solo leen no lo necesitan. Las llamadas a Stitch y Figma son efectos externos que **no** se aíslan: avisa de ello antes de ejecutarlas.
+**Aislar en un worktree.** Si va a crear o modificar archivos, trabaja en un worktree `ux/<slug>` siguiendo `references/worktree-protocol.md` (extiende el de `af-requirements-orchestrator`). Las ejecuciones que solo leen no lo necesitan. Las escrituras en Figma son efectos externos que **no** se aíslan: avisa de ello antes de ejecutarlas.
 
 ## 5. Paso 3: ejecutar por fases
 
@@ -95,7 +95,7 @@ Orden canónico (omite lo que el escenario no necesite):
 
 Por qué este orden: el flujo necesita los UXR para listar pantallas; la especificación de pantalla es lo que consume la exploración y evita que invente; la exploración lee las pantallas y su lista preliminar de componentes, no la UXS (Enzo, 2026-11-26); la UXS va después porque agrupa todo el paquete, exploración y brechas incluidas, y es lo que leen QA y Desarrollo; las brechas que salen en desarrollo vuelven a la SCR y a GAPS.md; la accesibilidad se apoya en los componentes del Design System y lo propio de cada pantalla se verifica al validar lo construido. La **vía directa a front end** (escenario H) salta la exploración y el handoff formal, **pero no la fase 3b**. Pasa de fase solo cuando la compuerta se cumple o cuando la pregunta abierta no bloquea (queda registrada, no se esconde).
 
-**Paralelización.** Las fases 1–3 se paralelizan por flujo/familia de UXR (p. ej. UXR-028/029/030 son independientes entre sí tras UXR-017). Las fases 4–6 se paralelizan por SCR, **excepto** que todos los SCR de una iniciativa viven en el mismo `STP` (invariante de `stitch-ui-generator`): serializa la creación/resolución del proyecto y paraleliza solo la generación de pantallas dentro de él.
+**Paralelización.** Las fases 1–3 se paralelizan por flujo/familia de UXR (p. ej. UXR-028/029/030 son independientes entre sí tras UXR-017). Las fases 4–6 se paralelizan por SCR.
 
 Al delegar en un subagente, entrégale: skill a usar, ruta del worktree, flujo/SCR en alcance, fuentes autorizadas, artefactos existentes a actualizar (no reemplazar), y qué debe devolver (archivos tocados, resultado de sus validadores, preguntas nuevas). Si corren en paralelo, indícales que no editen `index.md` ni `changelog.md` y que devuelvan las entradas: las aplicas tú una sola vez (en paralelo se pisarían). Verifica sus resultados con la herramienta correspondiente antes de darlos por buenos.
 
@@ -111,8 +111,7 @@ Enruta cada hallazgo al skill que puede resolverlo y repite hasta el punto fijo 
 | FLW lista un SCR que no existe, o SCR cuyo `flow` no coincide | `ui-spec-writer` (el FLW declara; el SCR confirma) |
 | SCR sin `required_states`, `responsive` o `a11y_requirements` | `ui-spec-writer` |
 | Componente repetido o no reutilizable; boundary de librería | `web-atomic-component-designer` |
-| Pantalla sin exploración o con contenido inventado por Stitch | `stitch-ui-generator` |
-| Hay que comparar alternativas o elegir entre Stitch y Figma | `ux-design-explorer` (el DD lo decide un humano) |
+| Pantalla sin exploración, o hay que comparar alternativas | `ux-design-explorer` (el DD lo decide un humano) |
 | Figma desactualizado o sin `validation.figma` aprobado | `figma-design-validator` |
 | Contraste, foco, teclado, nombres accesibles, objetivos táctiles | `accessibility-reviewer` |
 | HOF en NOT_READY | El dueño de cada bloqueo (ver `ux-development-handoff/references/armar-el-pase.md`, sección 4); nunca parchear en el HOF |
@@ -143,7 +142,6 @@ Tope: tres pasadas. Si tras la tercera siguen apareciendo brechas, detente y rep
 | Consumidor | Qué puede hacer cuando está READY | Skill siguiente |
 |---|---|---|
 | Claude Design (exploración visual) | Revisar la exploración contra el paquete completo; la exploración en sí se hace antes de la UXS, desde las SCR | `ux-design-explorer` |
-| Stitch | Generar exploración sin inventar (hoy no se usa) | `stitch-ui-generator` |
 | Figma | Validar y gobernar el diseño (descartado como diseño gobernado el 2026-10-04) | `figma-design-validator` |
 | Desarrollo (Developer + agente IA) | Construir directo en front end desde los SCR, el Design System y las decisiones (CONDITIONAL), o recibir el pase con el prototipo aprobado (READY) | construcción directa; `ux-development-handoff` → `orquestador-desarrollo` |
 | QA | Derivar casos de UI y accesibilidad | `test-case-generator` |

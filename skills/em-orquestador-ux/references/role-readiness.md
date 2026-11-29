@@ -5,7 +5,6 @@ La UXS emite un veredicto por consumidor para decidir si ya se puede ejecutar la
 ## Contenido
 - Regla general de veredicto
 - Claude Design → `ux-design-explorer`
-- Stitch → `stitch-ui-generator`
 - Figma → `figma-design-validator`
 - Desarrollo → `ux-development-handoff`
 - QA → `test-case-generator`
@@ -30,19 +29,6 @@ Mínimos:
 
 El Intent Brief lo redacta el propio skill: su ausencia no bloquea. **CONDITIONAL** si hay preguntas abiertas que pueden cambiar textos o condiciones; **NOT READY** si algún SCR no cumple los mínimos.
 
-## Stitch → `stitch-ui-generator`
-
-Hoy no se usa en el equipo (la exploración es en Claude Design). Sigue disponible: necesita una especificación que lo haga no inventar.
-
-Mínimos:
-- SCR con `flow`, `requirements`, `required_states`, `responsive`, `a11y_requirements`, `components` y `tokens`.
-- FLW que lista el SCR (coincidencia en ambos sentidos) y UXR con lineage a US/AC.
-- `validar_scr.py` sin errores en cada SCR.
-- Design System / `TKN-SET-*` identificado, o su ausencia como pregunta abierta.
-- `STP-*` activo verificado en vivo, o autorización humana explícita para crearlo.
-
-Riesgo típico de un CONDITIONAL: Design System ausente; Stitch aplicará estilos propios que habrá que rehacer en Figma.
-
 ## Figma → `figma-design-validator`
 
 Necesita algo que validar y contra qué validar.
@@ -53,7 +39,7 @@ Mínimos:
 - ARP del SCR revisado; ningún criterio marcado `pass` sin haberse evaluado.
 - CMP/TKN vinculados para comparar naming y variables.
 
-Riesgo típico de un CONDITIONAL: divergencia Stitch↔Figma sin DD; el SCR queda `divergence: open` y no puede aprobarse.
+Riesgo típico de un CONDITIONAL: el nodo de Figma no cubre todos los `required_states` del SCR; `validation.figma` no puede aprobarse hasta cubrirlos.
 
 ## Desarrollo → `ux-development-handoff` → `orquestador-desarrollo`
 
@@ -63,7 +49,7 @@ Veredicto en la UXS: **NOT READY** si ninguna pantalla tiene prototipo aprobado;
 
 Mínimos del HOF (`validar_hof.py --kb`):
 - Cada pantalla validada en código (prueba de Enzo, captura y ARP pass de la misma versión) o con `validation.figma` aprobado y vigente.
-- Divergencia Stitch↔Figma `none` o `resolved` (DD humano); Stitch solo como `exploration_lineage`.
+- La exploración (Claude Design u otra herramienta) es solo antecedente: nunca cuenta como prototipo aprobado.
 - ARP por SCR sin `fail`; `inconclusive` solo si queda como pregunta no bloqueante.
 - Estados y responsive observados en Figma (`states_covered`, `responsive_covered`) que cubren `required_states` y `responsive` del SCR.
 - Ninguna pregunta abierta bloqueante en UXR, FLW, SCR o ARP.
@@ -92,8 +78,7 @@ Los validadores devuelven errores. No se parchean en el HOF: se corrigen en el s
 | SCR sin `flow` o `requirements`; estados, responsive o a11y ausentes | `ui-spec-writer` |
 | FLW↔SCR no coinciden | `user-flow-designer` (declara) y `ui-spec-writer` (confirma) |
 | UXR sin lineage o sin actor/permisos | `ux-requirements-analyzer` |
-| Sin entrada de exploración / `register-exploration` falla | `stitch-ui-generator` |
-| `STITCH_FIGMA_DIVERGENCE` | `ux-design-explorer` (DD humano) y luego `figma-design-validator` |
+| Sin exploración registrada / `EXPLORACION_SIN_CAPTURA` | `ux-design-explorer` |
 | Figma desactualizado o sin `validation.figma` aprobado | `figma-design-validator` |
 | ARP ausente, `fail` o `inconclusive` bloqueante | `accessibility-reviewer` |
 | Pregunta crítica abierta | Responsable humano (UXR/FLW/SCR) o `af-requirements-orchestrator` si es de negocio |

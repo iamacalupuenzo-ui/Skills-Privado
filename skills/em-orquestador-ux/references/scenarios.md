@@ -31,7 +31,7 @@ Cada escenario indica la ruta mínima. "Mínima" importa: ejecutar fases que no 
 
 **Ruta:** análisis de impacto (qué UXR, flujos, pantallas, componentes y diseños toca) → actualizar solo lo afectado en el orden canónico → re-explorar y re-validar solo los SCR cambiados. Todo Validado o `validation.figma` de un SCR cambiado queda **en duda** hasta revalidar.
 
-**Atención:** un SCR validado o con `validation.figma` aprobado no se edita en silencio. Un cambio puede invalidar un HOF READY o un ARP `pass`: dilo explícitamente. En Stitch, la regeneración actualiza dentro del mismo `STP` y pasa la exploración anterior a `superseded`; nunca crea proyecto nuevo.
+**Atención:** un SCR validado o con `validation.figma` aprobado no se edita en silencio. Un cambio puede invalidar un HOF READY o un ARP `pass`: dilo explícitamente.
 
 ## C. Especificar pantallas
 
@@ -45,7 +45,7 @@ Cada escenario indica la ruta mínima. "Mínima" importa: ejecutar fases que no 
 
 **Señal:** SCR e investigación INV/DEC preparados, con UXS consolidada; falta explorar.
 
-**Ruta:** elige Claude Design, Figma, código u otra herramienta → registra IB, alternativas y decisión → guarda capturas → verifica G4 con audit_ux.py. No se exige una herramienta específica. Con Stitch conserva su STP autorizado y su registro; no crees un proyecto sin autorización.
+**Ruta:** elige Claude Design, Figma, código u otra herramienta → registra IB, alternativas y decisión → guarda capturas → verifica G4 con audit_ux.py. No se exige una herramienta específica.
 
 ## E. Diseño gobernado o validado en código
 
@@ -87,5 +87,5 @@ Cada escenario indica la ruta mínima. "Mínima" importa: ejecutar fases que no 
 
 - **Dos escenarios a la vez** (p. ej. B y G): resuelve primero G, porque las decisiones cambian el insumo del cambio.
 - **Pedido fuera de diseño** (reglas de negocio, arquitectura, código): fuera de alcance; señala el skill siguiente o anterior.
-- **Fuentes que se contradicen** (US vs UXR, Stitch vs Figma): preserva ambas, abre pregunta al Responsable y marca el artefacto CONDITIONAL como máximo.
-- **Herramienta externa caída** (Stitch o Figma): registra el bloqueo (`BLOCKED`), continúa con lo que no depende de ella y dilo en el informe.
+- **Fuentes que se contradicen** (US vs UXR, SCR vs Figma): preserva ambas, abre pregunta al Responsable y marca el artefacto CONDITIONAL como máximo.
+- **Herramienta externa caída** (Figma u otra): registra el bloqueo (`BLOCKED`), continúa con lo que no depende de ella y dilo en el informe.

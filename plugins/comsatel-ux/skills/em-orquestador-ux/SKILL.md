@@ -2,7 +2,7 @@
 name: em-orquestador-ux
 description: Orquesta el diseño UX/UI de Comsatel con siete especialistas (ux-requirements-analyzer, user-flow-designer, ui-spec-writer, ux-design-explorer, ux-context-builder, accessibility-reviewer y ux-development-handoff) para llevar historias validadas hasta la Especificación UX (UXS) del paquete y el pase a Desarrollo (HOF) cuando el prototipo está aprobado, con trazabilidad US→UXR→FLW→SCR→UXS→HOF y compuertas humanas. Es el dueño del ciclo obligatorio de retroalimentación. Úsalo cuando pidan gestionar, completar, auditar o retomar el diseño UX/UI de un paquete, preparar pantallas para Desarrollo, cerrar un paquete de diseño (la UXS), evaluar si una pantalla está lista o decidir qué skill UX/UI va y en qué orden, aunque no nombren ninguno. No redacta artefactos propios, no aprueba diseños y no escribe código.
 metadata:
-  version: "2.1.0"
+  version: "2.1.1"
   reemplaza: "ux-ui-orchestrator 1.2.0 (nació del catálogo de Ilver; el original sigue en skillcatalog)"
 ---
 
@@ -29,7 +29,7 @@ No redacta contenido propio: delega y verifica. Arranca donde termina
 Son siete, uno más que el máximo de seis del catálogo: el handoff cierra el paquete cuando
 todos los recursos están validados y no se fusiona con otro (Enzo, 2026-11-28; excepción en
 `pack.yaml`). Fuera del flujo, sin retirarse: `web-atomic-component-designer` (es del Design
-System), `stitch-ui-generator` y `figma-design-validator` (Figma está en pausa). Servicios que
+System) y `figma-design-validator` (Figma está en pausa). Servicios que
 llama sin ser especialistas: `em-gestion-tareas` y `paridad-diseno-desarrollo`.
 
 ## Verificación de arranque

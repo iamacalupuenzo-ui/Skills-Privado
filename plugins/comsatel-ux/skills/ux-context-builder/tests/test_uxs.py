@@ -188,6 +188,9 @@ class BuildUxs(unittest.TestCase):
         self.assertEqual(r["sin_prototipo"], ["SCR-900"])
         self.assertNotIn("DTM", texto)
         self.assertNotIn("ianache", texto)
+        # stitch-ui-generator se retiró el 2026-11-28: la UXS ya no lleva su fila ni su veredicto.
+        self.assertNotIn("| Stitch |", texto)
+        self.assertNotIn("stitch", r["veredictos"])
         self.assertIn("`ux-development-handoff` (handoff del paquete)", texto)
 
     def test_figma_aprobado_es_ready_y_se_ve_en_la_matriz(self):

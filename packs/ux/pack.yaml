@@ -3,8 +3,8 @@ version: 2.0.0
 purpose: Llevar User Stories validadas hasta un paquete de diseño consolidado (UXS), un prototipo aprobado y el pase a Desarrollo (HOF), con trazabilidad US → UXR → FLW → SCR → UXS → HOF y compuertas humanas
 # Estándar de referencia: comsatel-skill-pack-factory v1.2 (un orquestador y como máximo seis especialistas).
 # em-orquestador-ux coordina 7: el handoff cierra el paquete cuando todos los recursos están validados y no se
-# fusiona con otro (Enzo, 2026-11-28). Fuera del flujo, sin retirarse: web-atomic-component-designer (Design System),
-# stitch-ui-generator y figma-design-validator (Figma en pausa).
+# fusiona con otro (Enzo, 2026-11-28). Fuera del flujo, sin retirarse: web-atomic-component-designer (Design System)
+# y figma-design-validator (Figma en pausa). stitch-ui-generator quedó retirado el 2026-11-28: sin uso tras el handoff 2.0.0.
 excepcion_especialistas: El handoff (ux-development-handoff) es el séptimo especialista porque cierra el paquete con todos los recursos validados (Enzo, 2026-11-28).
 skills:
 - name: em-orquestador-ux
@@ -88,7 +88,7 @@ gates:
   criteria:
   - Cada artefacto con SCR → FLW
   - Exploración con cualquier herramienta (Claude Design, Figma, código u otra), registrada con Intent Brief, decisión y capturas guardadas
-  - audit_ux.py --compuerta G4 sin EXPLORACION_SIN_CAPTURA; con Stitch se conserva un solo STP por iniciativa
+  - audit_ux.py --compuerta G4 sin EXPLORACION_SIN_CAPTURA
 - id: G5
   name: Accesibilidad
   criteria:
@@ -201,9 +201,8 @@ human_only:
 - Aprobar un diseño, asignar verified o approved, o registrar una validación en nombre de alguien
 - Elegir entre alternativas de diseño
 - Decidir, flujo por flujo, cómo se gobierna el diseño: explorando en Claude Design o con el prototipo en código validado al terminar de construir
-- Resolver una divergencia Stitch ↔ Figma y aprobar el diseño gobernado
+- Aprobar el diseño gobernado (validation.figma en la SCR, si se usa Figma)
 - Aprobar el pase a Desarrollo (human_review del HOF)
-- Crear un proyecto Stitch (exige autorización explícita)
 # Cada skill con evals/evals.json; npm test lo exige.
 evals:
 - ux-context-builder

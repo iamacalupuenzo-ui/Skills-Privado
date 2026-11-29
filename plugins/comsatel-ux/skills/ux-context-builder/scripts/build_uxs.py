@@ -11,7 +11,6 @@ Opciones:
     --modulo "..."          Plataforma o módulo (por defecto «BackOffice»).
     --construido "..."      Qué está construido y dónde (lo declara una persona; por defecto, «sin información»).
     --responsable "..."     Rol que valida la UXS y confirma las decisiones (por defecto «Responsable de UX/UI»).
-    --stitch usado|no       Si Stitch se usa en el paquete (por defecto «no»: su veredicto es NOT READY, «no se usa»).
     --a-posteriori          Deja constancia de que la UXS se redactó después de producir los artefactos.
     --fecha AAAA-MM-DDTHH:MM:SS-05:00   Marca de generación (por defecto, ahora).
     --salida DIR            Escribe aquí en vez de en design/specs (no toca index.md ni changelog.md).
@@ -448,12 +447,6 @@ def construir(kb, paquete, a):
     else:
         cd, cd_razon = "NOT READY", "Las SCR están completas, pero falta la exploración en baja fidelidad (fase 4), que no se salta."
     p(f"| Exploración en baja fidelidad (fase 4, antes de la UXS) | **{cd}** | {cd_razon} | `ux-design-explorer` |")
-    if a.stitch == "usado":
-        sv = "CONDITIONAL"
-        p("| Stitch | **CONDITIONAL** | Stitch se usa como exploración (fase 4): sus capturas van en la IB y no cuenta como prototipo aprobado | `stitch-ui-generator` |")
-    else:
-        sv = "NOT READY"
-        p("| Stitch | **NOT READY** | No se usa en este paquete. Stitch es exploración, no prototipo aprobado; crear un proyecto exige autorización explícita | `stitch-ui-generator` |")
     sin_figma = [s["id"] for s in d["scr"] if s["prototipo"] != "Figma"]
     fv = "NOT READY" if sin_figma else "READY"
     if not sin_figma:
@@ -498,7 +491,7 @@ def construir(kb, paquete, a):
     p(f"| 1 | `ux-requirements-analyzer`, `user-flow-designer`, `ui-spec-writer` | {rango([x['id'] for x in d['uxr']]) if d['uxr'] else '—'}; {rango(flujos)}; {rango([s['id'] for s in d['scr']])} | Sin pasar por la consolidación; audit_ux.py no se ejecutó en este generador; consultar su informe |")
     p(f"| 2 | `ux-context-builder` | {numero} | Prototipo aprobado en {len(d['scr']) - len(sin_prototipo)} de {len(d['scr'])} pantallas; handoff: {hof_texto} |")
     p()
-    p("**Aislamiento:** rama `ux/<slug>` en un worktree propio. **Efectos externos:** ninguno de este generador (no crea proyectos Stitch ni toca Figma).")
+    p("**Aislamiento:** rama `ux/<slug>` en un worktree propio. **Efectos externos:** ninguno de este generador (no toca Figma).")
     p()
     p("## 8. Validación humana")
     p()
@@ -511,7 +504,7 @@ def construir(kb, paquete, a):
     p()
     resumen = {"paquete": paquete, "numero": numero, "nombre": nombre, "archivo": f"design/specs/{numero}-{slug}.md", "uxr": len(d["uxr"]), "flw": len(d["flw"]), "scr": len(d["scr"]),
                "preguntas_abiertas": n, "handoff": hof["result"], "sin_prototipo": sin_prototipo,
-               "veredictos": {"exploracion": cd, "stitch": sv, "figma": fv, "desarrollo": dev.strip("*"), "qa": qa},
+               "veredictos": {"exploracion": cd, "figma": fv, "desarrollo": dev.strip("*"), "qa": qa},
                "actualiza": bool(existentes)}
     return "\n".join(L), resumen
 
@@ -528,7 +521,7 @@ def actualizar_indice(kb, resumen, nombre, fecha, eol):
     if idx.exists():
         t = read(idx).replace("\r\n", "\n")
         fila = (f"| {resumen['numero']} | [UXS de {resumen['paquete']}: {nombre}]({resumen['archivo']}) | UX Design Specification | draft · {resumen['uxr']} UXR, {resumen['flw']} {plural(resumen['flw'], 'flujo', 'flujos')}, "
-                f"{resumen['scr']} {plural(resumen['scr'], 'pantalla', 'pantallas')}; exploración {resumen['veredictos']['exploracion']}, Stitch {resumen['veredictos']['stitch']}, Figma {resumen['veredictos']['figma']}, QA {resumen['veredictos']['qa']} |")
+                f"{resumen['scr']} {plural(resumen['scr'], 'pantalla', 'pantallas')}; exploración {resumen['veredictos']['exploracion']}, Figma {resumen['veredictos']['figma']}, QA {resumen['veredictos']['qa']} |")
         if resumen["numero"] not in t:
             lineas = t.split("\n")
             ultimo = max((i for i, l in enumerate(lineas) if l.startswith("| UXS-")), default=None)
@@ -562,7 +555,6 @@ def main():
     ap.add_argument("--modulo", default="BackOffice")
     ap.add_argument("--construido", default="Sin información: lo construido se declara a mano al revisar la UXS.")
     ap.add_argument("--responsable", default="Responsable de UX/UI")
-    ap.add_argument("--stitch", choices=["usado", "no"], default="no")
     ap.add_argument("--a-posteriori", action="store_true")
     ap.add_argument("--fecha", default=datetime.now(timezone(timedelta(hours=-5))).strftime("%Y-%m-%dT%H:%M:%S-05:00"))
     ap.add_argument("--salida")
