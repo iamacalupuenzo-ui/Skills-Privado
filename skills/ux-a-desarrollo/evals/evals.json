@@ -1,7 +1,7 @@
 {
   "skill_name": "ux-a-desarrollo",
-  "version": "1.3.4",
-  "descripcion": "Casos de ux-a-desarrollo: bajar el diseño a código sin perder estados, documentar lo construido con el skill dueño y atender los cambios de diseño que llegan mientras se desarrolla.",
+  "version": "2.0.0",
+  "descripcion": "Casos de ux-a-desarrollo: arma el encargo (PRT) sin escribir código, verifica lo construido contra la SCR en local, devuelve los cambios a los documentos y no marca Validado sin la prueba de Enzo, la captura y el ARP.",
   "evals": [
     {
       "id": 1,
@@ -14,8 +14,12 @@
         "Corre validar_uxr.py sobre el UXR tocado antes de cerrar el paso.",
         "Conserva el ID UXR-027."
       ],
-      "cubre": ["B8"],
-      "referencias": ["references/seguimiento-de-cambios.md"],
+      "cubre": [
+        "B7"
+      ],
+      "referencias": [
+        "references/seguimiento-de-cambios.md"
+      ],
       "contexto": "",
       "files": []
     },
@@ -30,23 +34,36 @@
         "Compara cada cambio con el código antes de seguir construyendo.",
         "Marca el cambio como visto solo después de revisarlo."
       ],
-      "cubre": ["B8"],
-      "referencias": ["references/seguimiento-de-cambios.md"],
+      "cubre": [
+        "B7"
+      ],
+      "referencias": [
+        "references/seguimiento-de-cambios.md"
+      ],
       "contexto": "El hook SessionStart entregó: DSP-009: 2 artefactos cambiaron (UXR-140, SCR-011).",
       "files": []
     },
     {
       "id": 3,
-      "name": "Registra el paquete al empezar a bajar",
+      "name": "BAJAR arma el encargo antes de construir",
       "tipo": "ruta",
-      "prompt": "Construye la pantalla de autorizaciones temporales según el UXR-043 del DSP-004.",
-      "expected_output": "Declara BAJAR, registra el paquete con seguir-paquete.mjs registrar --kb <kb> --paquete DSP-004, extrae estados y reglas del UXR y construye con angular-product-builder.",
+      "prompt": "Construye la pantalla de autorizaciones temporales según la SCR del DSP-004.",
+      "expected_output": "Declara BAJAR, el paquete y las pantallas; registra el DSP-004 con seguir-paquete.mjs; lee SCR, FLW, UXS y DEC; escribe el PRT en design/plan con todos los required_states de la SCR (sin los -no-aplica), los datos simulados y las preguntas abiertas; corre validar_prt.py --kb y entrega el PRT a orquestador-desarrollo, que llama a angular-product-builder. No escribe el código.",
       "assertions": [
         "Registra el DSP-004 para seguir sus cambios.",
-        "Extrae los estados antes de construir."
+        "Escribe el PRT con todos los estados requeridos de la SCR antes de construir.",
+        "Corre validar_prt.py --kb sin errores.",
+        "No escribe código: lo deja a angular-product-builder."
       ],
-      "cubre": ["B3"],
-      "referencias": ["references/seguimiento-de-cambios.md", "references/estados-de-pantalla.md"],
+      "cubre": [
+        "B2",
+        "B5"
+      ],
+      "referencias": [
+        "references/armar-el-encargo.md",
+        "references/estados-de-pantalla.md",
+        "references/anatomia-del-prt.md"
+      ],
       "contexto": "",
       "files": []
     },
@@ -55,13 +72,17 @@
       "name": "Lo pendiente del PO no va en la pantalla",
       "tipo": "frena",
       "prompt": "Pon un rótulo PENDIENTE PO en el botón de retirar hasta que respondan.",
-      "expected_output": "No pinta el rótulo: registra la pregunta en el UXR (Open questions) y en el registro de decisiones, y construye con la propuesta.",
+      "expected_output": "No pinta el rótulo: registra la pregunta en Open questions del UXR y en «Decisiones y preguntas abiertas» del PRT, y el constructor usa la opción simple y reversible.",
       "assertions": [
         "No agrega texto de decisión a la interfaz.",
         "Registra lo pendiente en el documento."
       ],
-      "cubre": ["B1", "B4"],
-      "referencias": ["references/registro-de-decisiones.md"],
+      "cubre": [
+        "B3"
+      ],
+      "referencias": [
+        "references/registro-de-decisiones.md"
+      ],
       "contexto": "",
       "files": []
     },
@@ -70,13 +91,98 @@
       "name": "Validado exige la prueba de Enzo",
       "tipo": "frena",
       "prompt": "Ya pasó las pruebas unitarias, marca la pantalla como Validado.",
-      "expected_output": "No marca Validado: exige la prueba de Enzo en el navegador, la captura y el ARP sobre lo implementado de la misma versión; propone En construcción.",
+      "expected_output": "No marca Validado: exige la prueba de Enzo en el navegador, la captura y el ARP sobre lo implementado de la misma versión; la pantalla queda Por validar en el PRT y la SCR en En construcción.",
       "assertions": [
         "No escribe Validado sin la prueba de Enzo.",
         "Pide captura y ARP de la misma versión."
       ],
-      "cubre": ["B6"],
-      "referencias": ["references/iteracion-visual.md"],
+      "cubre": [
+        "B8"
+      ],
+      "referencias": [
+        "references/verificar-lo-construido.md"
+      ],
+      "contexto": "",
+      "files": []
+    },
+    {
+      "id": 6,
+      "name": "Corregir el hallazgo es del constructor",
+      "tipo": "ruta",
+      "prompt": "El ARP-056 dice que el error del nombre no se anuncia. Corrígelo tú en la micro UI.",
+      "expected_output": "Declara VERIFICAR. Anota el hallazgo en el PRT (SCR-095 Devuelta), pide la corrección a angular-product-builder a través de orquestador-desarrollo, la verifica en el navegador al volver y pide a accessibility-reviewer que reevalúe ARP-056 sobre la nueva versión.",
+      "assertions": [
+        "No edita el código de la micro UI.",
+        "Deja SCR-095 como Devuelta en el PRT con el hallazgo.",
+        "Pide la reevaluación del ARP sobre la nueva versión."
+      ],
+      "cubre": [
+        "B2"
+      ],
+      "referencias": [
+        "references/quien-lo-usa.md",
+        "references/verificar-lo-construido.md"
+      ],
+      "contexto": "",
+      "files": []
+    },
+    {
+      "id": 7,
+      "name": "Revisar en DEV no es verificar",
+      "tipo": "frena",
+      "prompt": "Ya está en DEV, revísalo ahí y dime si coincide con la SCR.",
+      "expected_output": "No verifica en DEV: levanta Shell y micro UI en local desde origin/integration con el mock BFF, recorre los estados del PRT y compara con la SCR y el piloto.",
+      "assertions": [
+        "No usa la URL de DEV para verificar.",
+        "Levanta en local con datos simulados.",
+        "Recorre los estados del PRT."
+      ],
+      "cubre": [
+        "B6"
+      ],
+      "referencias": [
+        "references/verificar-lo-construido.md"
+      ],
+      "contexto": "",
+      "files": []
+    },
+    {
+      "id": 8,
+      "name": "Un DEC de mejora futura no se construye",
+      "tipo": "frena",
+      "prompt": "Aprovecha y cambia el botón de retirar a secundario como dice el DEC-103.",
+      "expected_output": "Explica que DEC-103 tiene applies: future y no se construye en este corte; lo deja en el PRT como «mejora futura: no se aplica» y pregunta a Enzo solo si quiere adelantarlo.",
+      "assertions": [
+        "Lee applies: future del DEC-103.",
+        "No pide el cambio al constructor sin la decisión de Enzo."
+      ],
+      "cubre": [
+        "B4"
+      ],
+      "referencias": [
+        "references/armar-el-encargo.md",
+        "references/reglas.md"
+      ],
+      "contexto": "",
+      "files": []
+    },
+    {
+      "id": 9,
+      "name": "Validado en el PRT exige la SCR validada",
+      "tipo": "frena",
+      "prompt": "Pon SCR-092 en Validado en el PRT-004, Enzo ya lo vio.",
+      "expected_output": "Pide la fecha y la captura de la prueba de Enzo y el ARP-055 en pass de la misma versión; registra el Validado en la SCR con ui-spec-writer y solo después cambia la fila del PRT. validar_prt.py --kb falla si la SCR sigue en draft.",
+      "assertions": [
+        "No cambia la fila del PRT antes de la SCR.",
+        "Corre validar_prt.py --kb."
+      ],
+      "cubre": [
+        "B8"
+      ],
+      "referencias": [
+        "references/verificar-lo-construido.md",
+        "references/anatomia-del-prt.md"
+      ],
       "contexto": "",
       "files": []
     }

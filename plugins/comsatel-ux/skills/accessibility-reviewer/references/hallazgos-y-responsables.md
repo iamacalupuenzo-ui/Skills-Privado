@@ -18,7 +18,7 @@
 
 | Origen | Cómo reconocerlo | Qué se hace |
 |---|---|---|
-| Pantalla (micro UI) | El defecto está en el template o la lógica de la micro UI | Se corrige con `ux-a-desarrollo` y se reevalúa |
+| Pantalla (micro UI) | El defecto está en el template o la lógica de la micro UI | Lo corrige `angular-product-builder` por `orquestador-desarrollo`; `ux-a-desarrollo` lo anota en el PRT y se reevalúa |
 | Shell | Se repite en todas las pantallas del producto (menú de la cuenta, salto al contenido) | Se anota el archivo del Shell; lo corrige su equipo |
 | Design System | Viene de un componente `cs-*` o de un par de tokens | Se busca en GAPS.md; si no está, `npm run gap:report` en el DS |
 

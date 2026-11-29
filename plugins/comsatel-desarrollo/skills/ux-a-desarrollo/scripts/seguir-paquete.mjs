@@ -17,7 +17,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-export const CARPETAS = ['design/ux-requirements', 'design/user-flows', 'design/screens', 'design/decisiones'];
+export const CARPETAS = ['design/ux-requirements', 'design/user-flows', 'design/screens', 'decisions/ux-ui/decisiones', 'design/decisiones'];
 const RAMA = 'origin/develop';
 const archivoEstado = () => process.env.UX_SEGUIMIENTO || path.join(os.homedir(), '.claude', 'ux-a-desarrollo', 'seguimiento.json');
 

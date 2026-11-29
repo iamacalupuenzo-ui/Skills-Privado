@@ -19,7 +19,7 @@ description: >
   componentes dentro del sistema de diseño, no clona su repositorio y no copia
   sus demos.
 metadata:
-  version: "2.11.1"
+  version: "2.11.2"
 ---
 
 # Angular Product Builder
@@ -47,7 +47,7 @@ que resuelven y lo adapta con la librería pública.
 Este skill diseña y construye. Versionar, publicar, desplegar y comprobar QA no son de este skill:
 
 - Orden y puertas de todo el trabajo: `orquestador-desarrollo`.
-- De la decisión de UX al código (estados, registro de decisiones, iteración con capturas): `ux-a-desarrollo`.
+- Qué construir en cada pantalla (estados, reglas, textos, datos simulados): el PRT de `ux-a-desarrollo`, que también verifica lo construido contra la SCR.
 - Versión del producto, MR en pareja, despliegue y diagnóstico de QA: `flujo-producto`.
 - Cambios al Design System y su publicación: `flujo-ds`.
 - Pruebas, navegador y servidores locales: `verificar-calidad`.

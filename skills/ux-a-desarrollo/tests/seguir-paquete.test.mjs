@@ -49,6 +49,14 @@ test('registrar y revisar sin cambios', () => {
   assert.match(correr(env, 'revisar').stdout, /DSP-009: sin cambios/);
 });
 
+test('detecta un DEC del paquete en decisions/ux-ui/decisiones', () => {
+  const { origen, kb, env } = preparar();
+  correr(env, 'registrar', '--kb', kb, '--paquete', 'DSP-009');
+  cambiarEnOrigen(origen, 'decisions/ux-ui/decisiones/DEC-103-x.md', 'tags: [ux-ui, decisiones, dsp-009]\nv1\n');
+  const r = correr(env, 'revisar', '--fetch');
+  assert.match(r.stdout, /nuevo\s+decisions\/ux-ui\/decisiones\/DEC-103-x\.md/);
+});
+
 test('detecta un UXR del paquete cambiado por otro', () => {
   const { origen, kb, env } = preparar();
   correr(env, 'registrar', '--kb', kb, '--paquete', 'DSP-009');

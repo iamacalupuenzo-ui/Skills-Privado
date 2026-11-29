@@ -1,6 +1,6 @@
 # Registro de decisiones
 
-Las decisiones abiertas, los desvíos de la fuente y las brechas viven en documentos, no en la pantalla ni en un chat. En el proyecto del DS: `Orquestacion/proyectos/comsatel-ds/objetivos/` (registro de decisiones abiertas, mapa publicado por flujo, estado de publicación para Arquitectura, guía de pruebas).
+Las decisiones abiertas, los desvíos de la fuente y las brechas viven en documentos, no en la pantalla ni en un chat. En la KB, los DEC están en `decisions/ux-ui/decisiones/` (los antiguos, DEC-001 a DEC-010, en `design/decisiones/`). Cada uno lleva `screens`, `flow`, `decided_by`, `decision_date` y `applies` (`now` o `future`); el PRT del paquete los cita en «Decisiones y preguntas abiertas».
 
 ## Cuándo se registra
 

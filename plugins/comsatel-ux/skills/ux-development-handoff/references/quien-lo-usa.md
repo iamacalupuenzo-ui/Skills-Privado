@@ -9,13 +9,14 @@
 ## 1. Dónde está el handoff en el flujo
 
 ```
-UXR → FLW → SCR → IB → UXS → prototipo (código con ux-a-desarrollo, o Figma) → ARP → Validado → HOF → Desarrollo
+UXR → FLW → SCR → IB → UXS → prototipo (código con orquestador-desarrollo y ux-a-desarrollo, o Figma) → ARP → Validado → HOF → Desarrollo
 ```
 
 El HOF es el último paso del diseño: el pase a los desarrolladores cuando el prototipo está
-terminado y aprobado. `ux-a-desarrollo` trabaja antes, mientras se construye el prototipo en
-código, y vuelve a entrar si el HOF devuelve una pantalla. `orquestador-desarrollo` toma el HOF
-para ordenar la construcción o la conexión con el backend.
+terminado y aprobado. Antes, `orquestador-desarrollo` dirige la construcción del prototipo en
+código y `ux-a-desarrollo` deja en el PRT el encargo y la verificación de cada pantalla; el HOF
+toma de ahí las versiones validadas y los datos simulados. Si el HOF devuelve una pantalla, vuelve
+a ese mismo camino. Después del HOF, `orquestador-desarrollo` ordena la conexión con el backend.
 
 ## 2. Quién lee el HOF
 
