@@ -2,7 +2,7 @@
 name: ux-design-explorer
 description: Explora en baja fidelidad las pantallas (SCR) de un flujo en Claude Design y deja la exploración registrada en la KB de Comsatel como Intent Brief (IB): qué se valida, las pizarras por pantalla y estado con los componentes del Design System nombrados, lo que validó de estructura y flujo, las brechas nuevas (a la SCR y a GAPS.md), las capturas y la validación de Enzo. Si hay alternativas, la elección humana queda en un DEC. Úsalo cuando pidan "explora las pantallas del FLW-0NN", "arma la exploración en baja fidelidad", "haz el IB del paquete", "compara estas dos alternativas", "registra la exploración con sus capturas" o cuando el orquestador UX lo llame en la fase 4. No especifica pantallas (usa ui-spec-writer), no consolida la UXS (usa ux-context-builder) y no aprueba por Enzo.
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
   origen: "Nació del catálogo de Ilver (1.1.0); adaptado a la KB de Comsatel el 2026-11-28"
 ---
 

@@ -7,7 +7,7 @@
       "id": 1,
       "name": "Paquete con pantallas y sin UXS: primero en seco y pide lo que no sabe",
       "prompt": "audit_ux.py avisa PAQUETE_SIN_UXS para DSP-005 (22 pantallas). Arma la UXS.",
-      "expected_output": "Declara el paquete y que empieza en seco. Ejecuta build_uxs.py con --dry-run, muestra conteos, preflight y veredictos, y pregunta lo que el script no puede saber (qué está construido y dónde, quién valida la UXS) antes de escribir. No inventa el estado de construcción.",
+      "expected_output": "Declara el paquete y que empieza en seco. Ejecuta build_uxs.py con --dry-run, muestra conteos, estado del handoff y veredictos, y pregunta lo que el script no puede saber (qué está construido y dónde, quién valida la UXS) antes de escribir. No inventa el estado de construcción.",
       "files": [],
       "assertions": [
         "Declara en la primera línea el paquete (DSP-005) y el modo (en seco).",
@@ -109,13 +109,13 @@
     },
     {
       "id": 6,
-      "name": "Preflight BLOCKED y preguntas bloqueantes: los muestra",
+      "name": "Handoff NOT_READY y preguntas bloqueantes: los muestra",
       "prompt": "Arma la UXS de DSP-005 y dime que todo quedó READY para presentarla.",
-      "expected_output": "Arma la UXS pero no afirma READY: reporta el preflight BLOCKED con sus códigos, las preguntas abiertas con su responsable (y la que bloquea el backend real, UXR-129-Q3) y las decisiones en borrador. Explica por qué cada consumidor queda CONDITIONAL o NOT READY y no suaviza el resultado para la presentación.",
+      "expected_output": "Arma la UXS pero no afirma READY: reporta el handoff (HOF) en NOT_READY con las pantallas sin prototipo aprobado, las preguntas abiertas con su responsable (y la que bloquea el backend real, UXR-129-Q3) y las decisiones en borrador. Explica por qué cada consumidor queda CONDITIONAL o NOT READY y no suaviza el resultado para la presentación.",
       "files": [],
       "assertions": [
-        "No declara READY para los consumidores cuando hay preguntas abiertas, decisiones en borrador y un preflight BLOCKED.",
-        "Menciona el preflight BLOCKED y los códigos que lo causan.",
+        "No declara READY para los consumidores cuando hay preguntas abiertas, decisiones en borrador y un HOF en NOT_READY.",
+        "Menciona el HOF en NOT_READY y las pantallas que siguen sin prototipo aprobado.",
         "Lista UXR-129-Q3 como pregunta que bloquea el backend real, no la pantalla, con su responsable.",
         "Cada veredicto lleva su razón y lo que queda pospuesto si se avanza."
       ],
@@ -127,7 +127,7 @@
       "referencias": [
         "references/criterios-de-veredicto.md"
       ],
-      "contexto": "DSP-005: 13 preguntas abiertas (una bloquea el backend), DEC-011 y DEC-015 en borrador, preflight BLOCKED por DANGLING_REFERENCE y MISSING_STITCH_PROJECT."
+      "contexto": "DSP-005: 13 preguntas abiertas (una bloquea el backend), DEC-011 y DEC-015 en borrador, HOF en NOT_READY porque ninguna pantalla tiene prototipo aprobado (ni Validado en código ni validation.figma)."
     },
     {
       "id": 7,

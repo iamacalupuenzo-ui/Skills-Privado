@@ -7,7 +7,6 @@ con la evidencia del KB; quien revisa lo generado las comprueba y completa lo qu
 ## Contenido
 - Regla general
 - Exploración en baja fidelidad
-- Stitch
 - Figma
 - Desarrollo
 - QA
@@ -26,11 +25,7 @@ La exploración no consume la UXS: va antes y la UXS la agrupa (Enzo, 2026-11-26
 - **NOT READY** si algún SCR está incompleto o no hay ninguna IB de los flujos del paquete.
 - **CONDITIONAL** si hay IB pero le faltan las capturas en `captures` (compuerta G4) o la validación de estructura y flujo.
 - **READY** si la IB recorrió los flujos, tiene sus capturas y la validación de Enzo (`accepted`).
-La fila se llamaba «Claude Design (exploración visual)»; el cargador de Notion acepta las dos.
-
-## Stitch, skill `stitch-ui-generator`
-
-Por defecto **NOT READY, «no se usa»** (el equipo explora en Claude Design). Stitch es solo exploración: nunca da un prototipo aprobado.
+La fila se llamaba «Claude Design (exploración visual)»; el cargador de Notion acepta las dos. La UXS ya no lleva fila de Stitch: su skill se retiró el 2026-11-28 y Stitch, si se usa, es solo exploración (nunca prototipo aprobado).
 
 ## Figma, skill `figma-design-validator`
 

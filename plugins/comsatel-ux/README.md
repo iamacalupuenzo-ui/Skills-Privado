@@ -13,7 +13,7 @@ Documentación de UX/UI de CL2 Flotas para Claude Code. `em-orquestador-ux` coor
 | `accessibility-reviewer` | Informe WCAG 2.2 AA (ARP) |
 | `ux-development-handoff` | Paquete de entrega y puerta `DESIGN_READY_FOR_DEV` |
 
-Son 1 orquestador y 7 especialistas. Supera en uno los 6 del estándar a propósito: el handoff cierra el paquete con todos los recursos validados (ver `pack.yaml`). `web-atomic-component-designer`, `stitch-ui-generator` y `figma-design-validator` quedaron fuera del plugin el 2026-11-28.
+Son 1 orquestador y 7 especialistas. Supera en uno los 6 del estándar a propósito: el handoff cierra el paquete con todos los recursos validados (ver `pack.yaml`). `web-atomic-component-designer` y `figma-design-validator` quedaron fuera del plugin el 2026-11-28; `stitch-ui-generator` se retiró del catálogo ese mismo día.
 
 ## Controles que trae
 

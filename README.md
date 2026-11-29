@@ -44,7 +44,6 @@ La decisión y evidencia que justifican la CLI están documentadas en
 | `user-flow-designer` | Activo | Claude Code |
 | `ui-spec-writer` | Activo | Claude Code |
 | `web-atomic-component-designer` | Activo | Claude Code |
-| `stitch-ui-generator` | Activo | Claude Code |
 | `ux-development-handoff` | Activo | Claude Code |
 | `ux-design-explorer` | Activo | Claude Code |
 | `figma-design-validator` | Activo | Claude Code |
@@ -54,11 +53,13 @@ La decisión y evidencia que justifican la CLI están documentadas en
 | `micro-interactions` | Activo (de terceros, MIT, sin modificar): microinteracciones, movimiento y haptics | Claude Code |
 | `m3-expressive` | Activo (de terceros, MIT, copia parcial de solo texto, sin modificar): Material 3 Expressive | Claude Code |
 
+Retirados: `stitch-ui-generator` (2026-11-28, sin uso tras el handoff 2.0.0).
+
 Los skills de terceros llevan su `LICENSE` original, un `LICENSE-UPSTREAM.md` y un `UPSTREAM.json` con el commit del que salieron. Solo se copian los que declaran licencia; los que no la declaran no se vendorizan: ver [`docs/skills-de-terceros-sin-licencia.md`](docs/skills-de-terceros-sin-licencia.md).
 
 ### Skills de documentación de UX y desarrollo
 
-- `orquestador-desarrollo` orquesta el desarrollo (flujo del DS y de los productos, verificación, publicación y despliegue). Su etapa previa es `em-orquestador-ux`, el orquestador de documentación, que coordina `ux-requirements-analyzer`, `user-flow-designer`, `ui-spec-writer`, `web-atomic-component-designer`, `stitch-ui-generator`, `ux-design-explorer`, `figma-design-validator`, `accessibility-reviewer` y `ux-development-handoff`.
+- `orquestador-desarrollo` orquesta el desarrollo (flujo del DS y de los productos, verificación, publicación y despliegue). Su etapa previa es `em-orquestador-ux`, el orquestador de documentación, que coordina `ux-requirements-analyzer`, `user-flow-designer`, `ui-spec-writer`, `web-atomic-component-designer`, `ux-design-explorer`, `figma-design-validator`, `accessibility-reviewer` y `ux-development-handoff`.
 - **Fuente única:** los skills de documentación de UX se editan **aquí**, en `skills/<nombre>/`. La carpeta `.claude/skills` del repositorio `kb-ux-uxr` no es una fuente: es una copia instalada y se pisa al actualizar con `skils`. Un cambio hecho solo allí se pierde. Para cambiar uno: editar en este repositorio, correr `npm test`, publicar y reinstalar.
 - Los skills nuevos están instalados solo en Claude Code; Codex requiere autorización explícita.
 

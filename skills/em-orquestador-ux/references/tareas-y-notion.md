@@ -45,8 +45,8 @@ Con la auditoría limpia, o los errores restantes declarados, cierra según la s
 | Historias de experiencia | `ux-requirements-analyzer` | UXR con resumen «En 30 segundos»; sus preguntas con ficha (contexto, qué se evalúa, alternativas, propuesta o resolución) | Requerimientos UX, Preguntas |
 | Flujos | `user-flow-designer` | Flujos | Flujos |
 | Pantallas | `ui-spec-writer` | Una fila por pantalla | Pantallas |
-| Conjunto | `ux-context-builder` | UXS con el veredicto por consumidor (Claude Design, Stitch, Figma, Desarrollo y QA) | Especificaciones UX |
-| Exploración | `ux-design-explorer` o `stitch-ui-generator` | Exploración y enlace al lienzo | Exploraciones |
+| Conjunto | `ux-context-builder` | UXS con el veredicto por consumidor (Claude Design, Figma, Desarrollo y QA) | Especificaciones UX |
+| Exploración | `ux-design-explorer` | Exploración y enlace al lienzo | Exploraciones |
 
 Con el módulo activo se **omiten** las fases de diseño gobernado en Figma y de handoff (el usuario entrega a desarrollo el paquete completo: historias de experiencia, flujos, pantallas y UXS), y no se emiten los veredictos de Figma ni de Desarrollo. `accessibility-reviewer` verifica lo implementado antes de Validado; no se omite en la vía directa a código. Los resúmenes «En 30 segundos» se redactan para todos los documentos de las historias nuevas y viven solo en Notion.
 

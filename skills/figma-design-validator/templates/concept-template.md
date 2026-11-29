@@ -15,7 +15,7 @@ sources:
 # Design Validation Report
 
 ## Governed design por SCR
-| SCR | file_ref | node_ref | version | Estado | Divergencia con Stitch | Decisión (DD) |
+| SCR | file_ref | node_ref | version | Estado | Diferencias con la SCR | Decisión (DEC) |
 |---|---|---|---|---|---|---|
 
 ## Hallazgos

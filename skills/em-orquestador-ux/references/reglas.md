@@ -46,14 +46,14 @@ decidir. SKILL.md trae cada regla en una línea; aquí está el porqué.
 
 ## 4. Reglas de operación
 
-- **Actualizar, no reemplazar.** IDs permanentes (UXR, FLW, SCR, CMP, TKN, GEN, STP, DD, ARP, HOF). Nunca renumeres ni dupliques.
+- **Actualizar, no reemplazar.** IDs permanentes (UXR, FLW, SCR, CMP, TKN, GEN, DD, ARP, HOF). Nunca renumeres ni dupliques.
 - **Propagar hacia atrás y parar a tiempo** (Enzo, 2026-11-28). Si lo construido difiere, el cambio sube desde lo más cercano al código: SCR → nota en la IB → FLW → UXR → UXS, y se detiene en el primer nivel que ya no cambia (texto o componente: SCR; paso o pantalla: + FLW; capacidad o regla: + UXR y, si es negocio, pregunta al PO). La UXS va siempre al final; la IB no se rehace, se anota como superada por el DEC; la HU no se edita. Detalle en `ux-a-desarrollo/references/seguimiento-de-cambios.md`.
 - **Sin huérfanos.** Todo artefacto de diseño cuelga de FLW/SCR y estos de US/UXR. El único vínculo externo admitido en la SCR es `validation.figma`; Stitch no se enlaza.
-- **Exploración ≠ diseño gobernado.** Claude Design (y Stitch, si se usa) exploran. El diseño se gobierna en Claude Design con un DD humano, o con el prototipo construido en código y validado al terminar de construir; Figma gobierna solo si se usa. Al desarrollo nunca se entrega un artefacto Stitch si existe Figma gobernado.
-- **No inventar.** Ante un vacío (permiso, estado, contenido, token), abre pregunta. No aceptes contenido que Stitch inventó; anótalo.
+- **Exploración ≠ diseño gobernado.** Claude Design explora (Stitch no se usa). El diseño se gobierna en Claude Design con un DD humano, o con el prototipo construido en código y validado al terminar de construir; Figma gobierna solo si se usa. Al desarrollo nunca se entrega una exploración como prototipo aprobado.
+- **No inventar.** Ante un vacío (permiso, estado, contenido, token), abre pregunta. No aceptes contenido que una herramienta de exploración inventó; anótalo.
 - **Accesibilidad es evidencia, no una frase.** Se apoya en la estructura de los componentes del Design System (el contrato de accesibilidad de cada uno); lo propio de cada pantalla se verifica al validar lo construido. Que una herramienta diga "WCAG AA" no es evidencia; `pass` solo si se evaluó.
 - **Preservar contradicciones** entre fuentes; no elijas por tu cuenta.
-- **Verificar en vivo** las referencias Stitch y Figma antes de usarlas; si no se puede, es pregunta abierta, no un dato.
+- **Verificar en vivo** las referencias de Figma antes de usarlas; si no se puede, es pregunta abierta, no un dato.
 - **Fechas y autoría** en frontmatter OKF v0.2: `generated.by` del skill que produjo el archivo (el de la UXS es `ux-context-builder/1.0`), `generated.at` ISO 8601 con `-05:00`.
 - **Solo diseño.** Coordinar la retroalimentación del desarrollo está incluido; escribir su código no. Si el pedido se desliza a negocio/requerimientos, arquitectura o código, detente y señala el skill de la etapa correspondiente.
 
@@ -71,4 +71,4 @@ decidir. SKILL.md trae cada regla en una línea; aquí está el porqué.
 
 ## 6. Informe final al usuario
 
-Incluye siempre el informe de inicio y la matriz de sincronización de `references/ciclo-retroalimentacion.md`. Cierra con un resumen breve, en este orden: escenario y ruta ejecutada; artefactos creados/actualizados; resultado de auditoría y de los validadores (errores restantes); veredictos por consumidor; decisiones humanas pendientes; siguiente skill recomendado. Declara lo que no se pudo verificar u omitió (p. ej. Stitch/Figma inaccesibles).
+Incluye siempre el informe de inicio y la matriz de sincronización de `references/ciclo-retroalimentacion.md`. Cierra con un resumen breve, en este orden: escenario y ruta ejecutada; artefactos creados/actualizados; resultado de auditoría y de los validadores (errores restantes); veredictos por consumidor; decisiones humanas pendientes; siguiente skill recomendado. Declara lo que no se pudo verificar u omitió (p. ej. Figma inaccesible).

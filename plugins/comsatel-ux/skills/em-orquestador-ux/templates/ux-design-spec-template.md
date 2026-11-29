@@ -33,7 +33,7 @@ sources:
 | User Flow | <FLW-NNN> | <enlace> | | |
 | Screen | <SCR-NNN-NN…> | <enlace> | | |
 | Component / Token | <CMP-NNN / TKN-…> | <enlace> | | |
-| Exploración | <GEN-NNN / IB-NNN / STP-…> | <enlace> | | |
+| Exploración | <GEN-NNN / IB-NNN> | <enlace> | | |
 | Accessibility Report | <ARP-…> | <enlace> | | |
 | Design Decision | <DD-NNN> | <enlace> | | |
 | Handoff | <HOF-…> | <enlace> | | |
@@ -49,9 +49,9 @@ sources:
 
 ## 4. Matriz de trazabilidad por pantalla
 
-| SCR | US | UXR | FLW | Estados cubiertos | Exploración | Diseño gobernado | Divergencia | ARP | Preguntas abiertas |
-|---|---|---|---|---|---|---|---|---|---|
-| <SCR-NNN-NN> | | | | | <IB / STP / —> | <Figma ref / —> | none / resolved / open | <pass / fail / inconclusive> | |
+| SCR | US | UXR | FLW | Estados cubiertos | Exploración | Diseño gobernado | ARP | Preguntas abiertas |
+|---|---|---|---|---|---|---|---|---|
+| <SCR-NNN-NN> | | | | | <IB / —> | <Validado en código / Figma ref / —> | <pass / fail / inconclusive> | |
 
 Huérfanos detectados: <UXR sin FLW, CMP sin uso, diseños sin SCR — o "ninguno">.
 
@@ -66,7 +66,6 @@ Huérfanos detectados: <UXR sin FLW, CMP sin uso, diseños sin SCR — o "ningun
 | Consumidor | Veredicto | Razón y bloqueos | Skill siguiente |
 |---|---|---|---|
 | Exploración en baja fidelidad (fase 4, antes de la UXS) | <READY/CONDITIONAL/NOT READY> | <IB con capturas y validación; qué falta> | `ux-design-explorer` |
-| Stitch | | <«no se usa» o sus mínimos> | `stitch-ui-generator` |
 | Figma | | | `figma-design-validator` |
 | Desarrollo | | <NOT READY para el gate formal; CONDITIONAL para construir directo en front end> | construcción directa; `ux-development-handoff` si se gobierna el diseño |
 | QA | | | `test-case-generator` |
@@ -79,7 +78,7 @@ Para cada CONDITIONAL: qué parte del trabajo del consumidor queda pospuesta si 
 |---|---|---|---|
 | <1> | <skill> | <IDs> | <p. ej. validar_scr.py sin errores> |
 
-**Aislamiento:** <worktree ux/<slug> | sin aislamiento — motivo>. **Efectos externos:** <proyectos Stitch / nodos Figma creados o modificados, o "ninguno">.
+**Aislamiento:** <worktree ux/<slug> | sin aislamiento — motivo>. **Efectos externos:** <nodos Figma creados o modificados, o "ninguno">.
 
 ## 8. Validación humana
 

@@ -1,8 +1,8 @@
 ---
 name: figma-design-validator
-description: Usar cuando un diseño en Figma deba validarse contra el bundle OKF y registrarse como diseño gobernado de un SCR-*, o cuando Stitch y Figma difieran para una misma pantalla.
+description: Usar cuando un diseño en Figma deba validarse contra el bundle OKF y registrarse como diseño gobernado de un SCR-*, o cuando el nodo de Figma difiera de su SCR.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # figma-design-validator
@@ -21,7 +21,7 @@ UX-105
 ## Output contract
 - Design Validation Report (`type: Design Validation Report`, OKF v0.2, `status: draft`, `generated.by: figma-design-validator/2.0`, nunca `verified`).
 - Bloque `validation.figma` en la SCR (raíz o la pantalla dentro de `screens`) con `file`, `node`, `version`, `states_covered`, `breakpoints`, `approved_by` y `approved_at` (contrato en `ux-development-handoff/references/prototipo-aprobado.md`).
-- Divergencias Stitch↔Figma listadas con su SCR; sin DD humano quedan `open`.
+- Diferencias entre el nodo de Figma y su SCR listadas; las que piden una elección de diseño quedan abiertas hasta un DEC humano.
 
 ## Preconditions
 El SCR existe con `flow`, requisitos, `required_states`, `responsive`, componentes y tokens. Cada nodo Figma corresponde a un SCR; un nodo sin SCR es huérfano y no se registra.
@@ -35,14 +35,14 @@ El SCR existe con `flow`, requisitos, `required_states`, `responsive`, component
 
 ## Workflow
 1. Leer la SCR; leer el nodo Figma.
-2. Comparar con el SCR (estados, responsive, CMP, TKN, naming) y con el artefacto Stitch si existe; listar diferencias.
-3. Si Stitch y Figma divergen: pedir una decisión humana (`DD-*`; puede producirla `ux-design-explorer`). Sin decisión: `divergence: open`.
+2. Comparar con el SCR (estados, responsive, CMP, TKN, naming); listar diferencias. La exploración (Claude Design u otra) es antecedente, no referencia de aprobación.
+3. Si una diferencia pide elegir entre alternativas: pedir una decisión humana (DEC; puede producirla `ux-design-explorer`). Sin decisión, la pantalla queda `BLOCKED`.
 4. Con la aprobación de Enzo, escribir `validation.figma` en la SCR y correr `ui-spec-writer/scripts/validar_scr.py` sin errores.
 5. Emitir el reporte, actualizar `index.md` y `changelog.md`, y detenerse para revisión humana.
 
 ## Quality gates
 - Cada SCR del alcance tiene `validation.figma` o un `BLOCKED` explícito.
-- Sin `STITCH_FIGMA_DIVERGENCE` sin resolver ni referencias obsoletas.
+- Sin diferencias con la SCR pendientes de decisión ni referencias obsoletas.
 - Tokens vinculados a Variables Figma, no a valores crudos.
 
 ## Failure / blocking behavior
