@@ -140,10 +140,17 @@ def revisar_research(datos: dict, errores: list[str], avisos: list[str]) -> None
         errores.append("`decision_reused: true` sin `motivo` (B8)")
 
 
+# El prototipo aprobado en Figma vive en validation.figma, en la raíz o dentro de screens[i]
+# (ux-development-handoff/references/prototipo-aprobado.md): es la única excepción a B7.
+RUTAS_FIGMA = ("validation.", "screens.validation.")
+
+
 def externas(valor, ruta: str = "") -> list[str]:
     encontradas: list[str] = []
     if isinstance(valor, dict):
         for k, v in valor.items():
+            if str(k).lower() == "figma" and ruta in RUTAS_FIGMA:
+                continue
             if str(k).lower() in EXTERNAS:
                 encontradas.append(f"{ruta}{k}")
             encontradas += externas(v, f"{ruta}{k}.")
@@ -175,7 +182,7 @@ def validar(ruta: Path) -> tuple[list[str], list[str]]:
     if not any(re.fullmatch(r"dsp-\d{3}", t) for t in lista(datos.get("tags"))):
         errores.append("falta la etiqueta `dsp-NNN` en tags (B10)")
     for ext in externas(datos):
-        errores.append(f"referencia externa en el frontmatter: `{ext}` (va en el DTM; B7)")
+        errores.append(f"referencia externa en el frontmatter: `{ext}` (solo se admite en validation.figma; B7)")
 
     lista_pantallas = pantallas(datos)
     for p in lista_pantallas:

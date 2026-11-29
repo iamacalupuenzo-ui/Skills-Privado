@@ -1,75 +1,71 @@
 ---
 name: ux-development-handoff
-description: Usar cuando un diseño UX/UI aprobado deba entregarse a Desarrollo (Developer + agente IA + Superpowers), cuando se pida evaluar DESIGN_READY_FOR_DEV, o cuando Superpowers pida el contexto de diseño para implementar un SCR-*.
+description: Arma el pase a Desarrollo de un paquete de diseño de Comsatel cuando el prototipo está terminado y deja en la KB un HOF (UX Development Handoff) que enlaza la UXS y dice, por pantalla, qué prototipo se aprobó (código validado o Figma), qué construir o conectar, qué datos simulados reemplazar, qué decisiones respetar y qué falta. Calcula la preparación de cada pantalla desde la SCR (READY, CONDITIONAL o NOT_READY) y no deja pasar un paquete con bloqueos. Úsalo cuando pidan «arma el handoff», «haz el pase a Desarrollo», «¿está listo para desarrollo?» o «cierra el paquete de entrega», o cuando audit_ux.py avise la compuerta G7. No construye ni corrige el prototipo (usa ux-a-desarrollo), no evalúa accesibilidad (usa accessibility-reviewer), no valida Figma (usa figma-design-validator) ni aprueba; la aprobación del pase es de Enzo.
 metadata:
-  version: "1.1.1"
+  version: "2.0.0"
+  origen: "Nació en el catálogo de Ilver; adaptado a la KB de Comsatel el 2026-11-28 sin DTM ni Stitch"
 ---
 
-# ux-development-handoff
+# Pase a Desarrollo
 
-## Purpose
-Convertir el diseño aprobado en un **contrato Design-to-Code** verificable: qué Screen implementar, cuál es su `governed_design` (Figma), con qué componentes, tokens, estados, responsive, interacciones y accesibilidad, y con qué lineage. Evalúa el gate `DESIGN_READY_FOR_DEV`.
+Cuando el prototipo de un paquete está terminado y aprobado, arma el documento que reciben los
+desarrolladores. Calcula si cada pantalla está lista desde lo que dice su SCR, no desde lo que se
+espera.
 
-## Input contract
-- DTM (Design Traceability Map) con una entrada por SCR; SCR, FLW, UXR, US/AC, CMP/TKN, DD y Accessibility Reports aprobados.
-- `governed_design` registrado: Figma/Stitch o Claude Design/prototipo según `references/governed-artifacts.md`.
-- MUST receive a governed Context Pack or canonical source artifacts.
+## Verificación de arranque
 
-## Output contract
-- **HOF-*** (`UX Development Handoff`, plantilla en `templates/`): secciones A–N (Requirement Context, User Flow, Screens, Governed Design Reference, Components, Design Tokens, Screen States, Responsive, Interaction Rules, Accessibility, Acceptance Criteria, Design Decisions, Open Questions/Assumptions, Provenance). Referencia IDs; no copia el contenido de SCR/CMP/DTM. Detalle en `references/design-to-code-contract.md`.
-- Registro del gate en el frontmatter: `gate.result` = `PASSED | FAILED | BLOCKED`, evidencia (hallazgos) y `human_review`.
-- Si el gate pasa: insumo para `development-handoff-builder` (Development Context Pack).
-- A solicitud: contexto de implementación por SCR (`dev-context`).
-- OKF v0.2: `status: draft`, `generated.by: ux-development-handoff/2.0`, nunca `verified`.
+1. Ciclo de retroalimentación (B1): informe de inicio de otro agente antes de armar el pase.
+2. El paquete tiene su UXS y sus SCR en la KB; se trabaja en la rama de diseño del paquete.
+3. Cada pantalla tiene un prototipo: código con Shell y micro UI, o Figma en alta fidelidad.
+4. Sin UXS o sin prototipo: BLOCKED, y se devuelve a `ux-context-builder` o a `ux-a-desarrollo`.
 
-## Preconditions
-Cada SCR del alcance tiene entrada DTM, FLW y lineage; ver el DTM en `references/design-traceability-map.md`. El validador compartido está en `validators/` (este paquete).
+## Modos
 
-## Invariants
-- Se entrega a Dev el `governed_design`. Nunca se selecciona un artefacto Stitch cuando existe Figma gobernado; Stitch solo aparece como `exploration_lineage` no autoritativa.
-- **Stitch como diseño gobernado (decisión de `human:ianache`, 2026-10-04: Figma descartado en este repositorio).** Un `governed_design` puede ser `tool: stitch` si es el **mismo artefacto** ya registrado como `exploration_design` de ese SCR, con `project_ref`, `artifact_ref`, `version` y un aprobador humano (`human:<id>`). Se registra con `python validators/cli.py register-governed-stitch --kb knowledge-base --dtm <DTM> --screen <SCR> --artifact-ref <ref> --version <v> --approved-by human:<id> --states … --breakpoints …`; sin `--approved-by` queda `candidate` y el gate no pasa. El agente nunca aporta la aprobación. Si el SCR tiene gobierno de Stitch no se exige la comparación Stitch↔Figma; si hay Figma gobernado, rige Figma.
-- Sin `governed_design` identificable → no hay handoff. Los formatos Claude Design y prototipo requieren su DD humana y evidencia de la versión exacta.
-- La aprobación del gate es humana: el validador nunca escribe `human_review.status: approved`.
-- `PASSED` = comprobaciones automáticas superadas, pendiente de revisión humana.
+| Modo | Señales | Leer |
+|---|---|---|
+| `ARMAR` | «arma el handoff», paquete sin HOF, compuerta G7 | `references/armar-el-pase.md` y `references/anatomia-del-hof.md` |
+| `REVISAR` | «¿está listo para desarrollo?», sin escribir | `references/prototipo-aprobado.md` |
+| `ACTUALIZAR` | Cambió una pantalla después del pase, nuevo corte | `references/armar-el-pase.md`, sección 5 |
 
-## Workflow
+Declarar el modo, el paquete y las pantallas en la primera línea.
 
-Para Claude Design o prototipo validado, leer `references/governed-artifacts.md` y registrar la DD y evidencia con register-governed-artifact antes del gate. Se acepta solo la versión aprobada por una persona; el agente no crea su aprobación.
-1. `python validators/cli.py gate --kb knowledge-base --hof <HOF> [--profile production]`.
-2. Si `FAILED`/`BLOCKED`: no emitir contexto; reportar códigos, SCR y responsable. Corregir upstream; no parchear aquí.
-3. Redactar/actualizar HOF (A–N) por referencias. Registrar `gate` y dejar `human_review: {status: pending}`.
-4. Un humano revisa y registra `human_review.status: approved` con `reviewer: human:<id>`.
-5. Pasar a `development-handoff-builder`; para un SCR concreto: `python validators/cli.py dev-context --kb knowledge-base --screen <SCR>`.
-6. Actualizar `index.md` y `changelog.md` de `knowledge-base/`.
+## Guías por paso
 
-## Quality gates
-`DESIGN_READY_FOR_DEV` (códigos y reglas en `references/design-to-code-contract.md`). Perfil `example` acepta `PLACEHOLDER:`; `production` los rechaza y exige aprobación humana.
-
-## Failure / blocking behavior
-Resultado `BLOCKED` (falta una decisión o dato: Figma gobernado, divergencia sin resolver, pregunta bloqueante, lineage) o `FAILED` (defecto: estado/responsive/a11y/componente/token faltante, referencia obsoleta, proyecto Stitch incorrecto). `FAILED` prevalece. El agente de desarrollo que encuentre una ambigüedad de diseño emite `DESIGN_CONFLICT` (ver `references/superpowers-design-contract.md`).
-
-## Downstream consumers
-`development-handoff-builder` (Development Context Pack) → Developer + AI Coding Agent + Superpowers → QA / Visual Verification.
-
-## Must NOT
-- DO NOT INVENT MISSING INFORMATION.
-- DO NOT PASS DESIGN_READY_FOR_DEV WITH BLOCKING OPEN QUESTIONS.
-- DO NOT ALLOW THE CODING AGENT TO SILENTLY RESOLVE DESIGN AMBIGUITIES.
-- DO NOT TREAT EXPLORATION DESIGN AS GOVERNED DESIGN. DO NOT CREATE ORPHAN DESIGN ARTIFACTS.
-- PRESERVE IDS AND PROVENANCE. HUMAN DECISIONS MUST REMAIN EXPLICIT.
-- No fabricar `verified`, aprobaciones, evidencia a11y ni referencias Stitch/Figma.
-
-## Definition of Done
-HOF con A–N completos por referencia; `gate.result` registrado con evidencia; si `PASSED`, revisión humana solicitada con reviewer identificado; contexto de Dev solo con `governed_design`; todo trazable US → UXR → FLW → SCR → diseño → CMP/TKN → handoff. En CL2 Flotas el paquete se entrega con **dos recursos**: este handoff (la UXS y el documento de entrega, que Desarrollo consulta en el KB) y el pase vivo del paquete (`traspaso-entre-computadoras`); la tarea «Paquete de entrega» se cierra con ambos enlazados en su Resultado.
-
-## Comportamientos bloqueantes
-
-- **B1 — Ciclo de retroalimentación obligatorio.** Al inicio y al cierre de cada desarrollo, mejora, análisis o definición, invocar a `em-orquestador-ux` y leer su [protocolo canónico](https://github.com/iamacalupuenzo-ui/Skills-Privado/blob/main/skills/em-orquestador-ux/references/ciclo-retroalimentacion.md) (resolver primero la versión local de ese skill o la fuente central). Sin informe de un agente de verificación previa distinto de quien construye, no empezar; sin sincronización comprobada, no declarar terminado. El orquestador conserva los formatos y dueños de artefactos; si falta el protocolo, detenerse y reportarlo.
-- **B2 — Un paquete no se da por entregado con un solo recurso.** Antes de cerrar la tarea «Paquete de entrega», comprobar que existen el handoff y el pase vivo de ese paquete y que el Resultado de la tarea los enlaza; si falta uno, declarar cuál y no cerrar (sección C del protocolo canónico).
-
-
-## Racionalizaciones comunes
-
-| Racionalización | Realidad |
+| Cuándo | Leer |
 |---|---|
-| «Es solo un cambio pequeño o un análisis; sincronizo después» | El inicio y el cierre del protocolo canónico son obligatorios; un pendiente de sincronización impide declarar terminado (B1). |
+| Al decidir si una pantalla está lista | `references/prototipo-aprobado.md` |
+| Al reunir lo que necesita Desarrollo | `references/armar-el-pase.md` |
+| Al escribir el HOF | `references/anatomia-del-hof.md` |
+| Al ubicar el pase en el flujo o en una compuerta | `references/quien-lo-usa.md` |
+| Antes de escribir en la KB | `references/reglas.md` |
+
+Plantilla en `templates/HOF.plantilla.md`; ejemplo resuelto en `examples/HOF-001-resumido.md`.
+
+## Cómo se valida
+
+```bash
+python scripts/validar_hof.py <kb>/design/handoff/HOF-NNN-*.md --kb <kb>   # forma y preparación calculada
+python <em-orquestador-ux>/scripts/audit_ux.py <kb> --compuerta G7          # compuerta del pase
+```
+
+## Reglas de bloqueo
+
+Detalle, excusas comunes y señales de alerta en `references/reglas.md`.
+
+- **B1 — Ciclo de retroalimentación obligatorio.** Inicio y cierre según el [protocolo](https://github.com/iamacalupuenzo-ui/Skills-Privado/blob/main/skills/em-orquestador-ux/references/ciclo-retroalimentacion.md) de `em-orquestador-ux`.
+- **B2** — El HOF se arma cuando el prototipo está terminado; no se adelanta.
+- **B3** — `result` nunca es mejor que la preparación calculada desde las SCR.
+- **B4** — Un bloqueo abierto es NOT_READY, aunque su dueño sea el DS o el Shell.
+- **B5** — Se enlaza la UXS y cada SCR; no se copian.
+- **B6** — El HOF queda en draft o in_review; aprobar el pase es de Enzo, con nombre y fecha.
+- **B7** — Lo que no está en la KB se escribe como «lo define Desarrollo» o como pregunta abierta.
+- **B8** — Lo que falta se devuelve a su dueño; el HOF no corrige pantallas ni informes.
+- **B9** — Armar el pase no autoriza subir a la KB: GitLab de Comsatel necesita la autorización de Enzo.
+
+## Cierre
+
+Modo, paquete y pantallas; HOF creado o actualizado con su ruta; resultado con la preparación de
+cada pantalla; bloqueos y condiciones con su dueño; resultado de `validar_hof.py --kb` y de
+`audit_ux.py --compuerta G7`; qué decide Enzo. En CL2 Flotas, la tarea «Paquete de entrega» se
+cierra con dos recursos enlazados: este HOF y el pase vivo del paquete
+(`traspaso-entre-computadoras`). Siguiente: `orquestador-desarrollo`, o el dueño de cada bloqueo.

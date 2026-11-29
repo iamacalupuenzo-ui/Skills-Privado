@@ -62,6 +62,6 @@ Si cambia una fuente del KB, sin importar quién la editó, propón Vigencia = R
 Los artefactos nuevos comienzan en Borrador (`status: draft`). El orquestador solo transcribe cambios de estado aprobados y comprobables:
 
 - Nunca inventes `verified`, `approved`, `human_review.status: approved` ni una validación en nombre de una persona. Registra Validado solo tras la prueba de Enzo, su aprobación, captura y revisión de accesibilidad implementada.
-- **Elegir entre alternativas, resolver una divergencia Stitch↔Figma, aprobar `governed_design` y aprobar el gate son decisiones humanas.** Regístralas (quién, cuándo, qué, por qué) solo cuando el usuario las aporte con nombre y rol; sin autor identificable, queda como información del usuario.
+- **Elegir entre alternativas, aprobar un prototipo en Figma (`validation.figma`) y aprobar el pase a Desarrollo (`human_review` del HOF) son decisiones humanas.** Regístralas (quién, cuándo, qué, por qué) solo cuando el usuario las aporte con nombre y rol; sin autor identificable, queda como información del usuario.
 - Crear un proyecto Stitch exige autorización explícita (`--authorized-by human:<id>`).
 - Termina con una lista de **decisiones humanas pendientes**: pregunta, responsable, prioridad y qué desbloquea.

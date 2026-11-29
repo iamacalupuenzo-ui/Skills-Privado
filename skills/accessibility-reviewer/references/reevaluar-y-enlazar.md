@@ -40,7 +40,7 @@ avisa si difieren.
 | `audit_ux.py --compuerta G5` | CONSTRUCCION_SIN_ARP | SCR en construcción con `validation.accessibility` implemented y el ARP existente |
 | `audit_ux.py --compuerta G5` | A11Y_SIN_PASS | `status: pass` en la SCR |
 | `audit_ux.py` en Validado | VALIDADO_SIN_A11Y_IMPLEMENTADA | ARP implemented con pass, la pantalla en `screen` y la misma versión que `iteration.version` |
-| `ux-development-handoff` | DESIGN_READY_FOR_DEV | ARP con la pantalla en `screen` y `result: pass` |
+| `ux-development-handoff` | `validar_hof.py --kb` | Validado con ARP implemented en pass, la pantalla en `screen` y la misma versión |
 
 El Validado además pide la prueba con Enzo en el navegador y su captura (`validation.by`,
 `browser`, `screenshot`): el ARP no la reemplaza.

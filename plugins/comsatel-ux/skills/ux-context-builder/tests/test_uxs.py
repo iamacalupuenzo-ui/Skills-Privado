@@ -155,6 +155,71 @@ class BuildUxs(unittest.TestCase):
                 self.assertEqual(codigo, 0, salida)
                 self.assertEqual(len(list(Path(tmp).glob("UXS-*.md"))), 1)
 
+    FIGMA = """    validation:
+      figma:
+        file: "https://www.figma.com/design/abc/flotas"
+        node: "1:2"
+        version: "2026-11-28"
+        states_covered: [default, loading, error, disabled]
+        breakpoints: [1440, 320]
+        approved_by: Enzo Macalupu
+        approved_at: 2026-11-28
+---
+"""
+
+    def escribir_scr(self, kb: Path, texto: str):
+        (kb / "design/screens/SCR-900-prueba.md").write_text(texto, encoding="utf-8")
+
+    def escribir_hof(self, kb: Path, resultado: str):
+        p = kb / "design/handoff/HOF-900-prueba.md"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(f"---\nid: HOF-900\nhandoff:\n  package: DSP-099\n  uxs: UXS-001\n  screens: [SCR-900]\n  result: {resultado}\n---\n", encoding="utf-8")
+
+    def test_sin_prototipo_ni_hof_figma_y_desarrollo_not_ready(self):
+        with tempfile.TemporaryDirectory() as d:
+            kb = Path(d)
+            armar_kb(kb)
+            codigo, salida = correr(kb, "--sin-indice")
+            self.assertEqual(codigo, 0, salida)
+            r = resumen(salida)
+            texto = (kb / r["archivo"]).read_text(encoding="utf-8")
+        self.assertEqual(r["veredictos"]["figma"], "NOT READY")
+        self.assertEqual(r["veredictos"]["desarrollo"], "NOT READY")
+        self.assertEqual(r["sin_prototipo"], ["SCR-900"])
+        self.assertNotIn("DTM", texto)
+        self.assertNotIn("ianache", texto)
+        self.assertIn("`ux-development-handoff` (handoff del paquete)", texto)
+
+    def test_figma_aprobado_es_ready_y_se_ve_en_la_matriz(self):
+        with tempfile.TemporaryDirectory() as d:
+            kb = Path(d)
+            armar_kb(kb)
+            self.escribir_scr(kb, SCR.rsplit("---", 1)[0] + self.FIGMA)
+            self.escribir_hof(kb, "READY")
+            codigo, salida = correr(kb, "--sin-indice")
+            self.assertEqual(codigo, 0, salida)
+            r = resumen(salida)
+            texto = (kb / r["archivo"]).read_text(encoding="utf-8")
+            errores, _ = validar_uxs.validar(kb / r["archivo"])
+        self.assertEqual(errores, [])
+        self.assertEqual(r["veredictos"]["figma"], "READY")
+        self.assertEqual(r["veredictos"]["desarrollo"], "READY")
+        self.assertIn("| Figma 2026-11-28 |", texto)
+
+    def test_codigo_validado_se_ve_en_la_matriz_y_hof_not_ready_no_pasa(self):
+        with tempfile.TemporaryDirectory() as d:
+            kb = Path(d)
+            armar_kb(kb)
+            self.escribir_scr(kb, SCR.replace("status: draft", "status: validated\nvalidation:\n  version: web-flotas abc123"))
+            self.escribir_hof(kb, "NOT_READY")
+            _, salida = correr(kb, "--sin-indice")
+            r = resumen(salida)
+            texto = (kb / r["archivo"]).read_text(encoding="utf-8")
+        self.assertIn("| Código web-flotas abc123 |", texto)
+        self.assertEqual(r["veredictos"]["figma"], "NOT READY")
+        self.assertEqual(r["veredictos"]["desarrollo"], "NOT READY")
+        self.assertEqual(r["handoff"], "NOT_READY")
+
     def test_segunda_uxs_se_bloquea(self):
         with tempfile.TemporaryDirectory() as d:
             kb = Path(d)

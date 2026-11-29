@@ -20,8 +20,9 @@ Opciones:
                             sobrescribe la UXS de la KB; el resultado se fusiona por sección.
     --dry-run               Imprime el resumen JSON y no escribe nada.
 
-No inventa: todo sale del frontmatter y de las tablas de preguntas de los artefactos, de los DTM y del preflight del
-validador (`ux-development-handoff/validators/cli.py`). Lo que no puede saber (qué está construido, quién decide) se pasa por
+No inventa: todo sale del frontmatter y de las tablas de preguntas de los artefactos, del prototipo aprobado que registra
+cada SCR (`validation` en código o `validation.figma`; ver ux-development-handoff/references/prototipo-aprobado.md) y del
+`handoff.result` de los HOF del paquete. Lo que no puede saber (qué está construido, quién decide) se pasa por
 parámetro o queda como «sin información». Nunca asigna `verified` ni aprueba nada: la UXS nace en `draft`.
 
 Código de salida: 0 escrita (o dry-run), 1 bloqueada (paquete sin pantallas, UXS ya existente…), 2 uso incorrecto.
@@ -29,7 +30,6 @@ Código de salida: 0 escrita (o dry-run), 1 bloqueada (paquete sin pantallas, UX
 import argparse
 import json
 import re
-import subprocess
 import sys
 import unicodedata
 from datetime import datetime, timezone, timedelta
@@ -42,7 +42,8 @@ except ImportError:  # pragma: no cover
     sys.exit(2)
 
 HERE = Path(__file__).resolve().parent
-VALIDADOR = HERE.parents[1] / "ux-development-handoff" / "validators" / "cli.py"
+CAMPOS_FIGMA = ("file", "node", "version", "approved_by", "approved_at")
+RESULTADOS_HOF = ("READY", "CONDITIONAL", "NOT_READY")
 DSP_TAG = re.compile(r"\bdsp-(\d{3})\b", re.I)
 LEGADO = re.compile(r"cerrad|respondid|resuelt", re.I)
 
@@ -93,8 +94,28 @@ def preguntas(texto, doc_id):
     return out
 
 
+def prototipo(fm_raiz, pantalla):
+    """Prototipo aprobado de una pantalla: ("Figma", versión), ("Código", versión) o (None, None).
+
+    Figma: validation.figma con file, node, version, approved_by y approved_at, en el elemento de screens: o en la raíz.
+    Código: la SCR (o la pantalla) en status validated; la versión es la de validation o, si falta, la de iteration.
+    """
+    for fuente in (pantalla, fm_raiz):
+        val = fuente.get("validation") if isinstance(fuente, dict) else None
+        fig = val.get("figma") if isinstance(val, dict) else None
+        if isinstance(fig, dict) and all(fig.get(c) for c in CAMPOS_FIGMA):
+            return "Figma", str(fig["version"])
+    estado = str(fm_raiz.get("status", pantalla.get("status", ""))).strip().lower()
+    if estado in ("validated", "validado"):
+        junto = {**fm_raiz, **pantalla}
+        val = junto.get("validation") if isinstance(junto.get("validation"), dict) else {}
+        it = junto.get("iteration") if isinstance(junto.get("iteration"), dict) else {}
+        return "Código", str(val.get("version") or it.get("version") or "sin versión")
+    return None, None
+
+
 def juntar(kb, paquete):
-    """Artefactos del paquete: UXR, flujos, pantallas, decisiones, preguntas y DTM."""
+    """Artefactos del paquete: UXR, flujos, pantallas (con su prototipo aprobado), decisiones y preguntas."""
     design = kb / "design"
     uxr, flw, scrdocs, dec, pregs = [], [], [], [], []
     for p in md(design / "ux-requirements", "UXR-*.md"):
@@ -121,8 +142,10 @@ def juntar(kb, paquete):
         for s in listify(fm.get("screens")):
             if isinstance(s, dict) and s.get("id"):
                 estados = listify(s.get("required_states"))
+                fuente, version = prototipo(fm, s)
                 scr.append({"id": str(s["id"]), "rel": rel, "flow": str(s.get("flow", "")), "reqs": [str(x) for x in listify(s.get("requirements"))],
-                            "estados": len(estados), "completo": all(s.get(k) for k in ("flow", "requirements", "required_states", "a11y_requirements"))})
+                            "estados": len(estados), "completo": all(s.get(k) for k in ("flow", "requirements", "required_states", "a11y_requirements")),
+                            "prototipo": fuente, "version": version})
     ids_paquete = {x["id"] for x in uxr} | {x["id"] for x in flw} | {x["id"] for x in scr}
     carpetas_dec = [design / "decisiones", kb / "decisions" / "ux-ui" / "decisiones"]
     for p in [x for c in carpetas_dec for x in md(c, "DEC-*.md")]:
@@ -131,12 +154,7 @@ def juntar(kb, paquete):
         menciona = paquete in texto and any(i in texto for i in ids_paquete)
         if etiqueta_paquete(fm, paquete) or menciona:
             dec.append({"id": str(fm.get("id") or "-".join(p.name.split("-")[:2])), "rel": p.relative_to(kb).as_posix(), "estado": str(fm.get("status", ""))})
-    dtm = {}
-    for p in md(design / "traceability", "DTM-*.md"):
-        for e in listify(frontmatter(p).get("traceability")):
-            if isinstance(e, dict) and e.get("screen"):
-                dtm[str(e["screen"])] = e
-    return {"uxr": uxr, "flw": flw, "scrdocs": scrdocs, "scr": scr, "dec": dec, "pregs": pregs, "dtm": dtm}
+    return {"uxr": uxr, "flw": flw, "scrdocs": scrdocs, "scr": scr, "dec": dec, "pregs": pregs}
 
 
 def intent_briefs(design, flujos):
@@ -152,48 +170,35 @@ def intent_briefs(design, flujos):
             fm = frontmatter(p)
             capturas = [str(c) for c in listify(fm.get("captures"))]
             info[ib] = {"estado": str(fm.get("status", "")),
-                        "capturas": bool(capturas) and all((kb / c).is_file() for c in capturas)}
+                        "capturas": bool(capturas) and all((kb / c).is_file() for c in capturas),
+                        "flujos": [f for f in flujos if re.search(rf"\b{re.escape(f)}\b", t)]}
     return sorted(todos), sorted(cubren), info
 
 
-def preflight(kb, paquete, pantallas):
-    if not VALIDADOR.exists() or not pantallas:
-        return {"status": "sin_ejecutar", "findings": []}
-    r = subprocess.run([sys.executable, str(VALIDADOR), "preflight", "--profile", "production", "--kb", str(kb), "--initiative", paquete,
-                        "--screens", *pantallas], capture_output=True, text=True, encoding="utf-8", timeout=120)
-    try:
-        return json.loads(r.stdout)
-    except ValueError:
-        return {"status": "sin_resultado", "findings": []}
+def hof_del_paquete(kb, paquete, pantallas):
+    """Lee los HOF que cubren el paquete y devuelve el peor handoff.result.
 
-
-def gate_del_paquete(kb, pantallas):
-    """Only a real production gate can declare formal development readiness."""
+    Un HOF cubre el paquete si handoff.package es el paquete o si handoff.screens nombra alguna de sus pantallas.
+    El HOF lo valida ux-development-handoff/scripts/validar_hof.py; aquí solo se lee lo que declara.
+    """
     wanted = set(pantallas)
-    covered, results = set(), []
-    if not VALIDADOR.exists():
-        return {"result": "sin_ejecutar", "findings": []}
+    cubiertas, archivos, resultados = set(), [], []
     for path in sorted((kb / "design" / "handoff").glob("HOF-*.md")):
-        fm = frontmatter(path)
-        scope = wanted.intersection(listify(fm.get("screens")))
-        if not scope or not fm.get("id"):
+        hof = frontmatter(path).get("handoff")
+        if not isinstance(hof, dict):
             continue
-        process = subprocess.run([sys.executable, str(VALIDADOR), "gate", "--profile", "production",
-                                  "--kb", str(kb), "--hof", fm["id"]], capture_output=True,
-                                  text=True, encoding="utf-8", timeout=120)
-        try:
-            result = json.loads(process.stdout)
-        except ValueError:
-            return {"result": "sin_resultado", "findings": []}
-        results.append(result)
-        if process.returncode == 0 and result.get("result") == "PASSED":
-            covered.update(scope)
-    if wanted and covered == wanted and all(r.get("result") == "PASSED" for r in results):
-        return {"result": "PASSED", "findings": [], "screens": sorted(covered)}
-    findings = [f for r in results for f in r.get("findings", [])]
-    status = "FAILED" if any(r.get("result") == "FAILED" for r in results) else "BLOCKED"
-    return {"result": status if results else "sin_HOF", "findings": findings,
-            "pending_screens": sorted(wanted - covered)}
+        alcance = wanted.intersection(str(x) for x in listify(hof.get("screens")))
+        if str(hof.get("package", "")).upper() != paquete and not alcance:
+            continue
+        resultado = str(hof.get("result", "")).strip().upper()
+        archivos.append(path.stem)
+        resultados.append(resultado if resultado in RESULTADOS_HOF else "NOT_READY")
+        if resultado in ("READY", "CONDITIONAL"):
+            cubiertas |= alcance
+    if not archivos:
+        return {"result": "sin_HOF", "archivos": [], "pending_screens": sorted(wanted)}
+    peor = next(r for r in ("NOT_READY", "CONDITIONAL", "READY") if r in resultados)
+    return {"result": peor, "archivos": archivos, "pending_screens": sorted(wanted - cubiertas)}
 
 
 # ---------------------------------------------------------------- redacción
@@ -260,18 +265,14 @@ def construir(kb, paquete, a):
         slug = re.sub(r"^UXS-\d+-", "", existentes[0].stem)
     corte = a.corte or f"las {len(d['scr'])} pantallas del paquete"
     historias = sorted({h for x in d["flw"] for h in x["reqs"] if h.startswith("HU-")} | {h for s in d["scr"] for h in s["reqs"] if h.startswith("HU-")})
-    pf = preflight(kb, paquete, [s["id"] for s in d["scr"]])
-    gate_real = gate_del_paquete(kb, [s["id"] for s in d["scr"]])
-    codigos = {}
-    for f in pf.get("findings", []):
-        codigos[f["code"]] = codigos.get(f["code"], 0) + 1
-    pf_texto = f"**{pf.get('status', 'sin resultado')}**" + (" (" + ", ".join(f"{c} ×{n}" for c, n in codigos.items()) + ")" if codigos else "")
+    hof = hof_del_paquete(kb, paquete, [s["id"] for s in d["scr"]])
+    hof_texto = (f"**{hof['result']}** ({', '.join(hof['archivos'])})" if hof["archivos"] else "sin HOF del paquete")
     ib_todos, ib_cubren, ib_info = intent_briefs(design, [x["id"] for x in d["flw"]])
     ib_sin_capturas = [i for i in ib_cubren if not ib_info[i]["capturas"]]
     ib_pendientes = [i for i in ib_cubren if ib_info[i]["estado"] not in ("accepted", "validated")]
     exploracion_hecha = bool(ib_cubren) and not ib_sin_capturas and not ib_pendientes
-    sin_dtm = [s["id"] for s in d["scr"] if s["id"] not in d["dtm"]]
-    gobernado = all(isinstance(d["dtm"].get(s["id"], {}).get("governed_design"), dict) and d["dtm"][s["id"]]["governed_design"] for s in d["scr"])
+    sin_prototipo = [s["id"] for s in d["scr"] if not s["prototipo"]]
+    gobernado = not sin_prototipo
     borradores = [x for x in d["dec"] if x["estado"] != "accepted"]
     bloqueantes = [q for q in abiertas if not re.match(r"(?i)no", q["bloquea"])]
     resp = a.responsable
@@ -288,7 +289,7 @@ def construir(kb, paquete, a):
     p("type: UX Design Specification")
     p(f'title: "{numero} — {nombre}: especificación de diseño UX/UI"')
     p(f'description: "Especificación consolidada del paquete {paquete}: {len(d["uxr"])} UX Requirements, {len(d["flw"])} {plural(len(d["flw"]), "flujo", "flujos")} y {len(d["scr"])} {plural(len(d["scr"]), "pantalla especificada", "pantallas especificadas")}; '
-      f'{"con" if ib_cubren else "sin"} exploración en baja fidelidad y {"con" if gobernado else "sin"} diseño gobernado registrado."')
+      f'{"con" if ib_cubren else "sin"} exploración en baja fidelidad y {"con" if gobernado else "sin"} prototipo aprobado en todas sus pantallas."')
     p(f"tags: [ux-design-specification, {paquete.lower()}, ux-ui]")
     p("status: draft")
     p("generated:")
@@ -318,7 +319,7 @@ def construir(kb, paquete, a):
     p(f"- **Producto / iniciativa:** CL2 Flotas, {nombre} (paquete {paquete}), {a.modulo}.")
     escenario_b = ", con cambios posteriores por decisión (escenario B)" if d["dec"] else ""
     p(f"- **Escenario orquestado:** A (iniciativa nueva de diseño) hasta C (especificar pantallas){escenario_b}. "
-      f"{'Hay' if ib_cubren else 'No hay'} exploración en baja fidelidad y {'hay' if gobernado else 'no hay'} diseño gobernado: "
+      f"{'Hay' if ib_cubren else 'No hay'} exploración en baja fidelidad y {'hay' if gobernado else 'no hay'} prototipo aprobado en todas las pantallas: "
       f"{'se llegó a D' if ib_cubren else 'no se llegó a D'} ni a E.")
     if scope:
         p(f"- **RQS de origen:** [{paquete}](../../requirements/scope-packs/{scope.name}).")
@@ -350,13 +351,13 @@ def construir(kb, paquete, a):
     if tokens:
         p(f"| Component / Token | TKN-DS | [{tokens.stem}](../tokens/{tokens.name}) | draft | Existente |")
     ib_nota = f"IB-{ib_todos[0][3:]} a {ib_todos[-1]} son de otros paquetes" if ib_todos and not ib_cubren else "ver Intent Briefs"
-    p(f"| Intent Brief y exploración en Claude Design, Accessibility Report, Design Decision, Handoff, Traceability Map | — | — | "
-      f"{'existen en parte' if ib_cubren or d['dtm'] else 'no existen para este paquete'} ({ib_nota}) | {'CONDITIONAL' if ib_cubren else 'NOT READY'} |")
+    p(f"| Intent Brief y exploración en Claude Design, Accessibility Report, Design Decision, Handoff | — | — | "
+      f"{'existen en parte' if ib_cubren or hof['archivos'] else 'no existen para este paquete'} ({ib_nota}) | {'CONDITIONAL' if ib_cubren else 'NOT READY'} |")
     p()
     p("## 3. Resultado de la auditoría")
     p()
-    p(f"- **Herramientas:** audit_ux.py no se ejecutó en este generador; pantallas de este paquete sin entrada en el DTM: {len(sin_dtm)} de {len(d['scr'])}. "
-      f"Preflight (la verificación de Stitch) sobre {len(d['scr'])} pantallas: {pf_texto}. Gate formal de producción: {gate_real['result']}.")
+    p(f"- **Herramientas:** audit_ux.py no se ejecutó en este generador; pantallas de este paquete sin prototipo aprobado (código validado o `validation.figma`): "
+      f"{len(sin_prototipo)} de {len(d['scr'])}. Handoff del paquete: {hof_texto}.")
     p("- **Hallazgos de juicio (references/quality-criteria.md):**")
     p()
     p("| ID | Hallazgo | Severidad | Artefacto y sección | Skill dueño | Estado |")
@@ -378,19 +379,13 @@ def construir(kb, paquete, a):
     if not ib_cubren:
         h("ib", f"No hay exploración en baja fidelidad (IB) de los flujos {rango(flujos)}. La exploración es la fase 4 y no se salta, aunque el front ya esté construido "
                 "(Enzo, 2026-11-26); la UXS la agrupa", "Mayor", f"{rango(flujos)}; `design/explorations`", "`ux-design-explorer`")
-    if codigos.get("DANGLING_REFERENCE"):
-        h("hu", "Las referencias `HU-NN-NN` de los SCR y flujos **no resuelven** para el validador (`DANGLING_REFERENCE`): las historias declaran `id: CL2-US-NNN` y `legacy_id: HU-NN-NN`",
-          "Mayor", "Frontmatter `requirements` de los SCR y FLW de este paquete", "`ui-spec-writer` y `user-flow-designer` (citar el id canónico), o ajuste del validador a `legacy_id`")
     h("a11y", "La accesibilidad de estas pantallas se apoya en la estructura de los componentes del Design System, cuyas guías traen su contrato de accesibilidad (`guidelines/`). "
               "No hay un Accessibility Report por pantalla: lo propio de cada una (orden de foco, mensajes, nombres accesibles) se verifica al validar lo construido",
       "Menor", rango([s["id"] for s in d["scr"]]), "`accessibility-reviewer`, al validar lo construido")
     if not gobernado:
-        h("gob", "El diseño se gobierna de dos formas: en Claude Design, o con el prototipo construido en código y validado al terminar de construir. "
-                 "Para este paquete ninguna está registrada todavía: no hay validación del prototipo" + ("" if ib_cubren else " ni exploración en Claude Design") +
-                 ", y ningún DTM cubre estas pantallas", "Mayor", "DTM; prototipo en `microui-*`", "`ux-design-explorer`, o la validación del prototipo con Desarrollo")
-    if codigos.get("MISSING_STITCH_PROJECT"):
-        h("stitch", "El preflight queda **BLOCKED** por `MISSING_STITCH_PROJECT` (no hay proyecto Stitch): Stitch no se usa en este paquete, así que no bloquea nada y se deja constancia",
-          "Menor", "Preflight", "`stitch-ui-generator`", "No aplica")
+        h("gob", f"{rango(sin_prototipo)} sin prototipo aprobado. Cada pantalla necesita uno de dos: el Validado en código (prueba de {resp} en el navegador, captura y ARP "
+                 "de la misma versión) o `validation.figma` aprobado en su SCR (file, node, version, approved_by y approved_at)",
+          "Mayor", "Bloque `validation` de cada SCR", "`ux-a-desarrollo` y `accessibility-reviewer` (código) o `figma-design-validator` (Figma)")
     if borradores:
         ids = " y ".join(x["id"] for x in borradores)
         h("dec", f"{ids} {'están' if len(borradores) > 1 else 'está'} en borrador: sus decisiones aún no tienen la confirmación registrada de {resp}", "Menor", ", ".join(x["id"] for x in borradores), resp)
@@ -402,24 +397,23 @@ def construir(kb, paquete, a):
     p()
     p("## 4. Matriz de trazabilidad por pantalla")
     p()
-    p("| SCR | US | UXR | FLW | Estados cubiertos | Exploración | Diseño gobernado | Divergencia | ARP | Preguntas abiertas |")
-    p("|---|---|---|---|---|---|---|---|---|---|")
+    p("| SCR | US | UXR | FLW | Estados cubiertos | Exploración | Prototipo aprobado | ARP | Preguntas abiertas |")
+    p("|---|---|---|---|---|---|---|---|---|")
+    arps = {a.stem: read(a) for a in md(design / "accessibility", "ARP-*.md")}
     for s in d["scr"]:
         uxrs = [r for r in s["reqs"] if r.startswith("UXR-")]
         hus = [r for r in s["reqs"] if r.startswith("HU-")]
         qs = [x["id"].replace("UXR-", "") for x in abiertas if any(x["id"].startswith(u + "-") for u in uxrs)]
         preg_txt = f"{len(qs)} por validar ({', '.join(qs)})" if qs else "ninguna"
-        entry = d["dtm"].get(s["id"], {})
-        exp, gov = entry.get("exploration_design") or {}, entry.get("governed_design") or {}
-        governed_text = (str(gov.get("tool", "sin tipo")) + ": " + str(gov.get("version", "sin versión"))) if gov else "—"
-        exploration_text = str(exp.get("artifact_ref", "—"))
-        divergence = str((entry.get("stitch_figma") or {}).get("divergence", "no aplica / no registrado"))
-        p(f"| {s['id']} | {', '.join(hus)} | {', '.join(uxrs)} | {s['flow']} | {s['estados']} estados | {exploration_text} | {governed_text} | {divergence} | Revisar HOF | {preg_txt} |")
+        exploration_text = ", ".join(i for i in ib_cubren if s["flow"] in ib_info[i]["flujos"]) or "—"
+        prototipo_text = f"{s['prototipo']} {s['version']}" if s["prototipo"] else "—"
+        arp_text = ", ".join(k for k, t in arps.items() if re.search(rf"\b{re.escape(s['id'])}\b", t)) or "—"
+        p(f"| {s['id']} | {', '.join(hus)} | {', '.join(uxrs)} | {s['flow']} | {s['estados']} estados | {exploration_text} | {prototipo_text} | {arp_text} | {preg_txt} |")
     p()
-    p("Las columnas muestran el DTM registrado; su presencia no acredita validación. Consultar el resultado del gate y sus ARP: "
-      f"la accesibilidad se apoya en los componentes del Design System y lo propio de cada pantalla se verifica al validar lo construido ({refs['a11y']}).")
+    p("La columna Prototipo aprobado sale del bloque `validation` de cada SCR (código validado o `validation.figma`); el HOF del paquete confirma la preparación. "
+      f"La accesibilidad se apoya en los componentes del Design System y lo propio de cada pantalla se verifica al validar lo construido ({refs['a11y']}).")
     p()
-    p("**Huérfanos:** consultar los hallazgos reales del preflight y del gate; no se declara ausencia por generación de esta tabla.")
+    p("**Huérfanos:** consultar los hallazgos reales de audit_ux.py y de validar_hof.py; no se declara ausencia por generación de esta tabla.")
     p()
     p("## 5. Preguntas abiertas y decisiones humanas pendientes")
     p()
@@ -438,8 +432,6 @@ def construir(kb, paquete, a):
     if not exploracion_hecha:
         clave = refs.get("ib") or refs.get("ibval")
         p(f"| {clave} | {'Hacer la exploración en baja fidelidad de los flujos del paquete' if not ib_cubren else 'Completar la exploración: capturas en `captures` y validación de estructura y flujo'} | {resp} | Media | No | La compuerta G4 y el cierre del paquete |")
-    if "hu" in refs:
-        p(f"| {refs['hu']} | Elegir cómo se resuelve el id canónico de las historias (citar `CL2-US-NNN` o ajustar el validador a `legacy_id`) | {resp} y quien mantiene el validador | Media | El preflight de todos los paquetes y la entrada de Claude Design | Que el preflight deje de dar `FAILED` |")
     p()
     p("## 6. Preparación por consumidor")
     p()
@@ -457,29 +449,40 @@ def construir(kb, paquete, a):
         cd, cd_razon = "NOT READY", "Las SCR están completas, pero falta la exploración en baja fidelidad (fase 4), que no se salta."
     p(f"| Exploración en baja fidelidad (fase 4, antes de la UXS) | **{cd}** | {cd_razon} | `ux-design-explorer` |")
     if a.stitch == "usado":
-        sv = "READY" if pf.get("status") == "READY" else "NOT READY"
-        p(f"| Stitch | **{sv}** | Preflight: {pf_texto} | `stitch-ui-generator` |")
+        sv = "CONDITIONAL"
+        p("| Stitch | **CONDITIONAL** | Stitch se usa como exploración (fase 4): sus capturas van en la IB y no cuenta como prototipo aprobado | `stitch-ui-generator` |")
     else:
-        p("| Stitch | **NOT READY** | No hay proyecto Stitch gobernado y el preflight está BLOCKED; crear uno exige autorización explícita. No se usa en este paquete | `stitch-ui-generator` |")
-    figma_completo = all(d["dtm"].get(s["id"], {}).get("governed_design", {}).get("tool") == "figma" for s in d["scr"])
-    fv = "READY" if figma_completo and gate_real["result"] == "PASSED" else "NOT READY"
-    p(f"| Figma | **{fv}** | {'Todas las pantallas tienen diseño gobernado en el DTM' if gobernado else 'Sin exploración registrada, sin entrada en el DTM, sin acceso ni nodo Figma y sin Accessibility Report. El repositorio descartó Figma como diseño gobernado el 2026-10-04 (decisión de `human:ianache`)'} | `figma-design-validator` |")
+        sv = "NOT READY"
+        p("| Stitch | **NOT READY** | No se usa en este paquete. Stitch es exploración, no prototipo aprobado; crear un proyecto exige autorización explícita | `stitch-ui-generator` |")
+    sin_figma = [s["id"] for s in d["scr"] if s["prototipo"] != "Figma"]
+    fv = "NOT READY" if sin_figma else "READY"
+    if not sin_figma:
+        figma_razon = "Todas las pantallas tienen `validation.figma` aprobado (file, node, version, approved_by y approved_at) en su SCR"
+    else:
+        en_codigo = [s["id"] for s in d["scr"] if s["prototipo"] == "Código"]
+        figma_razon = (f"{len(sin_figma)} de {len(d['scr'])} {plural(len(d['scr']), 'pantalla', 'pantallas')} sin `validation.figma` aprobado en su SCR ({rango(sin_figma)})"
+                       + (f"; {rango(en_codigo)} {'tiene' if len(en_codigo) == 1 else 'tienen'} su prototipo aprobado en código, que no necesita Figma" if en_codigo else ""))
+    p(f"| Figma | **{fv}** | {figma_razon} | `figma-design-validator` |")
     sin_info = a.construido.startswith("Sin información")
     construido = "Todavía no hay información de lo construido de este paquete." if sin_info else (
         "Todavía no hay nada construido de este paquete." if a.construido.startswith("Sin construir") else
-        f"{a.construido} Se construyó directo en front end a partir de los SCR, del Design System y de las decisiones, sin diseño gobernado; lo que ningún diseño cubre se consultó y se registró en decisiones (DEC).")
+        f"{a.construido} Se construyó directo en front end a partir de los SCR, del Design System y de las decisiones; lo que ningún diseño cubre se consultó y se registró en decisiones (DEC).")
     if incompletas:
         dev = "**NOT READY**"
-        dev_razon = f"Hay pantallas incompletas ({', '.join(incompletas[:6])}); sin ellas no se construye ni se pasa el gate."
-    elif gate_real["result"] == "PASSED":
-        dev = "**READY**"
-        dev_razon = "Gate formal de producción PASSED para todas las pantallas, con su revisión humana y evidencia. Esto no acredita merge ni despliegue."
+        dev_razon = f"Hay pantallas incompletas ({', '.join(incompletas[:6])}); sin ellas no hay prototipo que aprobar ni handoff."
+    elif hof["result"] in ("READY", "CONDITIONAL") and not hof["pending_screens"]:
+        dev = f"**{hof['result'].replace('_', ' ')}**"
+        dev_razon = (f"El handoff {', '.join(hof['archivos'])} declara {hof['result']} para todas las pantallas del paquete"
+                     + ("; sus condiciones están en el HOF" if hof["result"] == "CONDITIONAL" else "") + ". Esto no acredita merge ni despliegue.")
     else:
-        dev = "**CONDITIONAL** (prototipo en código, que gobierna el diseño y se valida al terminar de construir); **NOT READY** para el gate formal `DESIGN_READY_FOR_DEV`"
-        dev_razon = ("La vía directa (SCR, Design System y decisiones) es viable porque " + ("ninguna pregunta abierta bloquea una pantalla" if not bloqueantes else "las preguntas bloqueantes afectan solo al backend, no a la pantalla")
-                     + f" y la accesibilidad se apoya en los componentes del Design System. {construido} Gate formal de producción: {gate_real['result']}; registrar la decisión (DEC) y la evidencia exacta no sustituye ejecutar y aprobar el gate. "
-                       "Queda pospuesto: la validación del prototipo al terminar de construir, los textos provisionales y lo que respondan Arquitectura, el PO y Seguridad")
-    p(f"| Desarrollo | {dev} | {dev_razon} | construcción directa; `ux-development-handoff` si se registra el diseño gobernado |")
+        dev = "**NOT READY**"
+        if hof["archivos"]:
+            estado_hof = f"El handoff {', '.join(hof['archivos'])} declara {hof['result']}" + (f" y no cubre {rango(hof['pending_screens'])}" if hof["pending_screens"] and hof["result"] != "NOT_READY" else "")
+        else:
+            estado_hof = "No hay handoff (HOF) del paquete"
+        dev_razon = (f"{estado_hof}. " + (f"{rango(sin_prototipo)} {'sigue' if len(sin_prototipo) == 1 else 'siguen'} sin prototipo aprobado. " if sin_prototipo else "")
+                     + f"{construido} Queda pendiente: el prototipo aprobado de cada pantalla, los textos provisionales y lo que respondan Arquitectura, el PO y Seguridad")
+    p(f"| Desarrollo | {dev} | {dev_razon} | `ux-development-handoff` (handoff del paquete) |")
     total_estados = sum(s["estados"] for s in d["scr"])
     qa = "CONDITIONAL" if abiertas else "READY"
     p(f"| QA | {qa} | Hay criterios de aceptación con resultado visible y {total_estados} estados definidos en {len(d['scr'])} pantallas, con permisos por actor. "
@@ -493,7 +496,7 @@ def construir(kb, paquete, a):
     p("| Pasada | Skill | Artefactos creados o actualizados | Resultado de su verificación |")
     p("|---|---|---|---|")
     p(f"| 1 | `ux-requirements-analyzer`, `user-flow-designer`, `ui-spec-writer` | {rango([x['id'] for x in d['uxr']]) if d['uxr'] else '—'}; {rango(flujos)}; {rango([s['id'] for s in d['scr']])} | Sin pasar por la consolidación; audit_ux.py no se ejecutó en este generador; consultar su informe |")
-    p(f"| 2 | `ux-context-builder` | {numero} | Preflight: {pf_texto}; gate formal: {gate_real['result']} |")
+    p(f"| 2 | `ux-context-builder` | {numero} | Prototipo aprobado en {len(d['scr']) - len(sin_prototipo)} de {len(d['scr'])} pantallas; handoff: {hof_texto} |")
     p()
     p("**Aislamiento:** rama `ux/<slug>` en un worktree propio. **Efectos externos:** ninguno de este generador (no crea proyectos Stitch ni toca Figma).")
     p()
@@ -507,7 +510,8 @@ def construir(kb, paquete, a):
       + (f" y resolver {', '.join(pendientes_val)}" if pendientes_val else "") + ".")
     p()
     resumen = {"paquete": paquete, "numero": numero, "nombre": nombre, "archivo": f"design/specs/{numero}-{slug}.md", "uxr": len(d["uxr"]), "flw": len(d["flw"]), "scr": len(d["scr"]),
-               "preguntas_abiertas": n, "preflight": pf.get("status"), "veredictos": {"exploracion": cd, "stitch": "NOT READY", "figma": fv, "qa": qa},
+               "preguntas_abiertas": n, "handoff": hof["result"], "sin_prototipo": sin_prototipo,
+               "veredictos": {"exploracion": cd, "stitch": sv, "figma": fv, "desarrollo": dev.strip("*"), "qa": qa},
                "actualiza": bool(existentes)}
     return "\n".join(L), resumen
 
@@ -524,7 +528,7 @@ def actualizar_indice(kb, resumen, nombre, fecha, eol):
     if idx.exists():
         t = read(idx).replace("\r\n", "\n")
         fila = (f"| {resumen['numero']} | [UXS de {resumen['paquete']}: {nombre}]({resumen['archivo']}) | UX Design Specification | draft · {resumen['uxr']} UXR, {resumen['flw']} {plural(resumen['flw'], 'flujo', 'flujos')}, "
-                f"{resumen['scr']} {plural(resumen['scr'], 'pantalla', 'pantallas')}; exploración {resumen['veredictos']['exploracion']}, Stitch y Figma NOT READY, QA {resumen['veredictos']['qa']} |")
+                f"{resumen['scr']} {plural(resumen['scr'], 'pantalla', 'pantallas')}; exploración {resumen['veredictos']['exploracion']}, Stitch {resumen['veredictos']['stitch']}, Figma {resumen['veredictos']['figma']}, QA {resumen['veredictos']['qa']} |")
         if resumen["numero"] not in t:
             lineas = t.split("\n")
             ultimo = max((i for i, l in enumerate(lineas) if l.startswith("| UXS-")), default=None)

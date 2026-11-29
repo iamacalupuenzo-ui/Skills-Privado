@@ -9,7 +9,7 @@ description: >
   rama?" o "evaluemos el estatus". No diseña pantallas (usa em-orquestador-ux), no escribe el código de una pantalla
   (usa angular-product-builder) ni gestiona épicas ni Notion (usa product-orchestrator).
 metadata:
-  version: "1.9.0"
+  version: "1.9.1"
 ---
 
 # Orquestador de desarrollo — Comsatel Flotas
@@ -49,7 +49,7 @@ El DS tiene su camino: `feature/<tema>` → `develop` (`-qa`) → `release` (`-p
 
 ## Antes del desarrollo: la documentación de UX
 
-El desarrollo parte de documentación ya generada. Esa etapa tiene su propio orquestador, **`em-orquestador-ux`** (orquestador de documentación), que coordina los skills que producen cada documento: `ux-requirements-analyzer` (UXR), `user-flow-designer` (flujos FLW), `ui-spec-writer` (pantallas SCR, componentes, tokens), `web-atomic-component-designer` (catálogo atómico), `stitch-ui-generator` (exploración) y `ux-development-handoff` (paquete de entrega y puerta `DESIGN_READY_FOR_DEV`). Este orquestador **no** los sustituye ni los repite: si faltan UXR, flujos o pantallas, o la puerta del handoff no pasó, deriva a `em-orquestador-ux` y espera. Cuando el paquete está listo, `ux-a-desarrollo` lo baja a código.
+El desarrollo parte de documentación ya generada. Esa etapa tiene su propio orquestador, **`em-orquestador-ux`** (orquestador de documentación), que coordina los skills que producen cada documento: `ux-requirements-analyzer` (UXR), `user-flow-designer` (flujos FLW), `ui-spec-writer` (pantallas SCR, componentes, tokens), `web-atomic-component-designer` (catálogo atómico), `ux-design-explorer` (exploración), `accessibility-reviewer` (ARP) y `ux-development-handoff` (el pase a Desarrollo, HOF, cuando el prototipo está aprobado). Este orquestador **no** los sustituye ni los repite: si faltan UXR, flujos o pantallas, deriva a `em-orquestador-ux` y espera. `ux-a-desarrollo` construye el prototipo en código con datos simulados; con el HOF en READY o CONDITIONAL, este orquestador ordena la construcción o la conexión con el backend.
 
 ## Segmentos que orquestas
 

@@ -1,6 +1,6 @@
 pack_name: ux
 version: 2.0.0
-purpose: Llevar User Stories validadas hasta un paquete de diseño consolidado (UXS), un diseño gobernado y un handoff DESIGN_READY_FOR_DEV, con trazabilidad US → UXR → FLW → SCR → UXS → DTM y compuertas humanas
+purpose: Llevar User Stories validadas hasta un paquete de diseño consolidado (UXS), un prototipo aprobado y el pase a Desarrollo (HOF), con trazabilidad US → UXR → FLW → SCR → UXS → HOF y compuertas humanas
 # Estándar de referencia: comsatel-skill-pack-factory v1.2 (un orquestador y como máximo seis especialistas).
 # em-orquestador-ux coordina 7: el handoff cierra el paquete cuando todos los recursos están validados y no se
 # fusiona con otro (Enzo, 2026-11-28). Fuera del flujo, sin retirarse: web-atomic-component-designer (Design System),
@@ -30,7 +30,7 @@ skills:
   description: Evalúa WCAG 2.2 AA sobre lo construido y deja el ARP por pantalla enlazado desde la SCR
 - name: ux-development-handoff
   role: specialist
-  description: Paquete de entrega a Desarrollo y puerta DESIGN_READY_FOR_DEV
+  description: Pase a Desarrollo (HOF) cuando el prototipo está aprobado, con la preparación calculada desde las SCR
 # Entrada del pack: historias y reglas ya producidas por af-requirements-orchestrator (RQS con veredicto UX/UI READY o CONDITIONAL).
 upstream:
 - af-requirements-orchestrator
@@ -56,7 +56,7 @@ gates:
 - id: G3
   name: Especificación
   criteria:
-  - El preflight del handoff sin BLOCKED
+  - validar_scr.py sin errores en cada SCR
   - Cada SCR con flow, requirements, required_states y a11y_requirements
   - audit_ux.py --compuerta G3 sin SCR_SIN_INV_DEC; el INV y el DEC de la solución existen y citan el SCR antes de cerrarlo
 - id: GU
@@ -98,12 +98,12 @@ gates:
   name: Diseño gobernado
   criteria:
   - El diseño se gobierna en Claude Design (con DD humano) o con el prototipo en código validado al terminar de construir; el validador del handoff aún no reconoce el prototipo y se registra como decisión
-  - Con Stitch o Figma, governed_design por SCR y divergencia Stitch ↔ Figma en none o resolved, con DD humano
+  - Con Figma, validation.figma aprobado por Enzo en cada SCR
   - Figma es opcional y no bloquea cuando el código fue validado con Enzo, captura y ARP implementado; audit_ux.py --compuerta G6 comprueba esa vía
 - id: G7
   name: Handoff
   criteria:
-  - El gate del handoff sin FAILED ni BLOCKED
+  - validar_hof.py --kb sin errores y result READY o CONDITIONAL
   - Paridad KB-CODIGO obligatoria por paridad-diseno-desarrollo: documentación sincronizada, código final y exit 0 antes del cierre y del MR
   - Revisión humana pendiente registrada
 tasks:
@@ -165,9 +165,9 @@ tasks:
   depends_on:
   - T-07b
   gate: G7
-  condition: hay diseño gobernado en el DTM (Figma, Stitch, Claude Design o prototipo validado, con su contrato y aprobación humana)
+  condition: cada pantalla tiene prototipo aprobado (código validado o validation.figma)
   outputs:
-  - HOF y gate DESIGN_READY_FOR_DEV
+  - HOF con result READY o CONDITIONAL
 - id: T-10
   skill: em-orquestador-ux
   depends_on:
@@ -202,7 +202,7 @@ human_only:
 - Elegir entre alternativas de diseño
 - Decidir, flujo por flujo, cómo se gobierna el diseño: explorando en Claude Design o con el prototipo en código validado al terminar de construir
 - Resolver una divergencia Stitch ↔ Figma y aprobar el diseño gobernado
-- Aprobar el gate DESIGN_READY_FOR_DEV
+- Aprobar el pase a Desarrollo (human_review del HOF)
 - Crear un proyecto Stitch (exige autorización explícita)
 # Cada skill con evals/evals.json; npm test lo exige.
 evals:

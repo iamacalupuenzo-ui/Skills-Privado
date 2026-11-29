@@ -79,6 +79,21 @@ class ValidarScr(unittest.TestCase):
         errores, _ = validar_texto(EJEMPLO.replace("status: draft", "status: draft\nproject_ref: stitch-123"))
         self.assertTrue(any("project_ref" in e for e in errores))
 
+    def test_figma_en_validation_figma_se_admite(self):
+        bloque = ("validation:\n  figma:\n    file: https://www.figma.com/design/abc/flotas\n    node: \"1:2\"\n"
+                  "    version: \"2026-11-28\"\n    approved_by: Enzo Macalupu\n    approved_at: 2026-11-28\n")
+        en_la_raiz = EJEMPLO.replace("status: draft\n", "status: draft\n" + bloque, 1)
+        en_screens = EJEMPLO.replace("  - id: SCR-092\n", "  - id: SCR-092\n" + "".join("    " + l + "\n" for l in bloque.splitlines()), 1)
+        for texto in (en_la_raiz, en_screens):
+            errores, _ = validar_texto(texto)
+            self.assertFalse(any("referencia externa" in e for e in errores), errores)
+
+    def test_figma_ref_suelto_sigue_siendo_error(self):
+        errores, _ = validar_texto(EJEMPLO.replace("  - id: SCR-092\n", "  - id: SCR-092\n    figma_ref: https://www.figma.com/design/abc\n", 1))
+        self.assertTrue(any("figma_ref" in e and "validation.figma" in e for e in errores), errores)
+        errores, _ = validar_texto(EJEMPLO.replace("status: draft\n", "status: draft\nfigma:\n  node: \"1:2\"\n", 1))
+        self.assertTrue(any("`figma`" in e for e in errores), errores)
+
     def test_research_no_aplica_sin_motivo_es_error(self):
         texto = EJEMPLO.split("  motivo:")[0] + "screens:" + EJEMPLO.split("\nscreens:", 1)[1]
         errores, _ = validar_texto(texto)

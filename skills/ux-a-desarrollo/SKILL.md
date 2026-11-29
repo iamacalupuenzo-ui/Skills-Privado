@@ -9,7 +9,7 @@ description: >
   pantalla?" o "compara con el piloto". No diseña (usa em-orquestador-ux), no construye la
   pantalla (usa angular-product-builder) ni publica (usa flujo-producto).
 metadata:
-  version: "1.3.5"
+  version: "1.3.6"
 ---
 
 # De UX a desarrollo
@@ -63,7 +63,7 @@ Mientras construyes, invoca accessibility-reviewer y crea o actualiza el ARP **s
 
 Cada paso verificado en el navegador deja su evidencia en Notion en ese momento: capturas de cada estado y una explicación breve de cómo funciona en la tarea FRONT; la bitácora de construcción y la página de servidores solo marcan y enlazan (`flujo-producto/references/evidencia-de-avance.md`, regla de Enzo del 2026-11-15).
 
-Flujos, Pantallas y Exploraciones siguen Borrador → En revisión → En construcción → Validado. Hay código que referencia su HU/FLW/SCR: propone En construcción; no lo dejes en Borrador. Una rama CLF_Feature_<US> o un merge aislado son evidencia a revisar, no prueba de validación. Validado solo con prueba de Enzo en el navegador, captura y ARP implementado de la misma versión. Figma es opcional cuando el diseño se validó en código.
+Flujos, Pantallas y Exploraciones siguen Borrador → En revisión → En construcción → Validado. Hay código que referencia su HU/FLW/SCR: propone En construcción; no lo dejes en Borrador. Una rama CLF_Feature_<US> o un merge aislado son evidencia a revisar, no prueba de validación. Validado solo con prueba de Enzo en el navegador, captura y ARP implementado de la misma versión. Figma es opcional cuando el diseño se validó en código. Cuando todas las pantallas del paquete tienen el Validado, `ux-development-handoff` arma el pase a Desarrollo (HOF) con esa versión.
 
 ## Compuertas automáticas
 

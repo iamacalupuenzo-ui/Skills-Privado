@@ -1,18 +1,17 @@
-# Governed vs exploration design
+# Prototipo aprobado en Figma
 
 ```
-SCR-021
- ├─ exploration_design  (Stitch)  project_ref → STP, artifact_ref, version      ← lineage
- └─ governed_design     (Figma)   file_ref, node_ref, version, approved_by     ← what Dev builds
+SCR-092
+ └─ validation.figma   file, node, version, states_covered, breakpoints, approved_by, approved_at
 ```
 
-| Situation | `governed_design.status` | `exploration_design.status` | Divergence |
-|---|---|---|---|
-| Only Stitch exists | absent / `candidate` | `current` | n/a → gate `MISSING_GOVERNED_DESIGN` |
-| Figma exists, no human approval | `candidate` | `current` | any |
-| Figma approved, matches Stitch intent | `approved` | `superseded` | `none` |
-| Figma approved, differs from Stitch, decision recorded | `approved` | `superseded` | `resolved` + `decision_ref` (DD-*) |
-| Figma differs from Stitch, no decision | `candidate` | `current` | `open` → gate `STITCH_FIGMA_DIVERGENCE` (BLOCKED) |
-| Figma changed after approval | `stale` | — | → `STALE_FIGMA_REFERENCE` (FAILED) until re-validated |
+| Situación | Qué se hace |
+|---|---|
+| Figma sin aprobación de Enzo | No se escribe `validation.figma`; el reporte queda pendiente |
+| Figma aprobado y cubre todos los `required_states` | Se escribe el bloque; la pantalla queda READY en el HOF |
+| Figma aprobado sin algún estado | Se escribe con los estados vistos; la pantalla queda CONDITIONAL |
+| El nodo cambió después de aprobarse | La aprobación no vale para la nueva versión: se vuelve a validar |
 
-Compare: states, layout structure, components, tokens, copy. A divergence is a *design* difference, not a rendering one. Record each in the Design Validation Report with its SCR.
+Comparar estados, estructura, componentes, tokens y textos contra la SCR, y registrar cada diferencia
+en el Design Validation Report con su SCR. El contrato completo está en
+`ux-development-handoff/references/prototipo-aprobado.md`.

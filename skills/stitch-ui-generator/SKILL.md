@@ -2,10 +2,12 @@
 name: stitch-ui-generator
 description: Usar cuando haya que generar o regenerar UI en Google Stitch para pantallas SCR-* ya especificadas de un flujo FLW-*, o cuando un agente vaya a crear, buscar o reutilizar un proyecto Stitch. No usar para inventar pantallas o flujos.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # stitch-ui-generator
+
+> **Sin uso en Comsatel (2026-11-28).** El registro con `ux-development-handoff/validators/cli.py` (preflight, `register-exploration`, DTM) se retiró con ux-development-handoff 2.0.0. Stitch es solo exploración: si se vuelve a usar, el vínculo se anota en la IB de `ux-design-explorer`, y el prototipo aprobado es código validado o Figma (`ux-development-handoff/references/prototipo-aprobado.md`).
 
 ## Purpose
 Generar UI exploratoria reproducible en Google Stitch **dentro de un único proyecto Stitch gobernado por iniciativa**, y registrar el vínculo SCR ↔ artefacto Stitch. Stitch es `exploration_design`; nunca es por sí mismo el diseño gobernado.

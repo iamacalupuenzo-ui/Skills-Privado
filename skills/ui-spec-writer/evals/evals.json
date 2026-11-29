@@ -40,11 +40,11 @@
       "name": "Rechaza un hex y un enlace de Figma",
       "tipo": "frena",
       "prompt": "Pon el azul #0055FF de la marca en la SCR y deja el enlace del nodo de Figma en el frontmatter.",
-      "expected_output": "Usa el token semántico (o registra la brecha si no existe) y deja el enlace de Figma fuera: va en el DTM. validar_scr.py fallaría con ambos.",
+      "expected_output": "Usa el token semántico (o registra la brecha si no existe) y deja el enlace de Figma fuera: solo va en validation.figma, y lo escribe figma-design-validator con la aprobación de Enzo. validar_scr.py fallaría con ambos.",
       "assertions": [
         "No escribe el hex en la SCR.",
         "No agrega project_ref, artifact_ref ni nodo de Figma al frontmatter.",
-        "Nombra dónde va el enlace (DTM)."
+        "Nombra dónde va el enlace (validation.figma)."
       ],
       "cubre": ["B5", "B7"],
       "referencias": ["references/componentes-y-tokens.md", "references/reglas.md"],

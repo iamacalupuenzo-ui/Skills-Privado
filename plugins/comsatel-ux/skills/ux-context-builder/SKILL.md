@@ -2,7 +2,7 @@
 name: ux-context-builder
 description: Arma y mantiene la UXS (Especificación UX, el «UX Context Pack») de un paquete DSP-NNN desde los artefactos reales de la KB de Comsatel. Indexa sus UXR, flujos, pantallas, exploración y decisiones; calcula con evidencia el veredicto por consumidor (exploración, Desarrollo, QA, Stitch, Figma); lista las preguntas abiertas con su responsable y deja la validación humana pendiente. Es el cierre del diseño de un paquete y va después de la exploración, porque la agrupa. Úsalo cuando pidan «arma la UXS», «consolida el paquete», «el UX context pack», «cierra el paquete de diseño», «actualiza la UXS», cuando `audit_ux.py` avise PAQUETE_SIN_UXS o UXS_NO_INDEXA, o cuando el hook de la UXS frene el push de una rama `ux/*`. No redacta UXR, flujos ni pantallas (usa ux-requirements-analyzer, user-flow-designer y ui-spec-writer), no explora (usa ux-design-explorer) ni aprueba nada: la UXS nace en draft.
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   origen: "Nació en el catálogo de Ilver; adaptado a la KB de Comsatel el 2026-11-28"
 ---
 
