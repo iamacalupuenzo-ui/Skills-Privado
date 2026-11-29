@@ -4,8 +4,10 @@ El responsable de diseño ajusta con capturas anotadas (cajas, medidas en píxel
 
 ## Reparto
 
-- **Pequeño** (espaciado, tamaño, orden, un texto, quitar una etiqueta): se aplica directo y se verifica en el navegador en el mismo turno.
-- **Grande** (modelo de datos, contrato del mock, un componente nuevo): se delega con un encargo escrito (`orquestacion-multi-harness`), con pruebas del módulo, y se verifica al volver.
+Este skill lee la captura, decide qué cambia y lo verifica; el código lo cambia `angular-product-builder` (B2).
+
+- **Pequeño** (espaciado, tamaño, orden, un texto, quitar una etiqueta): se pide a `angular-product-builder` en el mismo turno y se verifica en el navegador.
+- **Grande** (modelo de datos, contrato del mock, un componente nuevo): se agrega al PRT como encargo, `orquestador-desarrollo` lo reparte (puede ser con `orquestacion-multi-harness`) y se verifica al volver.
 - Un cambio que toca el DS no se hace sin confirmación (`flujo-ds`).
 
 ## Cómo leer una captura

@@ -71,7 +71,7 @@ hallazgos (del Design System y del Shell) y el del Producto no existe. El pase e
 | ID | Qué falta y quién lo resuelve | Efecto |
 |---|---|---|
 | B1 | Prueba de Enzo en el navegador y captura de las cinco pantallas (`ux-a-desarrollo`) | Impide el pase |
-| B2 | ARP-055 en fail: H1 es del Design System (`flujo-ds`) y H2 del Shell (`ux-a-desarrollo`) | Impide el pase |
+| B2 | ARP-055 en fail: H1 es del Design System (`flujo-ds`) y H2 del Shell (`orquestador-desarrollo`) | Impide el pase |
 | B3 | ARP de SCR-095 y SCR-096 sobre lo construido (`accessibility-reviewer`) | Impide el pase |
 | C1 | Textos provisionales (UXR-139-Q4 y UXR-140-Q4): Desarrollo usa los de la SCR hasta que el PO los cierre | No impide el pase |
 

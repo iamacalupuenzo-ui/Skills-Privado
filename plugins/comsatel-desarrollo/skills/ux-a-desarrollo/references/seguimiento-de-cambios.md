@@ -11,7 +11,7 @@
 
 | Qué cambió | Quién lo detecta | Qué se hace |
 |---|---|---|
-| Lo construido se aparta del UXR, FLW o SCR | Este skill, al validar en el navegador (B8) | Se actualiza la documentación con el skill dueño de cada artefacto |
+| Lo construido se aparta del UXR, FLW o SCR | Este skill, en el modo VERIFICAR (B7) | Se actualiza la documentación con el skill dueño de cada artefacto |
 | Otro cambió el UXR, FLW, SCR o DEC del paquete | El hook `avisar-cambios-ux.mjs` al empezar la sesión | Se revisa qué cambia en el código y se marca como visto |
 
 ## 2. Lo construido cambia: actualizar la documentación
@@ -28,6 +28,7 @@ rama de la KB, con el skill dueño del artefacto, no a mano:
 | ARP (accesibilidad) | `accessibility-reviewer` | `REEVALUAR` sobre la nueva versión construida, en el mismo ARP con su iteración; `validation.accessibility` de la SCR con la misma versión; `scripts/validar_arp.py --kb` sin errores |
 | UXS | `ux-context-builder` | `ACTUALIZAR`, siempre al final: `build_uxs.py --actualizar --salida <tmp>` y fusión por sección; `scripts/validar_uxs.py` sin errores |
 | Desvío de la fuente | Este skill | DEC en `registro-de-decisiones.md` |
+| PRT | Este skill | Fila de «Cambios devueltos a la documentación»; `scripts/validar_prt.py --kb` sin errores |
 
 **Orden de propagación (hacia atrás, Enzo, 2026-11-28).** El cambio empieza en el artefacto más
 cercano al código y sube: SCR → nota en la IB → FLW → UXR → UXS. Se detiene en el primer nivel

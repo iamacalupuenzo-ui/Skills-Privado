@@ -30,7 +30,7 @@
 | «No pude probar el lector de pantalla, pero seguro pasa» | No evaluado, y queda para la prueba con Enzo (B5). |
 | «Reviso la SCR y adelanto el pass» | Un diagnóstico preliminar es inconclusive (B3). |
 | «Hago un ARP nuevo para la nueva versión» | Mismo ARP, nueva iteración; el historial muestra qué se corrigió. |
-| «Ya que estoy, corrijo el template» | Se propone la corrección; la hace `ux-a-desarrollo` (B10). |
+| «Ya que estoy, corrijo el template» | Se propone la corrección; la hace `angular-product-builder` por `orquestador-desarrollo` y `ux-a-desarrollo` la anota en el PRT (B10). |
 
 ## 3. Señales de alerta
 

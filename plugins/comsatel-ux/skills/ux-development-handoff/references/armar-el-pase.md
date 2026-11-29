@@ -47,9 +47,9 @@ NOT_READY no se corrige en el HOF: se devuelve al dueño.
 
 | Falta | Dueño |
 |---|---|
-| Prueba de Enzo en el navegador o la captura | `ux-a-desarrollo` (iteración) y Enzo |
+| Prueba de Enzo en el navegador o la captura | `ux-a-desarrollo` (modo VERIFICAR, PRT) y Enzo |
 | ARP que no pasa o no existe | `accessibility-reviewer`; si el hallazgo es del DS, `flujo-ds` |
-| Estado sin construir o desvío sin registrar | `ux-a-desarrollo` y el especialista dueño del documento |
+| Estado sin construir o desvío sin registrar | `orquestador-desarrollo` para construirlo; `ux-a-desarrollo` y el especialista dueño del documento para registrarlo |
 | Figma sin aprobar o desactualizado | `figma-design-validator` y Enzo |
 | UXS ausente o desactualizada | `ux-context-builder` |
 

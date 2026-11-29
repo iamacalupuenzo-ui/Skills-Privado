@@ -9,7 +9,7 @@ description: >
   rama?" o "evaluemos el estatus". No diseña pantallas (usa em-orquestador-ux), no escribe el código de una pantalla
   (usa angular-product-builder) ni gestiona épicas ni Notion (usa product-orchestrator).
 metadata:
-  version: "1.9.1"
+  version: "1.9.2"
 ---
 
 # Orquestador de desarrollo — Comsatel Flotas
@@ -49,14 +49,14 @@ El DS tiene su camino: `feature/<tema>` → `develop` (`-qa`) → `release` (`-p
 
 ## Antes del desarrollo: la documentación de UX
 
-El desarrollo parte de documentación ya generada. Esa etapa tiene su propio orquestador, **`em-orquestador-ux`** (orquestador de documentación), que coordina los skills que producen cada documento: `ux-requirements-analyzer` (UXR), `user-flow-designer` (flujos FLW), `ui-spec-writer` (pantallas SCR, componentes, tokens), `web-atomic-component-designer` (catálogo atómico), `ux-design-explorer` (exploración), `accessibility-reviewer` (ARP) y `ux-development-handoff` (el pase a Desarrollo, HOF, cuando el prototipo está aprobado). Este orquestador **no** los sustituye ni los repite: si faltan UXR, flujos o pantallas, deriva a `em-orquestador-ux` y espera. `ux-a-desarrollo` construye el prototipo en código con datos simulados; con el HOF en READY o CONDITIONAL, este orquestador ordena la construcción o la conexión con el backend.
+El desarrollo parte de documentación ya generada. Esa etapa tiene su propio orquestador, **`em-orquestador-ux`** (orquestador de documentación), que coordina los skills que producen cada documento: `ux-requirements-analyzer` (UXR), `user-flow-designer` (flujos FLW), `ui-spec-writer` (pantallas SCR, componentes, tokens), `web-atomic-component-designer` (catálogo atómico), `ux-design-explorer` (exploración), `accessibility-reviewer` (ARP) y `ux-development-handoff` (el pase a Desarrollo, HOF, cuando el prototipo está aprobado). Este orquestador **no** los sustituye ni los repite: si faltan UXR, flujos o pantallas, deriva a `em-orquestador-ux` y espera. El front con datos simulados (el «prototipo en código») lo dirige este orquestador: `ux-a-desarrollo` arma el encargo (PRT) en el paso 2 y verifica contra la SCR en el paso 4, y `angular-product-builder` escribe el código. Con todas las pantallas en Validado, `ux-development-handoff` arma el HOF y el equipo de Desarrollo conecta el backend real.
 
 ## Segmentos que orquestas
 
 | Segmento | Cuándo | Fuente |
 |---|---|---|
 | `em-orquestador-ux` | Falta documentación de UX o el handoff no está listo (etapa previa) | skill |
-| `ux-a-desarrollo` | Hay UXR, flujo o decisión del PO que baja a código | skill |
+| `ux-a-desarrollo` | Voz de UX: arma el encargo (PRT) antes de construir y verifica lo construido contra la SCR hasta el Validado | skill |
 | `angular-product-builder` | Construir la pantalla o el flujo con el DS | skill |
 | `flujo-producto` | Versionar, publicar y desplegar un producto; subir el DS a un producto | skill |
 | `flujo-ds` | Cambiar, versionar, publicar o registrar brechas del DS | skill |
@@ -85,7 +85,7 @@ El desarrollo parte de documentación ya generada. Esa etapa tiene su propio orq
 | Edita `ui-components` (componente, token, guía, `GAPS.md`) | `flujo-ds` |
 | Edita `web-backoffice`, `web-flotas`, `microui-*` o `flotas-web-bff` | `flujo-producto` |
 | Falta UXR, flujo, pantalla (SCR) o el handoff no pasó la puerta | `em-orquestador-ux` primero; no se construye sin ese paquete |
-| Hay UXR, flujo, UXS o una decisión del PO por bajar | `ux-a-desarrollo` y luego construir |
+| Hay SCR, flujo, UXS o una decisión del PO por bajar | `ux-a-desarrollo` (modo BAJAR, PRT) y luego construir |
 | Falta un componente del DS | Construir en el producto con una API migrable, registrar la brecha (`flujo-producto`) y subirlo al DS por olas (`flujo-ds`) |
 | Subir el DS a los productos | `flujo-ds` hasta que el paquete esté en el registro; después `flujo-producto` en pareja, dentro de la rama de la historia que lo necesita |
 | Una rama mezcla dos historias, o hay que nombrar la rama | `flujo-producto`, modo `RAMAS` |
@@ -95,9 +95,9 @@ El desarrollo parte de documentación ya generada. Esa etapa tiene su propio orq
 
 1. **Alcance.** Qué cambia, en qué repos, qué depende de qué. Puerta: el usuario valida el alcance si toca el DS o varios repos.
 1b. **Dónde se desarrolla.** Rama nueva desde `origin/integration` cuando el equipo ya trabaja ahí (si no, desde `origin/develop`), en un worktree propio que no sea el del `ng serve`. Datos sin interfaz en `core/`, UI reutilizable en `shared/`, pantalla en `features/` (`angular-product-builder`, B20 a B24). Puerta: `simular_fusion.py` sin choques o con la integración decidida, y la búsqueda de trabajo existente hecha.
-2. **Fuente de UX.** `ux-a-desarrollo` si hay decisiones por bajar. Puerta: lo pendiente del PO queda en un documento, nunca como rótulo en la UI.
+2. **Encargo de UX.** `ux-a-desarrollo`, modo BAJAR: el PRT con los estados, reglas, textos y datos simulados de cada SCR. Puerta: `validar_prt.py --kb` sin errores; lo pendiente del PO queda en el documento, nunca como rótulo en la UI.
 3. **Construcción.** `angular-product-builder` (o `flujo-ds` si es el DS). Mejoras pequeñas, directas; grandes, delegadas.
-4. **Verificación.** `verificar-calidad`. Puerta: `puertos_libres.py` antes de levantar; módulo verde, `lint` y `test:rules` en cada iteración, y verificado en el navegador. Antes de cada commit: `revisar_capas.py` (`angular-product-builder`) y `revisar_ds.py` (`flujo-producto`).
+4. **Verificación.** `verificar-calidad` (¿funciona?) y `ux-a-desarrollo`, modo VERIFICAR (¿es lo que decidió el diseño?; lo que cambió vuelve a la SCR, el FLW o el UXR). Puerta: `puertos_libres.py` antes de levantar; módulo verde, `lint` y `test:rules` en cada iteración, y verificado en el navegador. Antes de cada commit: `revisar_capas.py` (`angular-product-builder`) y `revisar_ds.py` (`flujo-producto`).
 5. **Confirmación.** El usuario valida lo visual. Nada se sube sin ese visto bueno.
 6. **Publicación.** `flujo-producto` o `flujo-ds`. Puerta: `puertas.py` (`verificar-calidad`) en verde sobre cada punta, con lo que ya fallaba separado; `simular_fusion.py` sin choques con la rama destino; `revisar_ds.py` sin hallazgos y la pareja con la misma versión; versión subida; MR a `integration` (productos, revisa Luis) o a `develop` (DS y KB, revisa César). Una pieza que depende de una rama del DS sin publicar no va a MR (`flujo-ds`, B10).
 7. **Comprobación en DEV.** El pipeline de `integration` desplegó y DEV responde de verdad. QA (`develop`) es el tramo de desarrollo.

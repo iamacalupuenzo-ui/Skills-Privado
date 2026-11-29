@@ -16,7 +16,7 @@ nunca en un mapa aparte. Hay dos fuentes y una pantalla usa una de ellas:
 
 | Fuente | Cuándo | Quién deja la evidencia |
 |---|---|---|
-| Código | Las pantallas en Angular con datos simulados (micro UI, Shell y DS) | `ux-a-desarrollo` construye, Enzo prueba en el navegador, `accessibility-reviewer` deja el ARP |
+| Código | Las pantallas en Angular con datos simulados (micro UI, Shell y DS) | `orquestador-desarrollo` dirige la construcción y `ux-a-desarrollo` la verifica contra la SCR (PRT); Enzo prueba en el navegador, `accessibility-reviewer` deja el ARP |
 | Figma | Prototipo en alta fidelidad | `figma-design-validator` compara el nodo con la SCR y registra el bloque |
 
 Stitch y Claude Design son exploración (la IB), no prototipo aprobado.

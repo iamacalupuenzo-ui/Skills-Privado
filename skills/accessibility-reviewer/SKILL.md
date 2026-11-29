@@ -2,7 +2,7 @@
 name: accessibility-reviewer
 description: Evalúa WCAG 2.2 AA sobre lo construido (micro UI, Shell y Design System levantados en local con datos simulados) y deja en la KB de Comsatel un ARP (Accessibility Report) por pantalla o grupo de pantallas, enlazado desde la SCR. Mide con navegador, axe y teclado; dice si cada hallazgo es de la pantalla, del Shell o del Design System y lleva lo del DS a GAPS.md; reevalúa cada versión sin perder el historial y frena el Validado mientras falte evidencia sobre lo implementado. Úsalo cuando pidan «evalúa la accesibilidad», «haz el ARP», «revisa WCAG de esta pantalla» o «reevalúa tras el arreglo», o cuando audit_ux.py avise CONSTRUCCION_SIN_ARP, A11Y_SIN_PASS o VALIDADO_SIN_A11Y_IMPLEMENTADA. Sobre una SCR o Figma solo hace un diagnóstico preliminar, que nunca da pass. No corrige el front (usa ux-a-desarrollo), no cambia el Design System (usa flujo-ds) ni aprueba; la prueba con Enzo en el navegador es humana.
 metadata:
-  version: "2.0.1"
+  version: "2.0.2"
   origen: "Nació en el catálogo de Ilver; adaptado a la KB de Comsatel el 2026-11-28"
 ---
 
@@ -69,4 +69,4 @@ Detalle, excusas comunes y señales de alerta en `references/reglas.md`.
 Modo, pantallas y versión; ARP creado o actualizado con su ruta; resultado y bloqueantes con su
 dueño; qué quedó sin evaluar; brechas llevadas a GAPS.md; `validation.accessibility` de la SCR
 actualizado; resultado de `validar_arp.py --kb` y de `audit_ux.py --compuerta G5`; qué decide
-Enzo. Siguiente: corregir con `ux-a-desarrollo` y reevaluar, o `ux-development-handoff` si pasa.
+Enzo. Siguiente: corregir con `orquestador-desarrollo` (lo anota `ux-a-desarrollo` en el PRT) y reevaluar, o `ux-development-handoff` si pasa.
