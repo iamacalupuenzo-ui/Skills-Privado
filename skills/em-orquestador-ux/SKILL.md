@@ -2,7 +2,7 @@
 name: em-orquestador-ux
 description: Orquesta el diseño UX/UI de Comsatel con siete especialistas (em-ux-requisitos, em-ux-flujos, em-ux-pantallas, em-ux-exploracion, em-ux-especificacion, em-ux-accesibilidad y em-ux-entrega-a-desarrollo) para llevar historias validadas hasta la Especificación UX (UXS) del paquete y el pase a Desarrollo (HOF) cuando el prototipo está aprobado, con trazabilidad US→UXR→FLW→SCR→UXS→HOF y compuertas humanas. Es el dueño del ciclo obligatorio de retroalimentación. Úsalo cuando pidan gestionar, completar, auditar o retomar el diseño UX/UI de un paquete, preparar pantallas para Desarrollo, cerrar un paquete de diseño (la UXS), evaluar si una pantalla está lista o decidir qué skill UX/UI va y en qué orden, aunque no nombren ninguno. No redacta artefactos propios, no aprueba diseños y no escribe código.
 metadata:
-  version: "2.1.3"
+  version: "2.1.4"
   reemplaza: "ux-ui-orchestrator 1.2.0 (nació del catálogo de Ilver; el original sigue en skillcatalog)"
 ---
 

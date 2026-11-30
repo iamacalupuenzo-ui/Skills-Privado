@@ -44,9 +44,10 @@ const scr = unicos(s4.split("\n").map((l) => (/^\| (SCR-\d+) \|/.exec(l) || [])[
 const preg = unicos(s5.split("\n").map((l) => (/^\| ((?:UXR|FLW|SCR)-\d+-Q\d+) \|/.exec(l) || [])[1]).filter(Boolean));
 // Veredictos: se transcriben de la tabla «6. Preparación por consumidor»
 const veredicto = (consumidor) => (new RegExp("\\| " + consumidor + " \\| \\**(READY|CONDITIONAL|NOT READY)").exec(sec(6)) || [])[1] || null;
-// El veredicto de la exploración en baja fidelidad (antes «Claude Design (exploración visual)») queda en el cuerpo de la UXS. La propiedad de la base se llama hoy «Veredicto Stitch» y NO se usa para ese veredicto
-// (quedaría mal etiquetado). Si algún día existe una propiedad propia, definir NOTION_PROP_DISENO con su nombre.
-const PROP_DISENO = process.env.NOTION_PROP_DISENO || null;
+// El veredicto de la exploración en baja fidelidad (antes «Claude Design (exploración visual)») va a la propiedad
+// «Veredicto de exploración» (antes «Veredicto Stitch», renombrada por Enzo el 2026-11-30). Si la UXS no tiene esa fila,
+// se deja vacía. NOTION_PROP_DISENO sobrescribe el nombre; con NOTION_PROP_DISENO="" no se escribe.
+const PROP_DISENO = process.env.NOTION_PROP_DISENO ?? "Veredicto de exploración";
 const vDiseno = veredicto("(?:Claude Design \\(exploración visual\\)|Exploración en baja fidelidad \\(fase 4, antes de la UXS\\))"), vQA = veredicto("QA");
 const fechaEsp = (/^\s+at:\s*"(\d{4}-\d{2}-\d{2})/m.exec(txt) || [, hoy])[1];
 
@@ -60,7 +61,7 @@ const meta = {
     "Fecha de la especificación": { date: { start: fechaEsp } },
     "Producto": { relation: [{ id: PRODUCTO }] },
     "Nivel de cierre": { select: { name: "En curso" } },
-  }, vDiseno && PROP_DISENO ? { [PROP_DISENO]: { select: { name: vDiseno } } } : {}, vQA ? { "Veredicto QA": { select: { name: vQA } } } : {}),
+  }, PROP_DISENO ? { [PROP_DISENO]: vDiseno ? { select: { name: vDiseno } } : { select: null } } : {}, vQA ? { "Veredicto QA": { select: { name: vQA } } } : {}),
   relations: {
     "Paquetes de alcance": { ds: DS.paq, ids: [paquete] },
     "Historias": { ds: DS.hu, ids: historias },
