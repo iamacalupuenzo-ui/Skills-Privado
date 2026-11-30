@@ -41,9 +41,14 @@ De: Enzo Macalupu (UX/UI). Para: <quien preguntó>, con copia a <los de la consu
 
 ## Punto N · <título de la consulta>
 
+- **Contexto:** qué es el <DSP/HU/TC> citado (una frase, sin suponer que Enzo recuerda el código) y qué funcionalidad o diseño abarca.
+- **Lo que se consulta:** la pregunta exacta y cómo cambia el flujo: **antes** estaba …; **ahora** …
 - **Respuesta (etiqueta):** <texto; con la ruta de la fuente y su estado>
 - **Qué desbloquea:** <los casos o pantallas que lo necesitan, como lo dice la consulta>
-- **Opciones** (solo si es «Decisión de Enzo»): A, B, C como en la consulta, con efecto de cada una.
+- **Conocimiento de alternativas** (solo si es «Decisión de Enzo»), con el efecto de cada una:
+  a. Puedes mantener …
+  b. Debe cambiar debido a …
+  c. … (las que hagan falta)
 - **Recomendada (IA):** <opción y razón con fuente>. La decisión es de Enzo.
 
 ## Para tu conocimiento
@@ -56,5 +61,7 @@ De: Enzo Macalupu (UX/UI). Para: <quien preguntó>, con copia a <los de la consu
 
 **Pregunta de comprobación:** <una pregunta cuya respuesta confirme que se entendió lo esencial.>
 ```
+
+Reglas de alcance (Enzo, 2026-11-30): un hilo por consulta, sin mezclar hilos ni áreas; solo se responden las preguntas dirigidas a Enzo o a UX/UI, las demás se listan como «Otra área: no nos pertenece» sin responderlas; cada punto lleva Contexto y «antes/ahora» antes de las alternativas.
 
 Reglas: `status: draft` siempre (solo Enzo lo pasa a `accepted`); `human-reviewed` nunca `true`; cada respuesta firme lleva ruta y fila de su fuente; lo propuesto se rotula «Propuesta UX» en la misma línea.
