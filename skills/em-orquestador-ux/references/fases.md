@@ -83,15 +83,15 @@ Orden canónico (omite lo que el escenario no necesite):
 
 | Fase | Skill | Compuerta para pasar a la siguiente |
 |---|---|---|
-| 1 Requisitos UX | `ux-requirements-analyzer` | Cada UXR con lineage a US/AC; actor, permisos y estados; vacíos como preguntas |
-| 2 Flujos | `user-flow-designer` | Happy path, excepciones, permisos y estados; `screens` declarado |
-| 3 Especificación | `ui-spec-writer` (+ `web-atomic-component-designer` si hay librería) | `validar_scr.py` sin errores; cada SCR con `flow`, `requirements`, `required_states`, `a11y_requirements`; investigación dentro de Pantallas con INV y DEC; `audit_ux.py --compuerta G3` sin error |
-| 3b Componentes preliminares | `ui-spec-writer` | Cada SCR con su tabla pieza → componente del Design System (existe o brecha con su código de GAPS.md) |
-| 4 Exploración en baja fidelidad (**obligatoria**, Enzo 2026-11-26) | `ux-design-explorer` (Claude Design, Figma, código u otra); registra el IB | Lee las SCR y su lista preliminar, no la UXS; valida estructura y flujo; brechas nuevas a la SCR y a GAPS.md (`npm run gap:report` en ui-components); capturas guardadas; `audit_ux.py --compuerta G4` sin error |
-| 4b Consolidación (**GU**): la UXS agrupa todo, exploración incluida | `ux-context-builder` | `audit_ux.py --exigir-uxs` sin `PAQUETE_SIN_UXS` para el paquete; veredicto por consumidor con su razón; preguntas abiertas con responsable; validación humana pendiente |
-| 5 Accesibilidad durante la construcción | `accessibility-reviewer`, sobre micro UI, shell y DS implementados | ARP creado y actualizado mientras se construye, con accesibilidad evaluada sobre lo implementado antes de Validado; ARP con versión evaluada, resultados y evidencia; ningún `pass` sin evaluar; `fail`/`inconclusive` visibles |
-| 6 Prototipo aprobado | El prototipo en código validado (construye `orquestador-desarrollo`, verifica `ux-a-desarrollo` con el PRT; prueba de Enzo y ARP) o Figma en alta fidelidad (`figma-design-validator`) | Cada pantalla validada en código o con `validation.figma` aprobado en su SCR (`ux-development-handoff/references/prototipo-aprobado.md`); `audit_ux.py --compuerta G6` sin error |
-| 7 Handoff | `ux-development-handoff` | HOF del paquete con `validar_hof.py --kb` sin errores y `result` READY o CONDITIONAL; `audit_ux.py --compuerta G7`; revisión humana pendiente registrada |
+| 1 Requisitos UX | `em-ux-requisitos` | Cada UXR con lineage a US/AC; actor, permisos y estados; vacíos como preguntas |
+| 2 Flujos | `em-ux-flujos` | Happy path, excepciones, permisos y estados; `screens` declarado |
+| 3 Especificación | `em-ux-pantallas` (+ `web-atomic-component-designer` si hay librería) | `validar_scr.py` sin errores; cada SCR con `flow`, `requirements`, `required_states`, `a11y_requirements`; investigación dentro de Pantallas con INV y DEC; `audit_ux.py --compuerta G3` sin error |
+| 3b Componentes preliminares | `em-ux-pantallas` | Cada SCR con su tabla pieza → componente del Design System (existe o brecha con su código de GAPS.md) |
+| 4 Exploración en baja fidelidad (**obligatoria**, Enzo 2026-11-26) | `em-ux-exploracion` (Claude Design, Figma, código u otra); registra el IB | Lee las SCR y su lista preliminar, no la UXS; valida estructura y flujo; brechas nuevas a la SCR y a GAPS.md (`npm run gap:report` en ui-components); capturas guardadas; `audit_ux.py --compuerta G4` sin error |
+| 4b Consolidación (**GU**): la UXS agrupa todo, exploración incluida | `em-ux-especificacion` | `audit_ux.py --exigir-uxs` sin `PAQUETE_SIN_UXS` para el paquete; veredicto por consumidor con su razón; preguntas abiertas con responsable; validación humana pendiente |
+| 5 Accesibilidad durante la construcción | `em-ux-accesibilidad`, sobre micro UI, shell y DS implementados | ARP creado y actualizado mientras se construye, con accesibilidad evaluada sobre lo implementado antes de Validado; ARP con versión evaluada, resultados y evidencia; ningún `pass` sin evaluar; `fail`/`inconclusive` visibles |
+| 6 Prototipo aprobado | El prototipo en código validado (construye `orquestador-desarrollo`, verifica `ux-a-desarrollo` con el PRT; prueba de Enzo y ARP) o Figma en alta fidelidad (`figma-design-validator`) | Cada pantalla validada en código o con `validation.figma` aprobado en su SCR (`em-ux-entrega-a-desarrollo/references/prototipo-aprobado.md`); `audit_ux.py --compuerta G6` sin error |
+| 7 Handoff | `em-ux-entrega-a-desarrollo` | HOF del paquete con `validar_hof.py --kb` sin errores y `result` READY o CONDITIONAL; `audit_ux.py --compuerta G7`; revisión humana pendiente registrada |
 
 Por qué este orden: el flujo necesita los UXR para listar pantallas; la especificación de pantalla es lo que consume la exploración y evita que invente; la exploración lee las pantallas y su lista preliminar de componentes, no la UXS (Enzo, 2026-11-26); la UXS va después porque agrupa todo el paquete, exploración y brechas incluidas, y es lo que leen QA y Desarrollo; las brechas que salen en desarrollo vuelven a la SCR y a GAPS.md; la accesibilidad se apoya en los componentes del Design System y lo propio de cada pantalla se verifica al validar lo construido. La **vía directa a front end** (escenario H) salta la exploración y el handoff formal, **pero no la fase 3b**. Pasa de fase solo cuando la compuerta se cumple o cuando la pregunta abierta no bloquea (queda registrada, no se esconde).
 
@@ -105,16 +105,16 @@ Enruta cada hallazgo al skill que puede resolverlo y repite hasta el punto fijo 
 
 | Hallazgo | Lo resuelve |
 |---|---|
-| Historia sin UXR; UXR con lineage roto o sin actor/permisos | `ux-requirements-analyzer` |
+| Historia sin UXR; UXR con lineage roto o sin actor/permisos | `em-ux-requisitos` |
 | Pregunta sobre regla, término o comportamiento de negocio | Vuelve a `af-requirements-orchestrator` (no se responde en diseño) |
-| UXR sin flujo; excepción, permiso o estado no cubierto | `user-flow-designer` |
-| FLW lista un SCR que no existe, o SCR cuyo `flow` no coincide | `ui-spec-writer` (el FLW declara; el SCR confirma) |
-| SCR sin `required_states`, `responsive` o `a11y_requirements` | `ui-spec-writer` |
+| UXR sin flujo; excepción, permiso o estado no cubierto | `em-ux-flujos` |
+| FLW lista un SCR que no existe, o SCR cuyo `flow` no coincide | `em-ux-pantallas` (el FLW declara; el SCR confirma) |
+| SCR sin `required_states`, `responsive` o `a11y_requirements` | `em-ux-pantallas` |
 | Componente repetido o no reutilizable; boundary de librería | `web-atomic-component-designer` |
-| Pantalla sin exploración, o hay que comparar alternativas | `ux-design-explorer` (el DD lo decide un humano) |
+| Pantalla sin exploración, o hay que comparar alternativas | `em-ux-exploracion` (el DD lo decide un humano) |
 | Figma desactualizado o sin `validation.figma` aprobado | `figma-design-validator` |
-| Contraste, foco, teclado, nombres accesibles, objetivos táctiles | `accessibility-reviewer` |
-| HOF en NOT_READY | El dueño de cada bloqueo (ver `ux-development-handoff/references/armar-el-pase.md`, sección 4); nunca parchear en el HOF |
+| Contraste, foco, teclado, nombres accesibles, objetivos táctiles | `em-ux-accesibilidad` |
+| HOF en NOT_READY | El dueño de cada bloqueo (ver `em-ux-entrega-a-desarrollo/references/armar-el-pase.md`, sección 4); nunca parchear en el HOF |
 | Contradicción entre fuentes | No se resuelve: se preserva y se escala al Responsable |
 
 Tope: tres pasadas. Si tras la tercera siguen apareciendo brechas, detente y repórtalas: es señal de un problema de alcance o de requisitos, no de diseño.
@@ -131,19 +131,19 @@ Tope: tres pasadas. Si tras la tercera siguen apareciendo brechas, detente y rep
 ## 7. Paso 5: auditar calidad
 
 1. Ejecuta `audit_ux.py` y corrige todo error imputable a un skill (re-invócalo; no edites a mano lo que genera una herramienta). Antes de cerrar, córrelo con `--exigir-uxs` (paso 6): un paquete con pantallas y sin UXS es un error, no un detalle.
-2. Ejecuta los validadores de cada artefacto y, si ya hay HOF, `python .claude/skills/ux-development-handoff/scripts/validar_hof.py <HOF> --kb knowledge-base`.
+2. Ejecuta los validadores de cada artefacto y, si ya hay HOF, `python .claude/skills/em-ux-entrega-a-desarrollo/scripts/validar_hof.py <HOF> --kb knowledge-base`.
 3. Evalúa los atributos de `references/quality-criteria.md` por SCR y a nivel conjunto, citando archivo y sección.
 4. Revisa la trazabilidad cruzada: US → UXR → FLW → SCR → ARP → HOF, sin huérfanos en ninguna dirección.
 
 ## 8. Paso 6: consolidar la UXS
 
-**Delega en `ux-context-builder`:** crea o regenera `knowledge-base/design/specs/UXS-NNN-<slug>.md` (con `--actualizar` si el paquete ya tiene una), con su fila en `index.md` y su entrada en `changelog.md`. No la redactes a mano: un archivo a mano no pasa la auditoría ni lo lee el cargador de Notion. El formato es el de `templates/ux-design-spec-template.md`. La UXS no duplica los artefactos: los indexa, resume calidad, expone la matriz de trazabilidad por pantalla, lista bloqueos y emite veredicto por **etapa/consumidor** según `references/role-readiness.md`:
+**Delega en `em-ux-especificacion`:** crea o regenera `knowledge-base/design/specs/UXS-NNN-<slug>.md` (con `--actualizar` si el paquete ya tiene una), con su fila en `index.md` y su entrada en `changelog.md`. No la redactes a mano: un archivo a mano no pasa la auditoría ni lo lee el cargador de Notion. El formato es el de `templates/ux-design-spec-template.md`. La UXS no duplica los artefactos: los indexa, resume calidad, expone la matriz de trazabilidad por pantalla, lista bloqueos y emite veredicto por **etapa/consumidor** según `references/role-readiness.md`:
 
 | Consumidor | Qué puede hacer cuando está READY | Skill siguiente |
 |---|---|---|
-| Claude Design (exploración visual) | Revisar la exploración contra el paquete completo; la exploración en sí se hace antes de la UXS, desde las SCR | `ux-design-explorer` |
+| Claude Design (exploración visual) | Revisar la exploración contra el paquete completo; la exploración en sí se hace antes de la UXS, desde las SCR | `em-ux-exploracion` |
 | Figma | Validar y gobernar el diseño (descartado como diseño gobernado el 2026-10-04) | `figma-design-validator` |
-| Desarrollo (Developer + agente IA) | Construir directo en front end desde los SCR, el Design System y las decisiones (CONDITIONAL), o recibir el pase con el prototipo aprobado (READY) | construcción directa; `ux-development-handoff` → `orquestador-desarrollo` |
+| Desarrollo (Developer + agente IA) | Construir directo en front end desde los SCR, el Design System y las decisiones (CONDITIONAL), o recibir el pase con el prototipo aprobado (READY) | construcción directa; `em-ux-entrega-a-desarrollo` → `orquestador-desarrollo` |
 | QA | Derivar casos de UI y accesibilidad | `test-case-generator` |
 
 Cada veredicto es READY, CONDITIONAL o NOT READY, con razón y bloqueos.

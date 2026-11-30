@@ -51,7 +51,7 @@ const ENLACE_A_OTRO_SKILL = /`[^`]*\.\.\/[a-z][a-z0-9-]*\//;
 const OLD_NAMES = ['comsatel-angular-product-builder', 'comsatel-product-orchestrator'];
 
 // Skills que deben llevar casos de prueba de comportamiento en evals/evals.json.
-const EVALS_REQUIRED = ['em-constructor-de-skills', 'em-gestion-tareas', 'em-orquestador-ux', 'orquestador-desarrollo', 'flujo-ds', 'flujo-producto', 'ux-context-builder', 'ux-consultas-responder', 'ux-decision-aplicar'];
+const EVALS_REQUIRED = ['em-constructor-de-skills', 'em-gestion-tareas', 'em-orquestador-ux', 'orquestador-desarrollo', 'flujo-ds', 'flujo-producto', 'em-ux-especificacion', 'ux-consultas-responder', 'ux-decision-aplicar'];
 const MIN_EVALS = 5;
 
 function validateEvals(name) {
@@ -106,6 +106,13 @@ function frontmatter(text) {
 }
 
 const listed = new Set(manifest.skills);
+// Skills tomados de otro catálogo: repo, ruta y commit base para `skils novedades-origen`.
+for (const [name, entry] of Object.entries(manifest.origen || {})) {
+  if (!listed.has(name)) errors.push(`manifest: origen de ${name}, que no está en skills`);
+  if (!entry?.repo || !entry?.ruta || !/^[0-9a-f]{40}$/.test(entry?.commit || '')) {
+    errors.push(`manifest: origen de ${name} sin repo, ruta o commit completo de 40 caracteres`);
+  }
+}
 // Un único dueño del protocolo transversal; el registro no instala dependencias.
 const cycle = manifest.protocols?.['ciclo-retroalimentacion'];
 if (!cycle || cycle.owner !== 'em-orquestador-ux' || cycle.path !== 'references/ciclo-retroalimentacion.md') {

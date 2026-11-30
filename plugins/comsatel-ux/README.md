@@ -1,19 +1,19 @@
 # comsatel-ux
 
-Documentación de UX/UI de CL2 Flotas para Claude Code. `em-orquestador-ux` coordina a los demás skills y delega en `ux-context-builder` la consolidación de la especificación de diseño (UXS), con un veredicto de preparación por etapa y por consumidor.
+Documentación de UX/UI de CL2 Flotas para Claude Code. `em-orquestador-ux` coordina a los demás skills y delega en `em-ux-especificacion` la consolidación de la especificación de diseño (UXS), con un veredicto de preparación por etapa y por consumidor.
 
 | Skill | Produce |
 |---|---|
 | `em-orquestador-ux` | Orquestador. Diagnóstico, plan por fases, auditoría y el control de cierre de paquete |
-| `ux-requirements-analyzer` | Requisitos UX (UXR) y preguntas abiertas |
-| `user-flow-designer` | Flujos (FLW) |
-| `ui-spec-writer` | Pantallas (SCR), componentes y tokens |
-| `ux-context-builder` | La UXS (UX Context Pack) de un paquete DSP-NNN: veredicto por consumidor, hallazgos y preguntas abiertas |
-| `claude-design-orchestrator` | Exploración y alternativas en Claude Design |
-| `accessibility-reviewer` | Informe WCAG 2.2 AA (ARP) |
-| `ux-development-handoff` | Paquete de entrega y puerta `DESIGN_READY_FOR_DEV` |
+| `em-ux-requisitos` | Requisitos UX (UXR) y preguntas abiertas |
+| `em-ux-flujos` | Flujos (FLW) |
+| `em-ux-pantallas` | Pantallas (SCR), componentes y tokens |
+| `em-ux-especificacion` | La UXS (UX Context Pack) de un paquete DSP-NNN: veredicto por consumidor, hallazgos y preguntas abiertas |
+| `em-ux-exploracion` | Exploración en baja fidelidad (IB) y alternativas en Claude Design |
+| `em-ux-accesibilidad` | Informe WCAG 2.2 AA (ARP) sobre lo construido |
+| `em-ux-entrega-a-desarrollo` | Pase a Desarrollo (HOF) cuando el prototipo está aprobado |
 
-Son 1 orquestador y 7 especialistas. Supera en uno los 6 del estándar a propósito: el handoff cierra el paquete con todos los recursos validados (ver `pack.yaml`). `web-atomic-component-designer` y `figma-design-validator` quedaron fuera del plugin el 2026-11-28; `stitch-ui-generator` se retiró del catálogo ese mismo día.
+Son 1 orquestador y 7 especialistas. Supera en uno los 6 del estándar a propósito: el handoff cierra el paquete con todos los recursos validados (ver `pack.yaml`). `web-atomic-component-designer` y `figma-design-validator` quedaron fuera del plugin el 2026-11-28; `stitch-ui-generator` se retiró del catálogo ese mismo día. Los especialistas se renombraron a `em-ux-*` el 2026-11-30; los nombres anteriores siguen aceptados en `generated.by` de la KB.
 
 ## Controles que trae
 
@@ -36,7 +36,7 @@ Abre una sesión nueva para que cargue. Los skills se invocan como `comsatel-ux:
 
 ## Qué necesita en cada equipo
 
-- **Python 3** en el PATH: `ux-development-handoff` trae validadores (`validators/cli.py`) y el orquestador usa `scripts/audit_ux.py`. En Windows suele ser `py -3`; si `python` no funciona, el agente debe usar ese.
+- **Python 3** en el PATH: cada especialista trae su validador en `scripts/` (por ejemplo `validar_hof.py`) y el orquestador usa `scripts/audit_ux.py`. En Windows suele ser `py -3`; si `python` no funciona, el agente debe usar ese.
 - **Un repositorio `knowledge-base`** con la carpeta `knowledge-base/design/`: ahí se escriben los UXR, flujos y pantallas.
 - **Entrada:** historias y reglas de `af-requirements-orchestrator` (otro grupo de skills, que no viaja en este plugin). Sin historias el orquestador no arranca.
 

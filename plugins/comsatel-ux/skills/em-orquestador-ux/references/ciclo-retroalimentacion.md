@@ -104,7 +104,7 @@ haya merge. No declarar «terminado» sin comprobar KB, Preguntas, Tareas y evid
    KB, IDs permanentes y `generated.by`. Registrar lo que cambió en desarrollo y afecte
    al diseño: decisión, comportamiento, texto, contrato, estado, validación u orden.
    El orquestador deriva al dueño de UXR, FLW, SCR, DEC y UXS; actualiza `index.md` y
-   `changelog.md` una sola vez y regenera la UXS con `ux-context-builder`. Añadir otros
+   `changelog.md` una sola vez y regenera la UXS con `em-ux-especificacion`. Añadir otros
    artefactos afectados (HOF, componente o prototipo aprobado) cuando corresponda.
    Cada decisión conserva autor, rol, fecha y fuente; si falta autoría, declararla.
    Todo artefacto creado o modificado queda `status: draft`, jamás `verified`/`approved`.

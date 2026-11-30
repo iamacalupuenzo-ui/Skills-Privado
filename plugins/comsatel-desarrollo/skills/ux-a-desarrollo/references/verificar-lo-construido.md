@@ -47,12 +47,12 @@ Devuelta si sale un defecto. La SCR sigue Borrador → En revisión → En const
 - **En construcción:** hay código que referencia la HU, el FLW o la SCR. Una rama `CLF_Feature_<n>`
   o un merge aislado son evidencia, no validación.
 - **Por validar:** la comparación de la sección 2 no deja defectos abiertos y el ARP sobre lo
-  implementado existe (`accessibility-reviewer`, durante la construcción, no al final).
+  implementado existe (`em-ux-accesibilidad`, durante la construcción, no al final).
 - **Validado:** Enzo lo probó en el navegador, hay captura y el ARP implementado es de la misma
-  versión. Se registra en la SCR (`status: validated` y `validation`) con `ui-spec-writer`. Sin
+  versión. Se registra en la SCR (`status: validated` y `validation`) con `em-ux-pantallas`. Sin
   esas tres cosas no se escribe (B8). Figma es opcional si se validó en código.
 
-Cuando todas las pantallas del paquete tienen el Validado, sigue `ux-development-handoff`.
+Cuando todas las pantallas del paquete tienen el Validado, sigue `em-ux-entrega-a-desarrollo`.
 
 ## 5. Evidencia en Notion y en la KB
 

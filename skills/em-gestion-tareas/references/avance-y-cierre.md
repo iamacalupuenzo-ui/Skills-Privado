@@ -2,7 +2,7 @@
 
 Este skill **marca lo que el ejecutor demostró**. No ejecuta, no da el trabajo por terminado y
 no sube capturas (B16). El ejecutor (flujo-producto, flujo-ds, ux-a-desarrollo,
-accessibility-reviewer…) entrega la evidencia; el orquestador llama a este skill con ella.
+em-ux-accesibilidad…) entrega la evidencia; el orquestador llama a este skill con ella.
 
 ## AVANCE
 

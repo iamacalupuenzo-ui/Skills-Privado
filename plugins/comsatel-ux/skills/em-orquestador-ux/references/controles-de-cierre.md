@@ -77,7 +77,7 @@ fuera de un repositorio de diseño, modo `off`, texto de un commit que dice «gi
 ## Qué hacer cuando frena
 
 1. Lee el mensaje: dice qué paquetes no tienen UXS.
-2. Arma la UXS con `ux-context-builder` (`--dry-run` primero), commitéala en la misma rama.
+2. Arma la UXS con `em-ux-especificacion` (`--dry-run` primero), commitéala en la misma rama.
 3. Vuelve a subir. **No apagues ni rodees el guardia**: si es una excepción real, la persona decide y cambia su entorno.
 
 ## Compuertas de avance y evidencia de construcción (2026-11-14)

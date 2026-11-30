@@ -2,7 +2,7 @@
 name: figma-design-validator
 description: Usar cuando un diseño en Figma deba validarse contra el bundle OKF y registrarse como diseño gobernado de un SCR-*, o cuando el nodo de Figma difiera de su SCR.
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
 ---
 
 # figma-design-validator
@@ -20,7 +20,7 @@ UX-105
 
 ## Output contract
 - Design Validation Report (`type: Design Validation Report`, OKF v0.2, `status: draft`, `generated.by: figma-design-validator/2.0`, nunca `verified`).
-- Bloque `validation.figma` en la SCR (raíz o la pantalla dentro de `screens`) con `file`, `node`, `version`, `states_covered`, `breakpoints`, `approved_by` y `approved_at` (contrato en `ux-development-handoff/references/prototipo-aprobado.md`).
+- Bloque `validation.figma` en la SCR (raíz o la pantalla dentro de `screens`) con `file`, `node`, `version`, `states_covered`, `breakpoints`, `approved_by` y `approved_at` (contrato en `em-ux-entrega-a-desarrollo/references/prototipo-aprobado.md`).
 - Diferencias entre el nodo de Figma y su SCR listadas; las que piden una elección de diseño quedan abiertas hasta un DEC humano.
 
 ## Preconditions
@@ -36,8 +36,8 @@ El SCR existe con `flow`, requisitos, `required_states`, `responsive`, component
 ## Workflow
 1. Leer la SCR; leer el nodo Figma.
 2. Comparar con el SCR (estados, responsive, CMP, TKN, naming); listar diferencias. La exploración (Claude Design u otra) es antecedente, no referencia de aprobación.
-3. Si una diferencia pide elegir entre alternativas: pedir una decisión humana (DEC; puede producirla `ux-design-explorer`). Sin decisión, la pantalla queda `BLOCKED`.
-4. Con la aprobación de Enzo, escribir `validation.figma` en la SCR y correr `ui-spec-writer/scripts/validar_scr.py` sin errores.
+3. Si una diferencia pide elegir entre alternativas: pedir una decisión humana (DEC; puede producirla `em-ux-exploracion`). Sin decisión, la pantalla queda `BLOCKED`.
+4. Con la aprobación de Enzo, escribir `validation.figma` en la SCR y correr `em-ux-pantallas/scripts/validar_scr.py` sin errores.
 5. Emitir el reporte, actualizar `index.md` y `changelog.md`, y detenerse para revisión humana.
 
 ## Quality gates
@@ -49,7 +49,7 @@ El SCR existe con `flow`, requisitos, `required_states`, `responsive`, component
 `BLOCKED`: sin acceso a Figma, divergencia sin decisión, nodo sin SCR, aprobación humana ausente. El agente no aprueba: sin aprobación de Enzo no hay `validation.figma`.
 
 ## Downstream consumers
-`ux-development-handoff` (preparación de la pantalla en el HOF), `accessibility-reviewer` (diagnóstico preliminar sobre el nodo).
+`em-ux-entrega-a-desarrollo` (preparación de la pantalla en el HOF), `em-ux-accesibilidad` (diagnóstico preliminar sobre el nodo).
 
 ## Must NOT
 - DO NOT INVENT MISSING INFORMATION.

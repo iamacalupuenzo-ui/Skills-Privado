@@ -33,7 +33,7 @@ Un paquete DSP-NNN con pantallas especificadas **no se cierra, ni se sube su ram
 | Hook `hooks/guardia-uxs.mjs` (plugin `comsatel-ux`) | Frena el `git push` de una rama `ux/*` que toca un paquete sin UXS | Al subir la rama, en cualquier sesión con el plugin |
 | Compuerta GU del `pack.yaml` | La consolidación es una tarea y una compuerta del flujo (T-03b), también en la vía directa | Al planificar y al cerrar |
 
-Si el hook frena: arma la UXS con `ux-context-builder`, commitéala en la rama y vuelve a subir. **No rodees el bloqueo** (ni lo apagues con `COMSATEL_UX_GUARDIA`: esa variable la fija una persona, no el agente). Detalle y pruebas en `references/controles-de-cierre.md`.
+Si el hook frena: arma la UXS con `em-ux-especificacion`, commitéala en la rama y vuelve a subir. **No rodees el bloqueo** (ni lo apagues con `COMSATEL_UX_GUARDIA`: esa variable la fija una persona, no el agente). Detalle y pruebas en `references/controles-de-cierre.md`.
 
 ## 3. Construcción y cierre de iteración
 

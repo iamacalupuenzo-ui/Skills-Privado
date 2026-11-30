@@ -30,7 +30,7 @@
 | «El estado vacío es obvio, lo hago después» | Si está en la SCR, está en el encargo (B5). |
 | «Pasaron las pruebas, listo» | Falta compararlo en el navegador con la SCR y el piloto (B6). |
 | «Lo reviso en DEV, ya está desplegado» | UX revisa en local con datos simulados (B6). |
-| «Edito el UXR a mano, es una línea» | Se pierde la clasificación o el historial; va con `ux-requirements-analyzer` (B7). |
+| «Edito el UXR a mano, es una línea» | Se pierde la clasificación o el historial; va con `em-ux-requisitos` (B7). |
 | «Actualizo la SCR cuando cierre el paquete» | Para entonces QA ya diseñó sus casos (B7). |
 | «Enzo dijo que se ve bien, lo marco Validado» | Falta la captura y el ARP de esa versión (B8). |
 | «Aplico de una vez el DEC de mejora futura» | `applies: future` no se construye en este corte. |

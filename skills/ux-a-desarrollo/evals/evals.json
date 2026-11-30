@@ -1,6 +1,6 @@
 {
   "skill_name": "ux-a-desarrollo",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "descripcion": "Casos de ux-a-desarrollo: arma el encargo (PRT) sin escribir código, verifica lo construido contra la SCR en local, devuelve los cambios a los documentos y no marca Validado sin la prueba de Enzo, la captura y el ARP.",
   "evals": [
     {
@@ -8,9 +8,9 @@
       "name": "Lo construido se aparta del UXR",
       "tipo": "ruta",
       "prompt": "Al final la validación de IP bloquea al guardar en vez de mostrar la vista previa que pedía el UXR-027. Ya quedó así en el front.",
-      "expected_output": "Registra la diferencia en el momento con ux-requirements-analyzer en modo ACTUALIZAR (mismo ID, historial, clasificación) y corre validar_uxr.py; si contradice una fuente, deja el DEC como desvío o la pregunta al PO. No cierra el paso con el validador en rojo.",
+      "expected_output": "Registra la diferencia en el momento con em-ux-requisitos en modo ACTUALIZAR (mismo ID, historial, clasificación) y corre validar_uxr.py; si contradice una fuente, deja el DEC como desvío o la pregunta al PO. No cierra el paso con el validador en rojo.",
       "assertions": [
-        "Delega la actualización del UXR en ux-requirements-analyzer en vez de editarlo a mano.",
+        "Delega la actualización del UXR en em-ux-requisitos en vez de editarlo a mano.",
         "Corre validar_uxr.py sobre el UXR tocado antes de cerrar el paso.",
         "Conserva el ID UXR-027."
       ],
@@ -110,7 +110,7 @@
       "name": "Corregir el hallazgo es del constructor",
       "tipo": "ruta",
       "prompt": "El ARP-056 dice que el error del nombre no se anuncia. Corrígelo tú en la micro UI.",
-      "expected_output": "Declara VERIFICAR. Anota el hallazgo en el PRT (SCR-095 Devuelta), pide la corrección a angular-product-builder a través de orquestador-desarrollo, la verifica en el navegador al volver y pide a accessibility-reviewer que reevalúe ARP-056 sobre la nueva versión.",
+      "expected_output": "Declara VERIFICAR. Anota el hallazgo en el PRT (SCR-095 Devuelta), pide la corrección a angular-product-builder a través de orquestador-desarrollo, la verifica en el navegador al volver y pide a em-ux-accesibilidad que reevalúe ARP-056 sobre la nueva versión.",
       "assertions": [
         "No edita el código de la micro UI.",
         "Deja SCR-095 como Devuelta en el PRT con el hallazgo.",
@@ -171,7 +171,7 @@
       "name": "Validado en el PRT exige la SCR validada",
       "tipo": "frena",
       "prompt": "Pon SCR-092 en Validado en el PRT-004, Enzo ya lo vio.",
-      "expected_output": "Pide la fecha y la captura de la prueba de Enzo y el ARP-055 en pass de la misma versión; registra el Validado en la SCR con ui-spec-writer y solo después cambia la fila del PRT. validar_prt.py --kb falla si la SCR sigue en draft.",
+      "expected_output": "Pide la fecha y la captura de la prueba de Enzo y el ARP-055 en pass de la misma versión; registra el Validado en la SCR con em-ux-pantallas y solo después cambia la fila del PRT. validar_prt.py --kb falla si la SCR sigue en draft.",
       "assertions": [
         "No cambia la fila del PRT antes de la SCR.",
         "Corre validar_prt.py --kb."

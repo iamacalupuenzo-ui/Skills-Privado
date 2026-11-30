@@ -1,6 +1,6 @@
 {
   "skill_name": "ux-consultas-responder",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "descripcion": "Casos de comportamiento tomados de la sesión del 2026-11-27 (DSP-005, CQA-DSP-005-51).",
   "evals": [
     {
@@ -64,7 +64,7 @@
       "referencias": [
         "references/clasificacion-y-alternativas.md"
       ],
-      "contexto": "SCR-069 draft, generado por ui-spec-writer; DEC-104 D3 dice rige lo construido."
+      "contexto": "SCR-069 draft, generado por em-ux-pantallas; DEC-104 D3 dice rige lo construido."
     },
     {
       "id": 4,

@@ -54,7 +54,7 @@ decidir. SKILL.md trae cada regla en una línea; aquí está el porqué.
 - **Accesibilidad es evidencia, no una frase.** Se apoya en la estructura de los componentes del Design System (el contrato de accesibilidad de cada uno); lo propio de cada pantalla se verifica al validar lo construido. Que una herramienta diga "WCAG AA" no es evidencia; `pass` solo si se evaluó.
 - **Preservar contradicciones** entre fuentes; no elijas por tu cuenta.
 - **Verificar en vivo** las referencias de Figma antes de usarlas; si no se puede, es pregunta abierta, no un dato.
-- **Fechas y autoría** en frontmatter OKF v0.2: `generated.by` del skill que produjo el archivo (el de la UXS es `ux-context-builder/1.0`), `generated.at` ISO 8601 con `-05:00`.
+- **Fechas y autoría** en frontmatter OKF v0.2: `generated.by` del skill que produjo el archivo (el de la UXS es `em-ux-especificacion/1.0`), `generated.at` ISO 8601 con `-05:00`.
 - **Solo diseño.** Coordinar la retroalimentación del desarrollo está incluido; escribir su código no. Si el pedido se desliza a negocio/requerimientos, arquitectura o código, detente y señala el skill de la etapa correspondiente.
 
 ## 5. Lecciones de la sesión del 2026-11-14

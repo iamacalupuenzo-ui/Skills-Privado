@@ -14,4 +14,4 @@ SCR-092
 
 Comparar estados, estructura, componentes, tokens y textos contra la SCR, y registrar cada diferencia
 en el Design Validation Report con su SCR. El contrato completo está en
-`ux-development-handoff/references/prototipo-aprobado.md`.
+`em-ux-entrega-a-desarrollo/references/prototipo-aprobado.md`.

@@ -42,13 +42,13 @@ Con la auditoría limpia, o los errores restantes declarados, cierra según la s
 
 | Fase | Skill | Se sube | Base |
 |---|---|---|---|
-| Historias de experiencia | `ux-requirements-analyzer` | UXR con resumen «En 30 segundos»; sus preguntas con ficha (contexto, qué se evalúa, alternativas, propuesta o resolución) | Requerimientos UX, Preguntas |
-| Flujos | `user-flow-designer` | Flujos | Flujos |
-| Pantallas | `ui-spec-writer` | Una fila por pantalla | Pantallas |
-| Conjunto | `ux-context-builder` | UXS con el veredicto por consumidor (Claude Design, Figma, Desarrollo y QA) | Especificaciones UX |
-| Exploración | `ux-design-explorer` | Exploración y enlace al lienzo | Exploraciones |
+| Historias de experiencia | `em-ux-requisitos` | UXR con resumen «En 30 segundos»; sus preguntas con ficha (contexto, qué se evalúa, alternativas, propuesta o resolución) | Requerimientos UX, Preguntas |
+| Flujos | `em-ux-flujos` | Flujos | Flujos |
+| Pantallas | `em-ux-pantallas` | Una fila por pantalla | Pantallas |
+| Conjunto | `em-ux-especificacion` | UXS con el veredicto por consumidor (Claude Design, Figma, Desarrollo y QA) | Especificaciones UX |
+| Exploración | `em-ux-exploracion` | Exploración y enlace al lienzo | Exploraciones |
 
-Con el módulo activo se **omiten** las fases de diseño gobernado en Figma y de handoff (el usuario entrega a desarrollo el paquete completo: historias de experiencia, flujos, pantallas y UXS), y no se emiten los veredictos de Figma ni de Desarrollo. `accessibility-reviewer` verifica lo implementado antes de Validado; no se omite en la vía directa a código. Los resúmenes «En 30 segundos» se redactan para todos los documentos de las historias nuevas y viven solo en Notion.
+Con el módulo activo se **omiten** las fases de diseño gobernado en Figma y de handoff (el usuario entrega a desarrollo el paquete completo: historias de experiencia, flujos, pantallas y UXS), y no se emiten los veredictos de Figma ni de Desarrollo. `em-ux-accesibilidad` verifica lo implementado antes de Validado; no se omite en la vía directa a código. Los resúmenes «En 30 segundos» se redactan para todos los documentos de las historias nuevas y viven solo en Notion.
 
 **Preguntas.** Nacen y se mantienen en Open questions del KB. Estados: Abierta, Propuesta UX, Propuesta, Decidida, Diferida y Descartada. Propuesta UX es solo para validaciones de Enzo; las propuestas de PO, Arquitectura, Seguridad o Analista no se tocan ni se remapean. Si se mezclan PO y UX, decide el PO y UX propone. Diferida queda fuera del paquete o piloto actual y se reabre al construir esa función. La IA puede cerrar prácticas estándar UX (textos, estados vacíos, mensajes, formatos, patrones) con benchmarking, DEC, fecha y fuentes, como «IA (delegado por Enzo)»; nunca negocio, permisos, datos o alcance. Respuesta en Notion: resumen de hasta 200 caracteres, con [Confirma: X] si está pendiente; cuerpo Resolución con heading_3 Respuesta, Fuentes y evidencia, Quién decide e Impacto, sin heading_1.
 

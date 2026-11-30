@@ -19,13 +19,13 @@ su especialista, su tarea y su compuerta antes de ejecutar (paso 2 de `reference
 | Fase y especialista | Tarea | Compuerta |
 |---|---|---|
 | 0 · Paso 0 | IDV-UX · 01 — Mapa de reutilización (HU-01-14 y 16) | G0: tareas citadas y revisión de la KB registrada |
-| 1–2 · `ux-requirements-analyzer` y `user-flow-designer` | IDV-UX · 02 — UXR y flujo de la herencia de identidad | G1 y G2: lineage a US y AC; FLW-004 declara sus pantallas |
-| 3 · `ui-spec-writer` | IDV-UX · 03 (Web Cliente) y · 04 (BackOffice) | G3: SCR con estados, accesibilidad, INV y DEC |
-| 3b · `ui-spec-writer` | IDV-UX · 05 — Componentes del DS por pantalla | Tabla pieza → componente, con brechas en GAPS.md |
-| 4 · `ux-design-explorer` | Dentro de · 03 y · 04 (front ya construido) | G4: IB con capturas; solo estructura y flujo |
-| 4b · `ux-context-builder` | IDV-UX · 06 — UXS-001 de la identidad visual | GU: `audit_ux.py --exigir-uxs` sin `PAQUETE_SIN_UXS` |
-| 5 · `accessibility-reviewer` | IDV-FRONT · 03 y · 04 — Revisión de lo construido | G5: ARP sobre lo implementado, sin `pass` sin evaluar |
-| 7 · `ux-development-handoff` | IDV-FRONT · 06 — Entrega a Desarrollo | G7: HOF con `result` READY o CONDITIONAL, con todo validado |
+| 1–2 · `em-ux-requisitos` y `em-ux-flujos` | IDV-UX · 02 — UXR y flujo de la herencia de identidad | G1 y G2: lineage a US y AC; FLW-004 declara sus pantallas |
+| 3 · `em-ux-pantallas` | IDV-UX · 03 (Web Cliente) y · 04 (BackOffice) | G3: SCR con estados, accesibilidad, INV y DEC |
+| 3b · `em-ux-pantallas` | IDV-UX · 05 — Componentes del DS por pantalla | Tabla pieza → componente, con brechas en GAPS.md |
+| 4 · `em-ux-exploracion` | Dentro de · 03 y · 04 (front ya construido) | G4: IB con capturas; solo estructura y flujo |
+| 4b · `em-ux-especificacion` | IDV-UX · 06 — UXS-001 de la identidad visual | GU: `audit_ux.py --exigir-uxs` sin `PAQUETE_SIN_UXS` |
+| 5 · `em-ux-accesibilidad` | IDV-FRONT · 03 y · 04 — Revisión de lo construido | G5: ARP sobre lo implementado, sin `pass` sin evaluar |
+| 7 · `em-ux-entrega-a-desarrollo` | IDV-FRONT · 06 — Entrega a Desarrollo | G7: HOF con `result` READY o CONDITIONAL, con todo validado |
 
 Cada fase abre su tarea con AVANCE y la cierra con CERRAR en `em-gestion-tareas`. Una fase sin
 tarea es trabajo nuevo: va a AJUSTAR antes de ejecutarse.

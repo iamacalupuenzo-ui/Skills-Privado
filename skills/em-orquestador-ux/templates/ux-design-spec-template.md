@@ -65,9 +65,9 @@ Huérfanos detectados: <UXR sin FLW, CMP sin uso, diseños sin SCR — o "ningun
 
 | Consumidor | Veredicto | Razón y bloqueos | Skill siguiente |
 |---|---|---|---|
-| Exploración en baja fidelidad (fase 4, antes de la UXS) | <READY/CONDITIONAL/NOT READY> | <IB con capturas y validación; qué falta> | `ux-design-explorer` |
+| Exploración en baja fidelidad (fase 4, antes de la UXS) | <READY/CONDITIONAL/NOT READY> | <IB con capturas y validación; qué falta> | `em-ux-exploracion` |
 | Figma | | | `figma-design-validator` |
-| Desarrollo | | <NOT READY para el gate formal; CONDITIONAL para construir directo en front end> | construcción directa; `ux-development-handoff` si se gobierna el diseño |
+| Desarrollo | | <NOT READY para el gate formal; CONDITIONAL para construir directo en front end> | construcción directa; `em-ux-entrega-a-desarrollo` si se gobierna el diseño |
 | QA | | | `test-case-generator` |
 
 Para cada CONDITIONAL: qué parte del trabajo del consumidor queda pospuesta si se avanza.

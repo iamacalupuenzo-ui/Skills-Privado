@@ -17,7 +17,7 @@ Aplica el protocolo de `af-requirements-orchestrator` (`../../af-requirements-or
 
 - **Rama:** `ux/<slug-del-alcance>` (p. ej. `ux/org-units`). Una rama por ejecución del orquestador, no una por skill.
 - **Nombre corto (Windows):** 12 caracteres o menos (p. ej. `ux-orgunits`), por el mismo límite de rutas que afecta a `graphify update .`.
-- **Verificación previa:** además de `git status --short`, comprueba que el worktree contiene `knowledge-base/design/`. Los skills y los validadores vienen con el plugin (no están en el worktree): ejecuta los validadores con la ruta del skill `ux-development-handoff`, carpeta hermana de `em-orquestador-ux`, y no los copies al worktree.
+- **Verificación previa:** además de `git status --short`, comprueba que el worktree contiene `knowledge-base/design/`. Los skills y los validadores vienen con el plugin (no están en el worktree): ejecuta los validadores con la ruta del skill `em-ux-entrega-a-desarrollo`, carpeta hermana de `em-orquestador-ux`, y no los copies al worktree.
 - **Archivos compartidos:** `index.md`, `changelog.md` y la UXS del paquete. Los subagentes en paralelo no los editan: devuelven sus entradas y el orquestador las registra una vez.
 - **Efectos externos fuera del aislamiento:** Figma (y cualquier lienzo externo) no está en el worktree. Un nodo Figma modificado persiste aunque se descarte el worktree. Antes de llamar a una herramienta externa que escribe, díselo al usuario; si se descarta el worktree, lista los nodos creados para que alguien los limpie manualmente.
 - **Binarios de exploración:** las capturas y HTML de `design/explorations/` pueden ser pesados; confírmalos en el resumen de cambios para que el usuario decida si van al commit.

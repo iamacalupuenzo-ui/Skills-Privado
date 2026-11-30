@@ -9,7 +9,7 @@ description: >
   rama?" o "evaluemos el estatus". No diseña pantallas (usa em-orquestador-ux), no escribe el código de una pantalla
   (usa angular-product-builder) ni gestiona épicas ni Notion (usa product-orchestrator).
 metadata:
-  version: "1.9.2"
+  version: "1.9.3"
 ---
 
 # Orquestador de desarrollo — Comsatel Flotas
@@ -49,7 +49,7 @@ El DS tiene su camino: `feature/<tema>` → `develop` (`-qa`) → `release` (`-p
 
 ## Antes del desarrollo: la documentación de UX
 
-El desarrollo parte de documentación ya generada. Esa etapa tiene su propio orquestador, **`em-orquestador-ux`** (orquestador de documentación), que coordina los skills que producen cada documento: `ux-requirements-analyzer` (UXR), `user-flow-designer` (flujos FLW), `ui-spec-writer` (pantallas SCR, componentes, tokens), `web-atomic-component-designer` (catálogo atómico), `ux-design-explorer` (exploración), `accessibility-reviewer` (ARP) y `ux-development-handoff` (el pase a Desarrollo, HOF, cuando el prototipo está aprobado). Este orquestador **no** los sustituye ni los repite: si faltan UXR, flujos o pantallas, deriva a `em-orquestador-ux` y espera. El front con datos simulados (el «prototipo en código») lo dirige este orquestador: `ux-a-desarrollo` arma el encargo (PRT) en el paso 2 y verifica contra la SCR en el paso 4, y `angular-product-builder` escribe el código. Con todas las pantallas en Validado, `ux-development-handoff` arma el HOF y el equipo de Desarrollo conecta el backend real.
+El desarrollo parte de documentación ya generada. Esa etapa tiene su propio orquestador, **`em-orquestador-ux`** (orquestador de documentación), que coordina los skills que producen cada documento: `em-ux-requisitos` (UXR), `em-ux-flujos` (flujos FLW), `em-ux-pantallas` (pantallas SCR, componentes, tokens), `web-atomic-component-designer` (catálogo atómico), `em-ux-exploracion` (exploración), `em-ux-accesibilidad` (ARP) y `em-ux-entrega-a-desarrollo` (el pase a Desarrollo, HOF, cuando el prototipo está aprobado). Este orquestador **no** los sustituye ni los repite: si faltan UXR, flujos o pantallas, deriva a `em-orquestador-ux` y espera. El front con datos simulados (el «prototipo en código») lo dirige este orquestador: `ux-a-desarrollo` arma el encargo (PRT) en el paso 2 y verifica contra la SCR en el paso 4, y `angular-product-builder` escribe el código. Con todas las pantallas en Validado, `em-ux-entrega-a-desarrollo` arma el HOF y el equipo de Desarrollo conecta el backend real.
 
 ## Segmentos que orquestas
 
