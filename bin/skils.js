@@ -4,6 +4,7 @@ import { cp, mkdir, mkdtemp, readFile, rename, rm, stat } from "node:fs/promises
 import { fileURLToPath } from "node:url";
 import { dirname, join, resolve } from "node:path";
 import { tmpdir } from "node:os";
+import { execFileSync } from "node:child_process";
 
 const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const manifestPath = join(packageRoot, "skills-manifest.json");
@@ -20,6 +21,7 @@ function usage() {
   skils update  [--target all|codex|claude] [--skill nombre[,nombre]] [--dry-run]
   skils list
   skils doctor [--target all|codex|claude]
+  skils novedades-origen --clon <ruta> [--skill nombre[,nombre]] [--ref origin/main]
 
 Opciones:
   --target <destino>     Destino de instalación. Predeterminado: all.
@@ -27,6 +29,8 @@ Opciones:
   --codex-dir <ruta>     Sobrescribe el directorio de Codex.
   --claude-dir <ruta>    Sobrescribe el directorio de Claude Code.
   --dry-run              Muestra cambios sin escribir archivos.
+  --clon <ruta>          Clon del repositorio de origen (o SKILS_ORIGEN_CLON). Haz git fetch antes.
+  --ref <ref>            Rama del origen contra la que se compara. Predeterminado: origin/main.
   --help                 Muestra esta ayuda.
 `;
 }
@@ -38,7 +42,7 @@ function parseArgs(argv) {
     const token = rest[index];
     if (token === "--help" || token === "-h") return { command: "help", options };
     if (token === "--dry-run") { options.dryRun = true; continue; }
-    if (["--target", "--skill", "--codex-dir", "--claude-dir"].includes(token)) {
+    if (["--target", "--skill", "--codex-dir", "--claude-dir", "--clon", "--ref"].includes(token)) {
       const value = rest[index + 1];
       if (!value || value.startsWith("--")) throw new Error(`Falta un valor para ${token}.`);
       index += 1;
@@ -46,6 +50,8 @@ function parseArgs(argv) {
       if (token === "--skill") options.skills.push(...value.split(",").filter(Boolean));
       if (token === "--codex-dir") options.codexDir = value;
       if (token === "--claude-dir") options.claudeDir = value;
+      if (token === "--clon") options.clon = value;
+      if (token === "--ref") options.ref = value;
       continue;
     }
     throw new Error(`Opción no reconocida: ${token}`);
@@ -157,11 +163,38 @@ async function list() {
   manifest.skills.forEach((name) => console.log(name));
 }
 
+// Lista los commits del repositorio de origen que tocaron la ruta de cada skill desde el commit
+// del que se tomó. Solo lee el clon: las mejoras se traen a mano, nunca con merge.
+async function novedadesOrigen(options) {
+  const manifest = await loadManifest();
+  const origen = manifest.origen || {};
+  const clon = options.clon || process.env.SKILS_ORIGEN_CLON;
+  if (!clon) throw new Error("Falta --clon <ruta> (o SKILS_ORIGEN_CLON) con el clon del repositorio de origen.");
+  const ref = options.ref || "origin/main";
+  const nombres = options.skills.length ? options.skills : Object.keys(origen);
+  const sinOrigen = nombres.filter((name) => !origen[name]);
+  if (sinOrigen.length) throw new Error(`Sin origen en skills-manifest.json: ${sinOrigen.join(", ")}`);
+  const git = (...args) => execFileSync("git", ["-C", resolve(clon), ...args], { encoding: "utf8" }).trim();
+  const remoto = git("remote", "get-url", "origin").replace(/\/\/[^@/]*@/, "//");
+  let pendientes = 0;
+  for (const name of nombres) {
+    const { repo, ruta, commit } = origen[name];
+    if (remoto !== repo) console.log(`AVISO ${name}: el clon apunta a ${remoto}, el origen es ${repo}`);
+    const log = git("log", "--format=%h %ad %an: %s", "--date=short", `${commit}..${ref}`, "--", ruta);
+    const lineas = log ? log.split("\n") : [];
+    pendientes += lineas.length;
+    console.log(`${name} ← ${ruta}: ${lineas.length ? `${lineas.length} commits nuevos` : "sin novedades"}`);
+    lineas.forEach((linea) => console.log(`  ${linea}`));
+  }
+  console.log(`Base ${ref}. Total: ${pendientes} commits por revisar.`);
+}
+
 async function main() {
   const { command, options } = parseArgs(process.argv.slice(2));
   if (command === "help") { console.log(usage()); return; }
   if (command === "list") { await list(); return; }
   if (command === "doctor") { await doctor(options); return; }
+  if (command === "novedades-origen") { await novedadesOrigen(options); return; }
   if (command === "install" || command === "update") { await install(command, options); return; }
   throw new Error(`Comando no reconocido: ${command}`);
 }

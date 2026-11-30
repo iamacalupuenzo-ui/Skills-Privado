@@ -23,22 +23,69 @@
     "ux-decision-aplicar",
     "verificar-calidad",
     "em-orquestador-ux",
-    "ux-requirements-analyzer",
-    "user-flow-designer",
-    "ui-spec-writer",
+    "em-ux-requisitos",
+    "em-ux-flujos",
+    "em-ux-pantallas",
     "web-atomic-component-designer",
-    "ux-context-builder",
-    "ux-development-handoff",
+    "em-ux-especificacion",
+    "em-ux-entrega-a-desarrollo",
     "design-qa",
-    "ux-design-explorer",
+    "em-ux-exploracion",
     "figma-design-validator",
-    "accessibility-reviewer",
+    "em-ux-accesibilidad",
     "anatomy",
     "traspaso-entre-computadoras",
     "micro-interactions",
     "m3-expressive",
     "diseno-movil-comsatel"
   ],
+  "origen": {
+    "em-orquestador-ux": {
+      "repo": "https://project.comsatel.com.pe/comsatel/development/products/comunes/skillcatalog.git",
+      "ruta": "plugins/ux-design/skills/ux-ui-orchestrator",
+      "commit": "13da56367373fe937ed20b773b816b5695457f62"
+    },
+    "em-ux-requisitos": {
+      "repo": "https://project.comsatel.com.pe/comsatel/development/products/comunes/skillcatalog.git",
+      "ruta": "plugins/ux-design/skills/ux-requirements-analyzer",
+      "commit": "13da56367373fe937ed20b773b816b5695457f62"
+    },
+    "em-ux-flujos": {
+      "repo": "https://project.comsatel.com.pe/comsatel/development/products/comunes/skillcatalog.git",
+      "ruta": "plugins/ux-design/skills/user-flow-designer",
+      "commit": "13da56367373fe937ed20b773b816b5695457f62"
+    },
+    "em-ux-pantallas": {
+      "repo": "https://project.comsatel.com.pe/comsatel/development/products/comunes/skillcatalog.git",
+      "ruta": "plugins/ux-design/skills/ui-spec-writer",
+      "commit": "13da56367373fe937ed20b773b816b5695457f62"
+    },
+    "em-ux-exploracion": {
+      "repo": "https://project.comsatel.com.pe/comsatel/development/products/comunes/skillcatalog.git",
+      "ruta": "plugins/ux-design/skills/claude-design-orchestrator",
+      "commit": "13da56367373fe937ed20b773b816b5695457f62"
+    },
+    "em-ux-accesibilidad": {
+      "repo": "https://project.comsatel.com.pe/comsatel/development/products/comunes/skillcatalog.git",
+      "ruta": "plugins/ux-design/skills/accessibility-reviewer",
+      "commit": "13da56367373fe937ed20b773b816b5695457f62"
+    },
+    "em-ux-entrega-a-desarrollo": {
+      "repo": "https://project.comsatel.com.pe/comsatel/development/products/comunes/skillcatalog.git",
+      "ruta": "plugins/ux-design/skills/ux-development-handoff",
+      "commit": "13da56367373fe937ed20b773b816b5695457f62"
+    },
+    "figma-design-validator": {
+      "repo": "https://project.comsatel.com.pe/comsatel/development/products/comunes/skillcatalog.git",
+      "ruta": "plugins/ux-design/skills/figma-design-validator",
+      "commit": "13da56367373fe937ed20b773b816b5695457f62"
+    },
+    "web-atomic-component-designer": {
+      "repo": "https://project.comsatel.com.pe/comsatel/development/products/comunes/skillcatalog.git",
+      "ruta": "plugins/ux-design/skills/web-atomic-component-designer",
+      "commit": "13da56367373fe937ed20b773b816b5695457f62"
+    }
+  },
   "protocols": {
     "ciclo-retroalimentacion": {
       "owner": "em-orquestador-ux",
@@ -50,7 +97,7 @@
         "ux-a-desarrollo",
         "verificar-calidad",
         "angular-product-builder",
-        "ux-development-handoff",
+        "em-ux-entrega-a-desarrollo",
         "paridad-diseno-desarrollo",
         "documentacion-handoff",
         "gestion-proyectos",
@@ -60,14 +107,14 @@
         "product-orchestrator",
         "comsatel-design-system",
         "epica-a-plan-desarrollo",
-        "ux-requirements-analyzer",
-        "user-flow-designer",
-        "ui-spec-writer",
+        "em-ux-requisitos",
+        "em-ux-flujos",
+        "em-ux-pantallas",
         "web-atomic-component-designer",
-        "ux-context-builder",
-        "ux-design-explorer",
+        "em-ux-especificacion",
+        "em-ux-exploracion",
         "figma-design-validator",
-        "accessibility-reviewer",
+        "em-ux-accesibilidad",
         "design-qa"
       ]
     },

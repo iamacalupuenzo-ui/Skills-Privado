@@ -4,9 +4,9 @@ La UXS emite un veredicto por consumidor para decidir si ya se puede ejecutar la
 
 ## Contenido
 - Regla general de veredicto
-- Claude Design → `ux-design-explorer`
+- Claude Design → `em-ux-exploracion`
 - Figma → `figma-design-validator`
-- Desarrollo → `ux-development-handoff`
+- Desarrollo → `em-ux-entrega-a-desarrollo`
 - QA → `test-case-generator`
 - Códigos de error → skill dueño
 - Cómo redactar un CONDITIONAL
@@ -17,7 +17,7 @@ La UXS emite un veredicto por consumidor para decidir si ya se puede ejecutar la
 - **CONDITIONAL:** los mínimos están, pero hay preguntas abiertas que afectan parte del trabajo. Lista cada una y qué decisión pospone.
 - **NOT READY:** falta un mínimo o hay un bloqueante en su alcance.
 
-## Claude Design → `ux-design-explorer`
+## Claude Design → `em-ux-exploracion`
 
 Es el consumidor de exploración visual del equipo. Su entrada son las pantallas (SCR) con su flujo y su inventario del DS, **no la UXS**: la UXS va después y agrupa la exploración (Enzo, 2026-11-26).
 
@@ -41,7 +41,7 @@ Mínimos:
 
 Riesgo típico de un CONDITIONAL: el nodo de Figma no cubre todos los `required_states` del SCR; `validation.figma` no puede aprobarse hasta cubrirlos.
 
-## Desarrollo → `ux-development-handoff` → `orquestador-desarrollo`
+## Desarrollo → `em-ux-entrega-a-desarrollo` → `orquestador-desarrollo`
 
 Hay dos vías. El gate formal necesita diseño gobernado y sin ambigüedad que el agente tendría que resolver solo. La **vía directa a front end** (escenario H) construye desde los SCR, el Design System y las decisiones, y gobierna el diseño con el prototipo validado al terminar de construir.
 
@@ -75,12 +75,12 @@ Los validadores devuelven errores. No se parchean en el HOF: se corrigen en el s
 
 | Código / síntoma | Skill dueño |
 |---|---|
-| SCR sin `flow` o `requirements`; estados, responsive o a11y ausentes | `ui-spec-writer` |
-| FLW↔SCR no coinciden | `user-flow-designer` (declara) y `ui-spec-writer` (confirma) |
-| UXR sin lineage o sin actor/permisos | `ux-requirements-analyzer` |
-| Sin exploración registrada / `EXPLORACION_SIN_CAPTURA` | `ux-design-explorer` |
+| SCR sin `flow` o `requirements`; estados, responsive o a11y ausentes | `em-ux-pantallas` |
+| FLW↔SCR no coinciden | `em-ux-flujos` (declara) y `em-ux-pantallas` (confirma) |
+| UXR sin lineage o sin actor/permisos | `em-ux-requisitos` |
+| Sin exploración registrada / `EXPLORACION_SIN_CAPTURA` | `em-ux-exploracion` |
 | Figma desactualizado o sin `validation.figma` aprobado | `figma-design-validator` |
-| ARP ausente, `fail` o `inconclusive` bloqueante | `accessibility-reviewer` |
+| ARP ausente, `fail` o `inconclusive` bloqueante | `em-ux-accesibilidad` |
 | Pregunta crítica abierta | Responsable humano (UXR/FLW/SCR) o `af-requirements-orchestrator` si es de negocio |
 
 Si aparece un código que no está en esta tabla, consulta la salida del validador que lo emitió y asígnalo al skill que produce el artefacto afectado.

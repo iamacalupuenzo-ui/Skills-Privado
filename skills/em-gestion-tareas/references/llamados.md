@@ -17,7 +17,7 @@ encuentran la tarea, la piden; no la crean sin mapeo.
 ## Ejecutores (no llaman a este skill)
 
 `flujo-producto`, `flujo-ds`, `flujo-app-movil`, `flujo-ds-movil`, `ux-a-desarrollo`,
-`accessibility-reviewer`, `ui-spec-writer`, `user-flow-designer`, `ux-requirements-analyzer`,
+`em-ux-accesibilidad`, `em-ux-pantallas`, `em-ux-flujos`, `em-ux-requisitos`,
 `ilustraciones-ds`… Agregan sus capturas y «Cómo funciona» en la tarea y devuelven al orquestador
 la evidencia de lo hecho.
 

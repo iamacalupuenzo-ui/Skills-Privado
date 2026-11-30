@@ -1,8 +1,8 @@
 ---
 name: em-orquestador-ux
-description: Orquesta el diseño UX/UI de Comsatel con siete especialistas (ux-requirements-analyzer, user-flow-designer, ui-spec-writer, ux-design-explorer, ux-context-builder, accessibility-reviewer y ux-development-handoff) para llevar historias validadas hasta la Especificación UX (UXS) del paquete y el pase a Desarrollo (HOF) cuando el prototipo está aprobado, con trazabilidad US→UXR→FLW→SCR→UXS→HOF y compuertas humanas. Es el dueño del ciclo obligatorio de retroalimentación. Úsalo cuando pidan gestionar, completar, auditar o retomar el diseño UX/UI de un paquete, preparar pantallas para Desarrollo, cerrar un paquete de diseño (la UXS), evaluar si una pantalla está lista o decidir qué skill UX/UI va y en qué orden, aunque no nombren ninguno. No redacta artefactos propios, no aprueba diseños y no escribe código.
+description: Orquesta el diseño UX/UI de Comsatel con siete especialistas (em-ux-requisitos, em-ux-flujos, em-ux-pantallas, em-ux-exploracion, em-ux-especificacion, em-ux-accesibilidad y em-ux-entrega-a-desarrollo) para llevar historias validadas hasta la Especificación UX (UXS) del paquete y el pase a Desarrollo (HOF) cuando el prototipo está aprobado, con trazabilidad US→UXR→FLW→SCR→UXS→HOF y compuertas humanas. Es el dueño del ciclo obligatorio de retroalimentación. Úsalo cuando pidan gestionar, completar, auditar o retomar el diseño UX/UI de un paquete, preparar pantallas para Desarrollo, cerrar un paquete de diseño (la UXS), evaluar si una pantalla está lista o decidir qué skill UX/UI va y en qué orden, aunque no nombren ninguno. No redacta artefactos propios, no aprueba diseños y no escribe código.
 metadata:
-  version: "2.1.2"
+  version: "2.1.3"
   reemplaza: "ux-ui-orchestrator 1.2.0 (nació del catálogo de Ilver; el original sigue en skillcatalog)"
 ---
 
@@ -18,13 +18,13 @@ No redacta contenido propio: delega y verifica. Arranca donde termina
 
 | Especialista | Produce (en `knowledge-base/design/`) |
 |---|---|
-| `ux-requirements-analyzer` | Requerimientos UX (UXR) y preguntas abiertas |
-| `user-flow-designer` | Flujos (FLW) que declaran sus `screens` |
-| `ui-spec-writer` | Pantallas (SCR), componentes (CMP), tokens y criterios de aceptación (AC) |
-| `ux-design-explorer` | Exploración en baja fidelidad (IB) con capturas; la elección entre alternativas va en un DEC; no se salta |
-| `ux-context-builder` | La UXS del paquete, con veredicto por consumidor |
-| `accessibility-reviewer` | Informe de accesibilidad (ARP) sobre lo implementado |
-| `ux-development-handoff` | Pase a Desarrollo (HOF) cuando el prototipo está aprobado, con todo validado |
+| `em-ux-requisitos` | Requerimientos UX (UXR) y preguntas abiertas |
+| `em-ux-flujos` | Flujos (FLW) que declaran sus `screens` |
+| `em-ux-pantallas` | Pantallas (SCR), componentes (CMP), tokens y criterios de aceptación (AC) |
+| `em-ux-exploracion` | Exploración en baja fidelidad (IB) con capturas; la elección entre alternativas va en un DEC; no se salta |
+| `em-ux-especificacion` | La UXS del paquete, con veredicto por consumidor |
+| `em-ux-accesibilidad` | Informe de accesibilidad (ARP) sobre lo implementado |
+| `em-ux-entrega-a-desarrollo` | Pase a Desarrollo (HOF) cuando el prototipo está aprobado, con todo validado |
 
 Son siete, uno más que el máximo de seis del catálogo: el handoff cierra el paquete cuando
 todos los recursos están validados y no se fusiona con otro (Enzo, 2026-11-28; excepción en
@@ -73,7 +73,7 @@ Plantilla de la UXS en `templates/`, ejemplo del DSP-009 en `examples/`.
 
 ```bash
 python .claude/skills/em-orquestador-ux/scripts/audit_ux.py knowledge-base --compuerta <G>
-python .claude/skills/ux-development-handoff/scripts/validar_hof.py knowledge-base/design/handoff/HOF-NNN-*.md --kb knowledge-base
+python .claude/skills/em-ux-entrega-a-desarrollo/scripts/validar_hof.py knowledge-base/design/handoff/HOF-NNN-*.md --kb knowledge-base
 node scripts/decisiones-retiradas.mjs --paquete DSP-NNN   # desde la raíz de la KB
 ```
 

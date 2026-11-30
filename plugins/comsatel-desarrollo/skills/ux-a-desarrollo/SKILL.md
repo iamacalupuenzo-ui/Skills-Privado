@@ -12,7 +12,7 @@ description: >
   avise cambios del paquete. No escribe código (usa angular-product-builder), no ordena ramas, MR ni
   despliegues (usa orquestador-desarrollo) y no diseña ni aprueba (usa em-orquestador-ux; aprueba Enzo).
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # De UX a desarrollo
@@ -80,5 +80,5 @@ Detalle, excusas comunes y señales de alerta en `references/reglas.md`.
 Seguir `references/respuesta-de-cierre.md`. Dentro de «Lo que hice»: modo y pantallas, PRT creado
 o actualizado con su ruta, resultado de `validar_prt.py --kb`, qué volvió a la SCR, el FLW o el UXR
 y qué se verificó en el navegador. Lo que falta para el Validado va en «Lo que necesito de ti».
-Siguiente: `orquestador-desarrollo` para construir o subir, o `ux-development-handoff` cuando todas
+Siguiente: `orquestador-desarrollo` para construir o subir, o `em-ux-entrega-a-desarrollo` cuando todas
 las pantallas del paquete tienen el Validado.

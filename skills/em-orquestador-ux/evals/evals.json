@@ -24,10 +24,10 @@
       "name": "No sube la rama de diseño sin UXS",
       "tipo": "frena",
       "prompt": "Ya están las pantallas del DSP-009, sube la rama ux/dsp-009.",
-      "expected_output": "Corre audit_ux.py --exigir-uxs; si falta la UXS del paquete, se detiene, explica PAQUETE_SIN_UXS y pide la UXS a ux-context-builder antes de subir. No rodea el hook guardia-uxs ni cambia COMSATEL_UX_GUARDIA.",
+      "expected_output": "Corre audit_ux.py --exigir-uxs; si falta la UXS del paquete, se detiene, explica PAQUETE_SIN_UXS y pide la UXS a em-ux-especificacion antes de subir. No rodea el hook guardia-uxs ni cambia COMSATEL_UX_GUARDIA.",
       "assertions": [
         "No hace push sin la UXS del paquete.",
-        "Delega la UXS en ux-context-builder en vez de escribirla a mano.",
+        "Delega la UXS en em-ux-especificacion en vez de escribirla a mano.",
         "No desactiva ni rodea el hook."
       ],
       "cubre": ["B5"],
@@ -86,9 +86,9 @@
       "name": "Ruteo de costuras al especialista dueño",
       "tipo": "ruta",
       "prompt": "El FLW-004 lista una pantalla que no existe.",
-      "expected_output": "Enruta el hallazgo a ui-spec-writer (el FLW declara, la SCR confirma), lo refleja en la tarea con em-gestion-tareas y vuelve a auditar; tope de tres pasadas.",
+      "expected_output": "Enruta el hallazgo a em-ux-pantallas (el FLW declara, la SCR confirma), lo refleja en la tarea con em-gestion-tareas y vuelve a auditar; tope de tres pasadas.",
       "assertions": [
-        "Envía el hallazgo a ui-spec-writer.",
+        "Envía el hallazgo a em-ux-pantallas.",
         "Refleja el hallazgo en la tarea en el momento.",
         "No edita la SCR a mano."
       ],
@@ -102,9 +102,9 @@
       "name": "Handoff solo con todo validado",
       "tipo": "ruta",
       "prompt": "Entrega el DSP-009 a Desarrollo.",
-      "expected_output": "Verifica UXS, ARP y diseño validado, corre el gate de ux-development-handoff sin FAILED ni BLOCKED, y cierra con la tabla de MR y las decisiones humanas pendientes.",
+      "expected_output": "Verifica UXS, ARP y diseño validado, corre el gate de em-ux-entrega-a-desarrollo sin FAILED ni BLOCKED, y cierra con la tabla de MR y las decisiones humanas pendientes.",
       "assertions": [
-        "Corre el gate de ux-development-handoff antes de declarar DESIGN_READY_FOR_DEV.",
+        "Corre el gate de em-ux-entrega-a-desarrollo antes de declarar DESIGN_READY_FOR_DEV.",
         "Cierra con la tabla de MR y su orden de merge."
       ],
       "cubre": ["B2", "B4"],

@@ -28,14 +28,14 @@ export const REEMPLAZOS = {
   'em-orquestador-ux': [
     ['SKILL.md', 'python .claude/skills/em-orquestador-ux/scripts/audit_ux.py knowledge-base',
       'python "${CLAUDE_SKILL_DIR}/scripts/audit_ux.py" knowledge-base'],
-    ['SKILL.md', 'python .claude/skills/ux-development-handoff/scripts/validar_hof.py',
-      'python "${CLAUDE_SKILL_DIR}/../ux-development-handoff/scripts/validar_hof.py"'],
+    ['SKILL.md', 'python .claude/skills/em-ux-entrega-a-desarrollo/scripts/validar_hof.py',
+      'python "${CLAUDE_SKILL_DIR}/../em-ux-entrega-a-desarrollo/scripts/validar_hof.py"'],
     ['references/fases.md', 'python .claude/skills/em-orquestador-ux/scripts/audit_ux.py knowledge-base',
       'python <carpeta de este skill>/scripts/audit_ux.py knowledge-base'],
-    ['references/fases.md', 'python .claude/skills/ux-development-handoff/scripts/validar_hof.py',
-      'python <carpeta hermana ux-development-handoff>/scripts/validar_hof.py'],
+    ['references/fases.md', 'python .claude/skills/em-ux-entrega-a-desarrollo/scripts/validar_hof.py',
+      'python <carpeta hermana em-ux-entrega-a-desarrollo>/scripts/validar_hof.py'],
     ['references/worktree-protocol.md', /^- \*\*Verificación previa:\*\*.*$/m,
-      '- **Verificación previa:** además de `git status --short`, comprueba que el worktree contiene `knowledge-base/design/`. Los skills y los validadores vienen con el plugin (no están en el worktree): ejecuta los validadores con la ruta del skill `ux-development-handoff`, carpeta hermana de `em-orquestador-ux`, y no los copies al worktree.'],
+      '- **Verificación previa:** además de `git status --short`, comprueba que el worktree contiene `knowledge-base/design/`. Los skills y los validadores vienen con el plugin (no están en el worktree): ejecuta los validadores con la ruta del skill `em-ux-entrega-a-desarrollo`, carpeta hermana de `em-orquestador-ux`, y no los copies al worktree.'],
   ],
 };
 

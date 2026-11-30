@@ -5,4 +5,4 @@ breaking: true
 standard: google-okf-v0.2
 entrypoint: SKILL.md
 template: templates/concept-template.md
-validators: ../ux-development-handoff/validators
+validators: ../em-ux-entrega-a-desarrollo/validators

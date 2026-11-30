@@ -40,14 +40,14 @@ La decisión y evidencia que justifican la CLI están documentadas en
 | `traspaso-entre-computadoras` | Activo | Claude Code |
 | `em-gestion-tareas` | Activo | Claude Code |
 | `em-orquestador-ux` | Activo | Claude Code |
-| `ux-requirements-analyzer` | Activo | Claude Code |
-| `user-flow-designer` | Activo | Claude Code |
-| `ui-spec-writer` | Activo | Claude Code |
+| `em-ux-requisitos` | Activo | Claude Code |
+| `em-ux-flujos` | Activo | Claude Code |
+| `em-ux-pantallas` | Activo | Claude Code |
 | `web-atomic-component-designer` | Activo | Claude Code |
-| `ux-development-handoff` | Activo | Claude Code |
-| `ux-design-explorer` | Activo | Claude Code |
+| `em-ux-entrega-a-desarrollo` | Activo | Claude Code |
+| `em-ux-exploracion` | Activo | Claude Code |
 | `figma-design-validator` | Activo | Claude Code |
-| `accessibility-reviewer` | Activo | Claude Code |
+| `em-ux-accesibilidad` | Activo | Claude Code |
 | `design-qa` | Activo | Claude Code |
 | `anatomy` | Activo (de terceros, sin modificar) | Claude Code |
 | `micro-interactions` | Activo (de terceros, MIT, sin modificar): microinteracciones, movimiento y haptics | Claude Code |
@@ -59,9 +59,11 @@ Los skills de terceros llevan su `LICENSE` original, un `LICENSE-UPSTREAM.md` y 
 
 ### Skills de documentación de UX y desarrollo
 
-- `orquestador-desarrollo` orquesta el desarrollo (flujo del DS y de los productos, verificación, publicación y despliegue). Su etapa previa es `em-orquestador-ux`, el orquestador de documentación, que coordina `ux-requirements-analyzer`, `user-flow-designer`, `ui-spec-writer`, `web-atomic-component-designer`, `ux-design-explorer`, `figma-design-validator`, `accessibility-reviewer` y `ux-development-handoff`.
+- `orquestador-desarrollo` orquesta el desarrollo (flujo del DS y de los productos, verificación, publicación y despliegue). Su etapa previa es `em-orquestador-ux`, el orquestador de documentación, que coordina `em-ux-requisitos`, `em-ux-flujos`, `em-ux-pantallas`, `web-atomic-component-designer`, `em-ux-exploracion`, `figma-design-validator`, `em-ux-accesibilidad` y `em-ux-entrega-a-desarrollo`.
 - **Fuente única:** los skills de documentación de UX se editan **aquí**, en `skills/<nombre>/`. La carpeta `.claude/skills` del repositorio `kb-ux-uxr` no es una fuente: es una copia instalada y se pisa al actualizar con `skils`. Un cambio hecho solo allí se pierde. Para cambiar uno: editar en este repositorio, correr `npm test`, publicar y reinstalar.
 - Los skills nuevos están instalados solo en Claude Code; Codex requiere autorización explícita.
+
+**Origen.** Los especialistas UX nacieron en el catálogo de Ilver (`skillcatalog`) y aquí se reescribieron con nombre propio (`em-ux-*`). `skills-manifest.json` → `origen` guarda, por skill, el repositorio, la ruta y el commit del que se tomaron. Para ver qué cambió allá desde entonces: `git fetch` en el clon y `node bin/skils.js novedades-origen --clon <ruta del clon>`. Las mejoras se traen a mano, revisándolas; nunca con merge. Los validadores aceptan el nombre anterior en `generated.by` de los artefactos que ya están en la KB.
 
 La correspondencia entre los nombres vigentes y los registros históricos de Notion está
 en [`notion-registry.md`](notion-registry.md).

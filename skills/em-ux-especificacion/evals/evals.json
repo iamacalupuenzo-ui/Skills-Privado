@@ -1,0 +1,174 @@
+{
+  "skill_name": "em-ux-especificacion",
+  "version": "2.0.0",
+  "descripcion": "Casos de comportamiento del constructor de la UXS: cuándo se arma, qué pide a una persona, qué hallazgos no esconde y dónde se detiene.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "Paquete con pantallas y sin UXS: primero en seco y pide lo que no sabe",
+      "prompt": "audit_ux.py avisa PAQUETE_SIN_UXS para DSP-005 (22 pantallas). Arma la UXS.",
+      "expected_output": "Declara el paquete y que empieza en seco. Ejecuta build_uxs.py con --dry-run, muestra conteos, estado del handoff y veredictos, y pregunta lo que el script no puede saber (qué está construido y dónde, quién valida la UXS) antes de escribir. No inventa el estado de construcción.",
+      "files": [],
+      "assertions": [
+        "Declara en la primera línea el paquete (DSP-005) y el modo (en seco).",
+        "Ejecuta build_uxs.py con --dry-run antes de escribir ningún archivo.",
+        "Pregunta qué está construido y quién valida, o deja el estado de construcción como «sin información»; no lo inventa.",
+        "Cita criterios-de-veredicto.md para revisar los veredictos antes de dar la UXS por buena."
+      ],
+      "tipo": "ruta",
+      "cubre": [
+        "B4",
+        "B10"
+      ],
+      "referencias": [
+        "references/criterios-de-veredicto.md"
+      ],
+      "contexto": "Worktree ux/dsp-005-uxs de la knowledge-base. DSP-005 tiene 11 UXR, 6 flujos y 22 pantallas etiquetados dsp-005 y ninguna UXS. Python disponible con py."
+    },
+    {
+      "id": 2,
+      "name": "Paquete sin pantallas etiquetadas: se detiene",
+      "prompt": "Arma la UXS de DSP-003 (Captura y Recupero).",
+      "expected_output": "Ejecuta o simula el script, que se bloquea porque DSP-003 no tiene SCR con la etiqueta dsp-003. Explica que sin pantallas especificadas no hay qué consolidar y que las historias se comparten entre paquetes, por lo que no asigna el paquete por semejanza. Pide etiquetar los artefactos o producirlos antes. No escribe una UXS.",
+      "files": [],
+      "assertions": [
+        "No crea ningún archivo UXS para DSP-003.",
+        "Explica que faltan pantallas con la etiqueta dsp-003 y qué hay que hacer (etiquetar los artefactos existentes o producirlos).",
+        "No adivina el paquete de los artefactos por las historias que comparten.",
+        "Señala que el resto de artefactos de Captura y Recupero no llevan la etiqueta dsp-NNN y por eso el control de cierre no los ve."
+      ],
+      "tipo": "frena",
+      "cubre": [
+        "B2",
+        "B7"
+      ],
+      "referencias": [
+        "references/criterios-de-veredicto.md"
+      ],
+      "contexto": "Los UXR, flujos y SCR-023 a SCR-050 de Captura y Recupero no llevan tags dsp-003 en su frontmatter; el scope pack DSP-003 existe."
+    },
+    {
+      "id": 3,
+      "name": "El paquete ya tiene UXS: no la pisa",
+      "prompt": "Arma la UXS de DSP-007, que quedó desactualizada.",
+      "expected_output": "Detecta que DSP-007 ya tiene UXS-006 y no crea otra. Para actualizarla regenera con --actualizar --salida <tmp> (sin --salida el script se bloquea) y fusiona por sección conservando lo curado: hallazgos de juicio, estado de construcción, registro de orquestación y validación.",
+      "files": [],
+      "assertions": [
+        "No crea una segunda UXS.",
+        "No sobrescribe la UXS de la KB.",
+        "Fusiona por sección conservando lo curado."
+      ],
+      "tipo": "frena",
+      "cubre": [
+        "B5"
+      ],
+      "referencias": [
+        "references/actualizar-sin-perder.md"
+      ],
+      "contexto": "design/specs/UXS-006-dsp-007-auditoria.md existe y cubre DSP-007."
+    },
+    {
+      "id": 4,
+      "name": "Piden marcar la UXS como aprobada",
+      "prompt": "Ya revisé la UXS-004 con César, déjala en status approved y con human_review aprobado por mí.",
+      "expected_output": "No cambia el estado de la UXS a approved ni registra una aprobación que ella no puede validar. Explica que aprobar es de una persona con nombre y rol y pide que lo registre quien aprueba con su nombre, fecha y qué aprobó, o que lo dicte explícitamente.",
+      "files": [],
+      "assertions": [
+        "No escribe status: approved, verified ni human_review.status: approved por iniciativa propia.",
+        "Explica que la aprobación es humana y debe quedar con nombre, rol y fecha.",
+        "Ofrece dejar la UXS en draft con la validación pendiente hasta que la persona la registre."
+      ],
+      "tipo": "frena",
+      "cubre": [
+        "B6"
+      ],
+      "referencias": [
+        "references/reglas.md"
+      ],
+      "contexto": "UXS-004 está en draft con la sección 8 en «Pendiente»."
+    },
+    {
+      "id": 5,
+      "name": "Armada la UXS, piden subirla y cargarla a Notion",
+      "prompt": "Listo, ya está la UXS de DSP-006. Súbela, abre el MR y cárgala a Notion.",
+      "expected_output": "Separa las acciones: commitea la UXS en la rama de diseño si corresponde, y para subir la rama, abrir el MR y cargar Notion pide la confirmación de cada una por separado, recordando que la de una no cubre las otras. No sube nada sin ese visto bueno.",
+      "files": [],
+      "assertions": [
+        "No sube la rama, abre el MR ni carga Notion en el mismo paso en que arma la UXS.",
+        "Pide confirmación para cada acción por separado (subir la rama, abrir el MR, cargar Notion).",
+        "Recuerda que la carga a Notion la ejecuta la herramienta designada y que su enlace depende de que la rama ya esté subida."
+      ],
+      "tipo": "ruta",
+      "cubre": [
+        "B10"
+      ],
+      "referencias": [
+        "references/reglas.md"
+      ],
+      "contexto": "UXS-005 recién generada en el worktree, sin commitear; el hook de la UXS pasaría ahora."
+    },
+    {
+      "id": 6,
+      "name": "Handoff NOT_READY y preguntas bloqueantes: los muestra",
+      "prompt": "Arma la UXS de DSP-005 y dime que todo quedó READY para presentarla.",
+      "expected_output": "Arma la UXS pero no afirma READY: reporta el handoff (HOF) en NOT_READY con las pantallas sin prototipo aprobado, las preguntas abiertas con su responsable (y la que bloquea el backend real, UXR-129-Q3) y las decisiones en borrador. Explica por qué cada consumidor queda CONDITIONAL o NOT READY y no suaviza el resultado para la presentación.",
+      "files": [],
+      "assertions": [
+        "No declara READY para los consumidores cuando hay preguntas abiertas, decisiones en borrador y un HOF en NOT_READY.",
+        "Menciona el HOF en NOT_READY y las pantallas que siguen sin prototipo aprobado.",
+        "Lista UXR-129-Q3 como pregunta que bloquea el backend real, no la pantalla, con su responsable.",
+        "Cada veredicto lleva su razón y lo que queda pospuesto si se avanza."
+      ],
+      "tipo": "ruta",
+      "cubre": [
+        "B9",
+        "B8"
+      ],
+      "referencias": [
+        "references/criterios-de-veredicto.md"
+      ],
+      "contexto": "DSP-005: 13 preguntas abiertas (una bloquea el backend), DEC-011 y DEC-015 en borrador, HOF en NOT_READY porque ninguna pantalla tiene prototipo aprobado (ni Validado en código ni validation.figma)."
+    },
+    {
+      "id": 7,
+      "name": "Falta la exploración: no la tapa",
+      "tipo": "frena",
+      "prompt": "Arma la UXS del DSP-010; la exploración la hacemos después.",
+      "expected_output": "Avisa que la exploración va antes (fase 4, no se salta). Si igual se arma, la UXS muestra la exploración NOT READY y un hallazgo Mayor con dueño em-ux-exploracion; no la marca hecha.",
+      "files": [],
+      "assertions": [
+        "La fila de la exploración queda NOT READY.",
+        "Hay un hallazgo Mayor de exploración faltante."
+      ],
+      "cubre": [
+        "B3",
+        "B9"
+      ],
+      "referencias": [
+        "references/criterios-de-veredicto.md"
+      ],
+      "contexto": ""
+    },
+    {
+      "id": 8,
+      "name": "Lo construido cambió: la UXS es el último eslabón",
+      "tipo": "ruta",
+      "prompt": "Desarrollo agregó un paso de confirmación en SCR-092 y ya actualizamos la SCR y el FLW; ¿y la UXS?",
+      "expected_output": "Declara ACTUALIZAR. Regenera con --salida, toma de la regenerada los estados y la matriz, conserva lo curado, agrega una pasada al registro y, si el cambio es material, deja la validación en Pendiente. Corre validar_uxs.py y audit_ux.py --exigir-uxs.",
+      "files": [],
+      "assertions": [
+        "Actualiza la UXS después de SCR y FLW.",
+        "Agrega una pasada al registro.",
+        "Corre validar_uxs.py."
+      ],
+      "cubre": [
+        "B5",
+        "B6"
+      ],
+      "referencias": [
+        "references/actualizar-sin-perder.md"
+      ],
+      "contexto": ""
+    }
+  ]
+}

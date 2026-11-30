@@ -1,6 +1,6 @@
 {
   "skill_name": "em-gestion-tareas",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "descripcion": "Las 7 de flujo-tareas-gitlab adaptadas, 5 de la versión 1.0.0 y 5 de ruta nuevas (1.1.0) para AJUSTAR, PAUSAR, TABLERO, ACTIVIDAD y AVANCE con nota.",
   "evals": [
     {

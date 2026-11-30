@@ -37,7 +37,7 @@ Cada escenario indica la ruta mínima. "Mínima" importa: ejecutar fases que no 
 
 **Señal:** hay UXR/FLW; faltan SCR, CMP o TKN, o están incompletos (sin `required_states`, `responsive`, `a11y_requirements`).
 
-**Ruta:** verificar que FLW y SCR coinciden en ambos sentidos → `ui-spec-writer` (reutilizando CMP/TKN existentes antes de crear nuevos) → `web-atomic-component-designer` si hay librería de componentes → `validar_scr.py` → auditoría → UXS.
+**Ruta:** verificar que FLW y SCR coinciden en ambos sentidos → `em-ux-pantallas` (reutilizando CMP/TKN existentes antes de crear nuevos) → `web-atomic-component-designer` si hay librería de componentes → `validar_scr.py` → auditoría → UXS.
 
 **Atención:** los estados omitidos se justifican o son pregunta abierta; no los inventes. Tokens semánticos, no valores crudos.
 
@@ -59,7 +59,7 @@ Cada escenario indica la ruta mínima. "Mínima" importa: ejecutar fases que no 
 
 **Señal:** "¿está listo el diseño?", "revisa la calidad", antes de entregar a Desarrollo.
 
-**Ruta:** auditoría (paso 5) primero: `audit_ux.py` y los validadores de cada artefacto. Con los hallazgos, enruta cada brecha al skill dueño con la tabla del paso 4 y vuelve a auditar. No reescribas artefactos desde aquí. Si todo está validado, `ux-development-handoff` redacta el HOF y deja la revisión humana pendiente.
+**Ruta:** auditoría (paso 5) primero: `audit_ux.py` y los validadores de cada artefacto. Con los hallazgos, enruta cada brecha al skill dueño con la tabla del paso 4 y vuelve a auditar. No reescribas artefactos desde aquí. Si todo está validado, `em-ux-entrega-a-desarrollo` redacta el HOF y deja la revisión humana pendiente.
 
 **Salida:** informe de calidad, UXS actualizada y, si no hay nada que corregir, dilo.
 
@@ -69,7 +69,7 @@ Cada escenario indica la ruta mínima. "Mínima" importa: ejecutar fases que no 
 
 **Entradas mínimas:** qué se decidió, quién (nombre y rol) y cuándo. Sin autor identificable, regístralo como información del usuario, no como decisión de un Responsable.
 
-**Ruta:** localizar las preguntas que cierra (por ID: UXR-NNN-Qn, FLW-Qn, SCR-Qn, ARP-Qn) → registrar la decisión con el skill dueño (DD vía `ux-design-explorer`; `validation.figma` vía `figma-design-validator`; pase vía `ux-development-handoff`) → propagar a los artefactos afectados → re-evaluar los veredictos. Si la respuesta cambia una regla o un término de negocio, escálala a `af-requirements-orchestrator`.
+**Ruta:** localizar las preguntas que cierra (por ID: UXR-NNN-Qn, FLW-Qn, SCR-Qn, ARP-Qn) → registrar la decisión con el skill dueño (DD vía `em-ux-exploracion`; `validation.figma` vía `figma-design-validator`; pase vía `em-ux-entrega-a-desarrollo`) → propagar a los artefactos afectados → re-evaluar los veredictos. Si la respuesta cambia una regla o un término de negocio, escálala a `af-requirements-orchestrator`.
 
 **Atención:** cerrar una pregunta deja la fila con estado `Cerrada — <fuente>`; no la borres. La aprobación solo se marca si el usuario la nombra explícitamente.
 
@@ -79,7 +79,7 @@ Cada escenario indica la ruta mínima. "Mínima" importa: ejecutar fases que no 
 
 **Entradas mínimas:** SCR completos del paquete (con `flow`, `requirements`, `required_states` y `a11y_requirements`) y las decisiones (DEC) que los corrigen.
 
-**Ruta:** SCR con INV/DEC y G3 → **UXS (compuerta GU)** → construcción (`orquestador-desarrollo`) → ARP actualizado durante la implementación → propuesta documental/captura/estado aprobada por Enzo → validación del prototipo y conciliación/cascada sin diferencias. La vía directa **salta la exploración y el handoff formal, no la UXS**: el paquete se consolida igual, con `ux-context-builder`, antes de subir la rama de diseño.
+**Ruta:** SCR con INV/DEC y G3 → **UXS (compuerta GU)** → construcción (`orquestador-desarrollo`) → ARP actualizado durante la implementación → propuesta documental/captura/estado aprobada por Enzo → validación del prototipo y conciliación/cascada sin diferencias. La vía directa **salta la exploración y el handoff formal, no la UXS**: el paquete se consolida igual, con `em-ux-especificacion`, antes de subir la rama de diseño.
 
 **Atención:** el diseño se gobierna con el prototipo validado (capturas de cada estado, URL y MR), y el HOF lo acepta como prototipo aprobado cuando la pantalla tiene el Validado (prueba de Enzo, captura y ARP pass de la misma versión). Sin eso, Desarrollo sigue CONDITIONAL para la vía directa. Lo que ningún diseño cubre se consulta y se registra en una decisión (DEC), no se improvisa.
 

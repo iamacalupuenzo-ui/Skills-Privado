@@ -15,12 +15,12 @@ Comprueba, de forma determinista, lo que no requiere juicio:
   - SCR: campos obligatorios (flow, requirements, required_states, a11y_requirements),
     FLW existente, sin referencias externas (project_ref/artifact_ref) fuera de validation.figma.
   - Prototipo aprobado: G6 exige que cada pantalla esté validada en código o tenga validation.figma
-    aprobado (ux-development-handoff/references/prototipo-aprobado.md).
+    aprobado (em-ux-entrega-a-desarrollo/references/prototipo-aprobado.md).
   - ARP: pantalla con prototipo aprobado (Figma o código validado) sin informe de accesibilidad.
   - HOF: G7 exige un handoff cuyo handoff.result sea READY o CONDITIONAL.
   - Enlaces markdown rotos y 'verified' fabricado.
 Lo que requiere juicio (ver references/quality-criteria.md) lo evalúa el orquestador.
-El HOF del paquete lo valida ux-development-handoff/scripts/validar_hof.py, que es complementario.
+El HOF del paquete lo valida em-ux-entrega-a-desarrollo/scripts/validar_hof.py, que es complementario.
 
 Código de salida: 0 sin errores, 1 con errores, 2 uso incorrecto.
 """
@@ -232,7 +232,7 @@ def controlar_uxs(design, inventario, exigir, paquetes, avisos_extra):
         if not cubren:
             partes = ", ".join(f"{len(art[t])} {t}" for t in ("UXR", "FLW", "SCR") if art[t])
             msg = (f"{pk}: tiene {partes} y ninguna UXS lo indexa. Falta consolidarlo: la UXS (con el veredicto por consumidor) "
-                   f"es el paquete que lee Claude Design, QA y Desarrollo. Constrúyela con el skill ux-context-builder")
+                   f"es el paquete que lee Claude Design, QA y Desarrollo. Constrúyela con el skill em-ux-especificacion")
             nivel = "error" if (exigir and en_alcance and art["SCR"]) else "aviso"
             controles.append({"codigo": "PAQUETE_SIN_UXS", "paquete": pk, "nivel": nivel, "mensaje": msg})
         elif no_indexados and en_alcance:

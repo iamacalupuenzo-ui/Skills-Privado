@@ -12,7 +12,7 @@ description: >
   cada tarea. No decide qué trabajo se hace ni lo ejecuta, y no sube capturas: eso es de quien
   ejecuta (flujo-producto, flujo-ds, ux-a-desarrollo…).
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   reemplaza: "flujo-tareas-gitlab 0.4.1 y recepcion-de-paquetes (respaldo en ~/.claude/skills-backup-2026-11-26)"
 ---
 

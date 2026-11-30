@@ -10,7 +10,7 @@ description: >
   opciones para la consulta CQA-…". No registra la decisión de Enzo (usa ux-decision-aplicar), no
   diseña pantallas (usa em-orquestador-ux) y no responde por otras áreas.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Responder consultas a UX

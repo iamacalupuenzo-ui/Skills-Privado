@@ -19,7 +19,7 @@ orquestador-desarrollo (dirige la construcción del front con datos simulados)
  │          ux-a-desarrollo, modo VERIFICAR  → ¿coincide con la SCR? lo que cambió vuelve a los
  │                                             documentos; prueba de Enzo + captura + ARP = Validado
  ├─ paso 6  flujo-producto                   → versión, MR a integration y DEV
- └─ con todas las pantallas en Validado: ux-development-handoff arma el HOF
+ └─ con todas las pantallas en Validado: em-ux-entrega-a-desarrollo arma el HOF
                                           → el equipo de Desarrollo conecta el backend real
 ```
 
@@ -35,7 +35,7 @@ Por eso la construcción la dirige `orquestador-desarrollo`, no este skill.
 | ¿Cómo se escribe el código y en qué capa va cada archivo? | `angular-product-builder` |
 | ¿Pasan las pruebas, el lint y el navegador? | `verificar-calidad` |
 | ¿Lo construido es lo que decidió el diseño? | `ux-a-desarrollo` (VERIFICAR) |
-| ¿Cumple WCAG sobre lo construido? | `accessibility-reviewer` (ARP) |
+| ¿Cumple WCAG sobre lo construido? | `em-ux-accesibilidad` (ARP) |
 | ¿Está validada? | Enzo, en el navegador |
 | Versión, MR y despliegue en DEV | `flujo-producto` |
 
@@ -48,8 +48,8 @@ este skill lo escribe en el PRT, lo verifica al volver y pide la reevaluación d
 |---|---|
 | `angular-product-builder` | Sabe qué construir sin leer todas las historias |
 | `orquestador-desarrollo` | Ve qué pantallas faltan antes de abrir el MR |
-| `accessibility-reviewer` | Sabe qué versión evaluar y qué estados recorrer |
-| `ux-development-handoff` | Toma las versiones validadas y los datos simulados para el HOF |
+| `em-ux-accesibilidad` | Sabe qué versión evaluar y qué estados recorrer |
+| `em-ux-entrega-a-desarrollo` | Toma las versiones validadas y los datos simulados para el HOF |
 | Enzo | Sabe qué probar en el navegador y qué decidir |
 
 ## 4. Compuertas

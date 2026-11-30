@@ -5,30 +5,30 @@ purpose: Llevar User Stories validadas hasta un paquete de diseño consolidado (
 # em-orquestador-ux coordina 7: el handoff cierra el paquete cuando todos los recursos están validados y no se
 # fusiona con otro (Enzo, 2026-11-28). Fuera del flujo, sin retirarse: web-atomic-component-designer (Design System)
 # y figma-design-validator (Figma en pausa). stitch-ui-generator quedó retirado el 2026-11-28: sin uso tras el handoff 2.0.0.
-excepcion_especialistas: El handoff (ux-development-handoff) es el séptimo especialista porque cierra el paquete con todos los recursos validados (Enzo, 2026-11-28).
+excepcion_especialistas: El handoff (em-ux-entrega-a-desarrollo) es el séptimo especialista porque cierra el paquete con todos los recursos validados (Enzo, 2026-11-28).
 skills:
 - name: em-orquestador-ux
   role: orchestrator
-  description: "Diagnostica, planifica por fases, enruta las preguntas entre skills, audita (incluido el control de cierre de paquete: sin UXS no se sube una rama de diseño) y delega la consolidación en ux-context-builder"
-- name: ux-requirements-analyzer
+  description: "Diagnostica, planifica por fases, enruta las preguntas entre skills, audita (incluido el control de cierre de paquete: sin UXS no se sube una rama de diseño) y delega la consolidación en em-ux-especificacion"
+- name: em-ux-requisitos
   role: specialist
   description: Convierte User Stories y reglas de negocio en requisitos UX (UXR) y preguntas abiertas
-- name: user-flow-designer
+- name: em-ux-flujos
   role: specialist
   description: Convierte los UXR en flujos (FLW) con camino feliz, excepciones, permisos y estados
-- name: ui-spec-writer
+- name: em-ux-pantallas
   role: specialist
   description: Convierte un flujo en especificación de pantallas (SCR), componentes y tokens
-- name: ux-context-builder
+- name: em-ux-especificacion
   role: specialist
   description: Arma la UXS (UX Context Pack) de un paquete DSP-NNN con veredicto por consumidor, hallazgos y preguntas abiertas; cierra el paquete de diseño
-- name: ux-design-explorer
+- name: em-ux-exploracion
   role: specialist
   description: Explora y critica alternativas de diseño en Claude Design
-- name: accessibility-reviewer
+- name: em-ux-accesibilidad
   role: specialist
   description: Evalúa WCAG 2.2 AA sobre lo construido y deja el ARP por pantalla enlazado desde la SCR
-- name: ux-development-handoff
+- name: em-ux-entrega-a-desarrollo
   role: specialist
   description: Pase a Desarrollo (HOF) cuando el prototipo está aprobado, con la preparación calculada desde las SCR
 # Entrada del pack: historias y reglas ya producidas por af-requirements-orchestrator (RQS con veredicto UX/UI READY o CONDITIONAL).
@@ -108,27 +108,27 @@ gates:
   - Revisión humana pendiente registrada
 tasks:
 - id: T-01
-  skill: ux-requirements-analyzer
+  skill: em-ux-requisitos
   depends_on: []
   gate: G1
   outputs:
   - UXR y preguntas abiertas
 - id: T-02
-  skill: user-flow-designer
+  skill: em-ux-flujos
   depends_on:
   - T-01
   gate: G2
   outputs:
   - FLW
 - id: T-03
-  skill: ui-spec-writer
+  skill: em-ux-pantallas
   depends_on:
   - T-02
   gate: G3
   outputs:
   - SCR, CMP y TKN; investigación de la solución dentro de Pantallas con INV y DEC antes del cierre de G3
 - id: T-03b
-  skill: ux-context-builder
+  skill: em-ux-especificacion
   depends_on:
   - T-03
   gate: GU
@@ -137,7 +137,7 @@ tasks:
 # Vía directa a front end: tras GU, orquestador-desarrollo construye desde los SCR, el Design System y las decisiones; el diseño se gobierna con
 # el prototipo validado al terminar de construir (G6). Esa vía también pasa por GU: la UXS se arma aunque no haya exploración.
 - id: T-05
-  skill: ux-design-explorer
+  skill: em-ux-exploracion
   depends_on:
   - T-03b
   gate: G4
@@ -145,7 +145,7 @@ tasks:
   outputs:
   - Intent Brief, alternativas, decisión y capturas guardadas
 - id: T-06
-  skill: accessibility-reviewer
+  skill: em-ux-accesibilidad
   depends_on:
   - T-03b
   gate: G5
@@ -161,7 +161,7 @@ tasks:
   outputs:
   - Prueba con Enzo en navegador, captura y ARP implementado de la misma versión, sin exigir Figma
 - id: T-08
-  skill: ux-development-handoff
+  skill: em-ux-entrega-a-desarrollo
   depends_on:
   - T-07b
   gate: G7
@@ -205,4 +205,4 @@ human_only:
 - Aprobar el pase a Desarrollo (human_review del HOF)
 # Cada skill con evals/evals.json; npm test lo exige.
 evals:
-- ux-context-builder
+- em-ux-especificacion
