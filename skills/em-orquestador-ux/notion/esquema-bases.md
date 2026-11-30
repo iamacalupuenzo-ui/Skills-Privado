@@ -14,7 +14,7 @@ ID (texto, clave de carga), Ruta en el repo, Enlace GitLab, Última carga, Produ
 | Requerimientos UX | UXR-nnn (historias de experiencia) | Resumen, Resumen vigente, relaciones a Historias y Paquetes |
 | Flujos | FLW-nnn | Requerimientos UX |
 | Pantallas | SCR-nnn (una fila por pantalla) | Flujo, Estados requeridos |
-| Especificaciones UX | UXS-nnn (el conjunto) | Veredicto Stitch, Veredicto QA, Nivel de cierre (En curso, Diseño cerrado, Listo para desarrollo), Fecha de la especificación; relaciones a todo el módulo |
+| Especificaciones UX | UXS-nnn (el conjunto) | Veredicto de exploración (la exploración en baja fidelidad; antes «Veredicto Stitch»), Veredicto QA, Nivel de cierre (En curso, Diseño cerrado, Listo para desarrollo), Fecha de la especificación; relaciones a todo el módulo |
 | Exploraciones | IB-nnn (una por flujo) | Enlace del lienzo, Fidelidad, Decisión humana |
 | Investigaciones | INV-nnn | Estado del documento, Fecha; relaciones a Paquetes, Pantallas, Flujos, Requerimientos UX y Decisiones (dos sentidos) |
 | Decisiones | DEC-nnn | Estado de la decisión (Propuesta, Aprobada, Sustituida, Descartada), Decidido por, Fecha de decisión; relaciones a Paquetes, Pantallas, Flujos, Requerimientos UX, Preguntas que responde, Investigación y Sustituye a / Sustituida por |
