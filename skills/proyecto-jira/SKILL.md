@@ -70,7 +70,7 @@ Muestra una tabla corta (plantilla en `references/plantilla-propuesta.md`) con:
 
 1. **Espacio.** Si la herramienta de crear espacios de Jira no está disponible (`createProject`
    del MCP crea un proyecto de Atlassian, no un espacio de Jira; no lo uses para esto),
-   pide a Enzo que lo cree en la web y espera la clave.
+   pide a Enzo que lo cree en la web, **eligiendo la plantilla Scrum**, y espera la clave.
 2. **Tablero**, si el espacio no trae uno (`createJiraBoard`).
 3. **Versiones** (hitos) con `manageJiraProjectVersion`.
 4. **Épicas** (`createJiraIssue`, tipo Epic) ligadas a su versión.

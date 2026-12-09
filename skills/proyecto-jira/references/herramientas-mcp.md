@@ -30,12 +30,16 @@ devuelve `discover`, no esta lista.
 | Crear, poblar, iniciar, actualizar o cerrar un sprint | `manageJiraSprint` (`action`: `create`, `addIssues`, `start`, `update`, `close`) |
 | Versiones (hitos) | `getJiraProjectVersions`, `manageJiraProjectVersion` (`action`: `create`, `update`, `release`, `archive`) |
 
+## Sin verificar todavía
+
+Tableros y sprints (`createJiraBoard`, `listJiraBoardSprints`, `getJiraBoardSprintData`, `manageJiraSprint`) aparecen en `discover` pero **no se han ensayado**: el único espacio probado, KAN, parece Kanban. Trátalos como **sin verificar** hasta el primer espacio Scrum real; en ese primer uso, ensaya con una acción pequeña y reporta el resultado antes de seguir.
+
 ## Lo que NO hace el MCP hoy
 
 - **Crear un espacio de Jira.** La operación `createProject` que aparece en `discover` es
   «Create an Atlassian Project» (un proyecto de Atlassian), no un espacio de Jira. Hasta que
   exista una operación verificada para crear espacios de Jira, este paso lo hace Enzo en la web
-  y entrega la clave.
+  (eligiendo la plantilla Scrum) y entrega la clave.
 - **Épicas como herramienta propia.** No hay operación dedicada: se crean como issues de tipo
   Epic y se filtran con JQL (`parent = KEY-1`).
 - **JQL sin acotar.** Responde 400 en este sitio.
