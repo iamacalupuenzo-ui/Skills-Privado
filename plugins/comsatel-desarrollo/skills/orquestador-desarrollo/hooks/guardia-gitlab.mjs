@@ -7,6 +7,7 @@
 // Documentación: ../references/hooks-bloqueantes.md
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -64,6 +65,21 @@ function avisosDePush(dir) {
     }
   } catch { /* el repo no tiene integration */ }
   return avisos;
+}
+
+// Carpetas de trabajo de Comsatel: si el remoto no se puede resolver, solo se asume Comsatel aquí.
+// Fuera de ellas (GitHub personal) un remoto desconocido pasa sin preguntar (Enzo, 2026-12-09).
+const RUTA_COMSATEL = /comsatel|proyectos trabajo|0001 - proyectos generales/i;
+
+// Expande ~, $VAR, ${VAR}, $env:VAR y %VAR% con las variables asignadas en el propio comando o del entorno.
+// Sin esto, `W=...; cd "$W"` dejaba el remoto sin resolver y el push a GitHub pedía confirmación (2026-12-09).
+function expandir(ruta, vars) {
+  const valor = (n) => vars[n] ?? process.env[n] ?? `${n}`;
+  return ruta
+    .replace(/^~(?=[\\/]|$)/, homedir())
+    .replace(/\$env:(\w+)/gi, (_, n) => valor(n))
+    .replace(/\$\{(\w+)\}|\$(\w+)/g, (m, a, b) => valor(a || b))
+    .replace(/%(\w+)%/g, (m, n) => vars[n] ?? process.env[n] ?? m);
 }
 
 // Divide el comando en sentencias simples (; & | y saltos de línea).
@@ -141,11 +157,15 @@ export function evaluar(cmd, cwd) {
       'Prepara la versión y el MR. La estable la publica César desde el pipeline de main.'];
   }
 
+  const vars = {};
   for (const s of sentencias(todo)) {
+    // Asignaciones del propio comando (bash W=... y PowerShell $W = ...), para expandir cd y -C.
+    const asig = s.match(/^(?:export\s+)?\$?(\w+)\s*=\s*("[^"]*"|'[^']*'|\S+)$/);
+    if (asig && !/^git/i.test(s)) { vars[asig[1]] = expandir(asig[2].replace(/^["']|["']$/g, ''), vars); continue; }
     // Sigue los `cd` del propio comando para saber en qué repo se ejecuta cada git.
     const cd = s.match(/^(?:cd|set-location|pushd)\s+(?:\/d\s+)?("[^"]+"|'[^']+'|\S+)/i);
     if (cd) {
-      cwd = cd[1].replace(/^["']|["']$/g, '').replace(/^\/([a-z])\//i, '$1:/');
+      cwd = expandir(cd[1].replace(/^["']|["']$/g, ''), vars).replace(/^\/([a-z])\//i, '$1:/');
       continue;
     }
     // 4. git tag que crea o borra etiquetas.
@@ -188,14 +208,17 @@ export function evaluar(cmd, cwd) {
       const d = r.includes(':') ? r.split(':').pop() : r;
       return d.replace(/^refs\/heads\//, '');
     });
-    const dirTrabajo = push.dirC ? push.dirC : cwd;
+    const dirTrabajo = push.dirC ? expandir(push.dirC, vars).replace(/^\/([a-z])\//i, '$1:/') : cwd;
+    push.dirC = push.dirC ? dirTrabajo : '';
     const remoto = remotoDe(dirTrabajo, push.args[0] || 'origin');
     // La protección de ramas es solo para el GitLab privado de Comsatel. Un remoto conocido que no es
     // de Comsatel (GitHub personal, otros) pasa sin bloqueo. Si el remoto no se puede resolver, se
-    // asume Comsatel por prudencia (2026-11-29: Enzo pidió limitar la guardia a GitLab de Comsatel).
+    // asume Comsatel solo si la carpeta es de Comsatel; si no, pasa (2026-11-29 y 2026-12-09: Enzo pidió
+    // que la guardia aplique solo a GitLab de Comsatel y nunca a GitHub).
     // La bitácora personal (GitHub) se sube directo a main: Enzo la excluyó de la guardia (2026-12-09).
     if (/iamacalupuenzo-ui\/bitacora-personal/i.test(remoto) || /bitacora-personal\/?$/i.test(dirTrabajo.replace(/\\/g, '/'))) continue;
-    const esComsatel = !remoto || /comsatel/i.test(remoto);
+    const esComsatel = remoto ? /comsatel/i.test(remoto) : RUTA_COMSATEL.test(dirTrabajo.replace(/\\/g, '/'));
+    if (!esComsatel) continue;
     let aProtegida = esComsatel ? destinos.find((d) => PROTEGIDAS.includes(d)) : undefined;
     if (!aProtegida && esComsatel && (refspecs.length === 0 || refspecs.every((r) => r === 'HEAD'))) {
       const actual = ramaActual(cwd, push.dirC);
