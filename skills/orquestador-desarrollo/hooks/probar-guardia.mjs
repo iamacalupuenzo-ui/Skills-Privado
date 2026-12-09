@@ -71,8 +71,12 @@ const casos = [
   ['allow', 'git commit -m "bloquea npm publish y git tag ds-v1"'],
   ['allow', "git commit -q -F - <<'EOF'\nfeat: bloquea npm publish, git tag y merge_requests/1/merge\nEOF"],
   // Un remoto que no es de Comsatel (el repo de skills en GitHub) no usa la protección de GitLab
-  ['ask', 'git push origin main', 'D:\\Investigacion\\Skills\\Skils'],
-  ['ask', 'cd "/d/Investigacion/Skills/Skils" && git push origin main', 'D:\\Investigacion\\Skills\\Skils'],
+  // Fuera de Comsatel (GitHub) el push pasa sin preguntar: decisión de Enzo del 2026-11-28.
+  ['allow', 'git push origin main', 'D:\\Investigacion\\Skills\\Skils'],
+  // Las redirecciones no se toman como remoto (2026-12-09).
+  ['allow', 'git push -q 2>&1 | tail -1', 'D:\\Investigacion\\Skills\\Skils'],
+  ['allow', 'cd /d/Investigacion/bitacora-personal && git push -q 2>&1 | tail -1', 'D:\\Investigacion\\Skills\\Skils'],
+  ['allow', 'cd "/d/Investigacion/Skills/Skils" && git push origin main', 'D:\\Investigacion\\Skills\\Skils'],
   // Un repo de Comsatel sí tiene ramas protegidas, aunque el comando haga cd
   ['deny', 'cd "D:/0001 - Proyectos Generales/01 - Proyectos Trabajo/web-flotas" && git push origin develop', 'D:\\0001 - Proyectos Generales\\01 - Proyectos Trabajo'],
 ];
