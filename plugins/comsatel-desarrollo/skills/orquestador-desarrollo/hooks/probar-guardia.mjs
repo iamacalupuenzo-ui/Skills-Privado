@@ -8,7 +8,18 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const guardia = join(dirname(fileURLToPath(import.meta.url)), 'guardia-gitlab.mjs');
-const cwdSeguro = process.env.TEMP || process.cwd(); // una carpeta que no es repo: la rama actual queda vacía
+const cwdSinRepo = process.env.TEMP || process.cwd(); // una carpeta que no es repo ni de Comsatel
+
+// Repos temporales: uno con remoto de Comsatel (GitLab) y otro de GitHub personal. Sin ramas: la actual queda vacía.
+function repoTemporal(prefijo, url) {
+  const dir = mkdtempSync(join(tmpdir(), prefijo));
+  execFileSync('git', ['-C', dir, 'init', '-q'], { stdio: 'ignore' });
+  if (url) execFileSync('git', ['-C', dir, 'remote', 'add', 'origin', url], { stdio: 'ignore' });
+  return dir;
+}
+const cwdSeguro = repoTemporal('guardia-comsatel-', 'https://project.comsatel.com.pe/clocator2/demo.git');
+const repoGithub = repoTemporal('guardia-github-', 'https://github.com/iamacalupuenzo-ui/plataforma-educativa.git');
+const carpetaComsatel = repoTemporal('guardia-comsatel-sin-remoto-');
 
 // [esperado, comando]  esperado: deny | ask | allow
 const casos = [
@@ -31,7 +42,7 @@ const casos = [
   ['deny', 'git push -f'],
   ['deny', 'git push origin +feature/x'],
   ['deny', 'git push --delete origin feature/x'],
-  ['deny', 'git -C "D:\\repo" push origin main'],
+  ['deny', `git -C "${cwdSeguro}" push origin main`, cwdSinRepo],
   ['deny', 'echo $GITLAB_TOKEN'],
   ['deny', 'Write-Host $env:GITLAB_TOKEN'],
   ['deny', 'printenv GITLAB_TOKEN'],
@@ -77,6 +88,14 @@ const casos = [
   ['allow', 'git push -q 2>&1 | tail -1', 'D:\\Investigacion\\Skills\\Skils'],
   ['allow', 'cd /d/Investigacion/bitacora-personal && git push -q 2>&1 | tail -1', 'D:\\Investigacion\\Skills\\Skils'],
   ['allow', 'cd "/d/Investigacion/Skills/Skils" && git push origin main', 'D:\\Investigacion\\Skills\\Skils'],
+  // GitHub nunca pide confirmación (2026-12-09), aunque el repo llegue por una variable del comando.
+  ['allow', 'git push -u origin fix/admision-p1', repoGithub],
+  ['allow', 'git push origin main', repoGithub],
+  ['allow', `W="${repoGithub}"; cd "$W" && git push -u origin fix/x`],
+  ['allow', `$W = "${repoGithub}"; cd $W; git push -u origin fix/x`],
+  ['allow', 'git push -u origin fix/x', cwdSinRepo],
+  // Sin remoto resoluble pero en una carpeta de Comsatel: se asume GitLab.
+  ['ask', 'git push -u origin feature/x', carpetaComsatel],
   // Un repo de Comsatel sí tiene ramas protegidas, aunque el comando haga cd
   ['deny', 'cd "D:/0001 - Proyectos Generales/01 - Proyectos Trabajo/web-flotas" && git push origin develop', 'D:\\0001 - Proyectos Generales\\01 - Proyectos Trabajo'],
 ];
@@ -150,6 +169,7 @@ ejecutados++;
 for (const f of avisos) { fallos++; console.log(`FALLA  ${f}`); }
 if (!avisos.length) console.log('OK    avisos de push (prerelease y choques con integration) sin bloquear');
 
+for (const d of [cwdSeguro, repoGithub, carpetaComsatel]) rmSync(d, { recursive: true, force: true });
 console.log(`
 ${casos.length + 3} declarados, ${ejecutados} ejecutados, ${omitidos} omitidos, ${fallos} fallos`);
 process.exit(fallos ? 1 : 0);
