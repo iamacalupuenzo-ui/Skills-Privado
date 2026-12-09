@@ -2,27 +2,27 @@
 name: em-proyecto-jira
 description: >
   Monta y mantiene en Jira Cloud (enzomacalupu.atlassian.net) el entorno de un proyecto
-  PERSONAL de Enzo: espacio Scrum, tablero, hitos como versiones, épicas, tareas y sprints.
+  de Enzo, personal o de Comsatel: espacio Scrum, tablero, hitos como versiones, épicas, tareas y sprints.
   Propone la estructura en una tabla corta y pide aprobación antes de crear nada; es
   idempotente (busca antes de crear) y siempre acota las búsquedas por proyecto. Usar cuando
   pidan "inicia el proyecto X", "arma el tablero de X", "crea el sprint", "cierra el sprint de
   X", "qué hay en el sprint de X", "qué hay pendiente en X", "mueve esta tarea" o "arma las
-  épicas e hitos de X en Jira". No sirve para proyectos de Comsatel: esos van a em-gestion-tareas.
+  épicas e hitos de X en Jira".
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   reemplaza: "proyecto-jira 1.0.0 (renombrado por B16 de em-constructor-de-skills)"
 ---
 
-# Proyecto en Jira — entorno de un proyecto personal
+# Proyecto en Jira — entorno de un proyecto
 
-Convierte la idea de un proyecto personal en un entorno ordenado dentro de Jira Cloud: espacio,
+Convierte la idea de un proyecto (personal o de Comsatel) en un entorno ordenado dentro de Jira Cloud: espacio,
 tablero, hitos, épicas, tareas y sprint. Las tareas personales viven en Jira; Notion ya no las
 lleva. Idioma: español neutro latinoamericano con tuteo, sin voseo.
 
 ## Verificación de arranque
 
-1. **Alcance.** ¿El proyecto es personal? Si es de Comsatel (paquetes DSP, clientes, equipos de
-   la empresa), detenerse y derivar a `em-gestion-tareas` (B1).
+1. **Alcance.** ¿Es personal o de Comsatel? Ambos se pueden montar aquí; cambia dónde se
+   registra (B1).
 2. **MCP.** Confirmar que `atlassian` responde (`atlassianUserInfo` o
    `getAccessibleAtlassianResources`). Si no está, la sesión arrancó antes de que existiera
    `ATLASSIAN_MCP_AUTH`: pedir a Enzo reabrirla. Respaldo parcial para issues: `orca jira search`,
@@ -65,7 +65,7 @@ del sprint. Si algo falta o difiere, reportarlo con el error real; no darlo por 
 
 ## Reglas de bloqueo
 
-- **B1** — Nunca crear en este Jira nada de Comsatel. Si el pedido es de la empresa, detenerse y derivar a `em-gestion-tareas`.
+- **B1** — Cada proyecto en su propio espacio; nunca mezclar tareas de Comsatel en un espacio personal ni al revés. Solo los proyectos personales se registran en la bitácora personal.
 - **B2** — No crear nada antes de la aprobación de la estructura; no iniciar un sprint sin el sí de Enzo.
 - **B3** — JQL siempre acotada por proyecto. Sin acotar, el sitio responde 400.
 - **B4** — Buscar antes de crear (por nombre y proyecto): el flujo debe poder repetirse sin duplicar.
