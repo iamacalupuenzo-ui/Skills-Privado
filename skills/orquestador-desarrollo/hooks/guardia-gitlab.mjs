@@ -27,9 +27,12 @@ function ramaActual(cwd, dirOpt) {
   }
 }
 
-function remotoDe(cwd) {
+// Devuelve la URL del remoto al que va el push: si el primer argumento ya es una URL, esa misma;
+// si es un nombre (origin, gitlab...), su URL configurada. Sin argumento, la de origin.
+function remotoDe(cwd, nombre = 'origin') {
+  if (/^(https?:\/\/|git@|ssh:\/\/)/i.test(nombre)) return nombre;
   try {
-    return execFileSync('git', ['remote', 'get-url', 'origin'], { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    return execFileSync('git', ['remote', 'get-url', nombre], { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
   } catch {
     return '';
   }
@@ -64,8 +67,10 @@ function avisosDePush(dir) {
 }
 
 // Divide el comando en sentencias simples (; & | y saltos de línea).
+// Antes de dividir quita las redirecciones (2>&1, &>, > archivo): su & no separa sentencias y su
+// destino no es un argumento de git. Sin esto, `git push 2>&1` tomaba "2>" como remoto (2026-12-09).
 function sentencias(cmd) {
-  return cmd.split(/;|&&|\|\||\||\r?\n|&(?!&)/).map((s) => s.trim()).filter(Boolean);
+  return cmd.replace(/\d*>&\d+|&>>?|\d*>>?\s*\S+/g, ' ').split(/;|&&|\|\||\||\r?\n|&(?!&)/).map((s) => s.trim()).filter(Boolean);
 }
 
 function tokens(s) {
@@ -184,9 +189,12 @@ export function evaluar(cmd, cwd) {
       return d.replace(/^refs\/heads\//, '');
     });
     const dirTrabajo = push.dirC ? push.dirC : cwd;
-    const remoto = remotoDe(dirTrabajo);
-    // La protección de ramas es la de GitLab de Comsatel. Si el remoto se conoce y no es de Comsatel
-    // (por ejemplo el repo de skills en GitHub), solo se pide confirmación.
+    const remoto = remotoDe(dirTrabajo, push.args[0] || 'origin');
+    // La protección de ramas es solo para el GitLab privado de Comsatel. Un remoto conocido que no es
+    // de Comsatel (GitHub personal, otros) pasa sin bloqueo. Si el remoto no se puede resolver, se
+    // asume Comsatel por prudencia (2026-11-29: Enzo pidió limitar la guardia a GitLab de Comsatel).
+    // La bitácora personal (GitHub) se sube directo a main: Enzo la excluyó de la guardia (2026-12-09).
+    if (/iamacalupuenzo-ui\/bitacora-personal/i.test(remoto) || /bitacora-personal\/?$/i.test(dirTrabajo.replace(/\\/g, '/'))) continue;
     const esComsatel = !remoto || /comsatel/i.test(remoto);
     let aProtegida = esComsatel ? destinos.find((d) => PROTEGIDAS.includes(d)) : undefined;
     if (!aProtegida && esComsatel && (refspecs.length === 0 || refspecs.every((r) => r === 'HEAD'))) {
