@@ -21,7 +21,7 @@ mostrar la tabla.
 
 | # | Pieza | Cómo |
 |---|---|---|
-| 1 | Espacio | Si no hay una herramienta verificada para crear espacios de Jira (`createProject` del MCP crea un proyecto de Atlassian, no un espacio de Jira; no lo uses), pide a Enzo que lo cree en la web **eligiendo la plantilla Scrum** y espera la clave |
+| 1 | Espacio | `node scripts/jira_admin.mjs crear-scrum <CLAVE> "<nombre>"` (API REST). Luego `activar <CLAVE> jsw.agility.releases` para tener hitos (versiones). Un espacio Kanban existente **no admite sprints** (verificado: «El tablero no admite sprints»); reutiliza con `renombrar` solo uno Scrum. No uses `createProject` del MCP: crea un proyecto de Atlassian, no un espacio de Jira. Si falta `ATLASSIAN_REST_AUTH`, pide a Enzo crear el espacio Scrum en la web |
 | 2 | Tablero | `createJiraBoard`, solo si el espacio no trae uno (sin verificar: ver `herramientas-mcp.md`) |
 | 3 | Versiones (hitos) | `manageJiraProjectVersion`, acción `create` |
 | 4 | Épicas | `createJiraIssue`, tipo Epic, con su versión |

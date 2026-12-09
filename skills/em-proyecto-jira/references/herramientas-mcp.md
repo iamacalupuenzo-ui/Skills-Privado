@@ -32,17 +32,30 @@ devuelve `discover`, no esta lista.
 
 ## Sin verificar todavía
 
-Tableros y sprints (`createJiraBoard`, `listJiraBoardSprints`, `getJiraBoardSprintData`, `manageJiraSprint`) aparecen en `discover` pero **no se han ensayado**: el único espacio probado, KAN, parece Kanban. Trátalos como **sin verificar** hasta el primer espacio Scrum real; en ese primer uso, ensaya con una acción pequeña y reporta el resultado antes de seguir.
+`listJiraBoardSprints` verificado en PE (tablero 3): lista «PE Sprint 1». Siguen sin ensayar `createJiraBoard` y las acciones de `manageJiraSprint` (create, addIssues, start): en su primer uso, ensaya una acción pequeña y reporta antes de seguir.
 
 ## Lo que NO hace el MCP hoy
 
-- **Crear un espacio de Jira.** La operación `createProject` que aparece en `discover` es
-  «Create an Atlassian Project» (un proyecto de Atlassian), no un espacio de Jira. Hasta que
-  exista una operación verificada para crear espacios de Jira, este paso lo hace Enzo en la web
-  (eligiendo la plantilla Scrum) y entrega la clave.
+- **Administrar espacios** (crear, renombrar, activar sprints, borrar). `createProject` de
+  `discover` es «Create an Atlassian Project», no un espacio de Jira. Usa la API REST (abajo).
 - **Épicas como herramienta propia.** No hay operación dedicada: se crean como issues de tipo
   Epic y se filtran con JQL (`parent = KEY-1`).
 - **JQL sin acotar.** Responde 400 en este sitio.
+
+## API REST para administrar espacios (`scripts/jira_admin.mjs`)
+
+El MCP no crea ni renombra espacios, no activa funciones y no borra. Para eso, el script usa la API REST
+con `ATLASSIAN_REST_AUTH` = base64(correo:token clásico). El token con scopes del MCP da 401 en la API REST.
+
+| Para | Orden |
+|---|---|
+| Listar espacios (clave, nombre, estilo) | `espacios` |
+| Ver y activar funciones (p. ej. hitos) | `funciones <CLAVE>`, `activar <CLAVE> jsw.agility.releases` |
+| Renombrar o cambiar la clave | `renombrar <CLAVE> --nombre "…" [--clave NUEVA]` |
+| Crear espacio Scrum (administrado por el equipo) | `crear-scrum <CLAVE> "<nombre>"` |
+| Borrar issue o versión (B5: solo tras confirmación de Enzo) | `borrar-issue <KEY> --confirmo`, `borrar-version <id> --confirmo` |
+
+Verificado el 2026-12-09: `crear-scrum` creó PE con su tablero y «PE Sprint 1»; `activar … jsw.agility.releases` funcionó. Un espacio Scrum administrado por el equipo trae los sprints sin función que activar; uno Kanban no los admite. `renombrar` y `borrar-*` siguen sin verificar.
 
 ## Respaldo con la CLI de Orca
 
@@ -52,6 +65,6 @@ versiones.
 
 ## Seguridad
 
-El token vive solo en `ATLASSIAN_MCP_AUTH`. El skill no lo lee, no lo imprime y no lo incluye en
+Los tokens viven solo en `ATLASSIAN_MCP_AUTH` y `ATLASSIAN_REST_AUTH`. El skill no lo lee, no lo imprime y no lo incluye en
 ningún comando ni mensaje. Si Enzo lo pega en el chat por error, avísale que conviene
 regenerarlo.
