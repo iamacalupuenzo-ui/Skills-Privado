@@ -145,12 +145,8 @@ export function evaluar(cmd, cwd) {
       'Deja el MR listo (pipeline en verde, sin conflictos ni discusiones abiertas) y asígnalo a su revisor con un comentario. El responsable del repositorio también puede fusionar, pero lo decide él en la interfaz de GitLab.'];
   }
 
-  // 3. Etiquetas y publicación de paquetes.
-  if (/repository\/tags/i.test(todo) && /(-X\s*POST|--request\s*POST|-Method\s+Post|--data|-d\s|-Body|fetch\()/i.test(todo)) {
-    return ['deny', 'Crear una etiqueta por la API',
-      'La etiqueta ds-vX.Y.Z del sistema de diseño la crea el job `tag ds` al publicar la estable en main. Una creada a mano no publica nada y ocupa la del pipeline.',
-      'Para la estable: César fusiona release → main y ejecuta el job manual `publish`. Las prereleases salen solas en cada rama.'];
-  }
+  // 3. Publicación de paquetes. Las etiquetas (web ds-v* y móvil flutter-v*) no se bloquean: el agente
+  // las crea y las actualiza, porque las validaciones ya ocurren antes (Enzo, 2026-12-10).
   if (/\bnpm\s+publish\b/i.test(todo)) {
     return ['deny', 'npm publish',
       'Publicar un paquete es irreversible. El sistema de diseño lo publica su pipeline: cada rama su prerelease y main la estable con el job manual `publish`.',
@@ -168,29 +164,28 @@ export function evaluar(cmd, cwd) {
       cwd = expandir(cd[1].replace(/^["']|["']$/g, ''), vars).replace(/^\/([a-z])\//i, '$1:/');
       continue;
     }
-    // 4. git tag que crea o borra etiquetas.
-    const tag = analizarGit(s, 'tag');
-    if (tag) {
-      const soloListar = tag.opciones.every((o) => /^(-l|--list|-n\d*|--sort=.*|--contains|--points-at|-v|--verify)$/.test(o)) && !tag.opciones.some((o) => /^-[asfmd]$|--delete/.test(o));
-      const crea = tag.args.length > 0 || tag.opciones.some((o) => /^-[asfmd]$|--delete/.test(o));
-      if (crea && !(soloListar && tag.opciones.some((o) => /^(-l|--list)$/.test(o)))) {
-        return ['deny', 'git tag (crear o borrar una etiqueta)',
-          'Las etiquetas ds-v* las crea el pipeline de main al publicar la estable. Una creada a mano no publica y ocupa la del pipeline.',
-          'No crees etiquetas. Para solo mirar las existentes usa `git tag --list`.'];
-      }
-    }
-
-    // 5. git push.
+    // 4. git push. (git tag ya no se revisa: crear, mover o borrar etiquetas locales está permitido.)
     const push = analizarGit(s, 'push');
     if (!push) continue;
     const dry = push.opciones.some((o) => o === '-n' || o === '--dry-run');
     if (dry) continue;
 
-    if (push.opciones.some((o) => /^(--tags|--follow-tags|--mirror)$/.test(o)) || push.args.some((a) => /refs\/tags\//.test(a))) {
-      return ['deny', 'git push de etiquetas o espejo',
-        'Las etiquetas ds-v* las crea el pipeline de main al publicar la estable; no se suben a mano.',
-        'Sube solo tu rama; la estable la publica César con el job `publish` de main.'];
+    if (push.opciones.includes('--mirror')) {
+      return ['deny', 'git push --mirror',
+        'Un espejo reescribe todas las ramas y etiquetas del remoto, incluidas las protegidas.',
+        'Sube solo tu rama o la etiqueta que corresponda.'];
     }
+    // Etiquetas: subir, actualizar (forzar) o borrar solo etiquetas pasa sin preguntar (Enzo, 2026-12-10).
+    // Fuera de --tags, se reconocen por refs/tags/ o por nombre de versión (ds-v1.2.3, flutter-v0.4.0, v1.0.0).
+    const refsDePush = push.args.slice(1);
+    const esEtiqueta = (r) => {
+      const d = r.replace(/^\+/, '').split(':').pop();
+      return /^refs\/tags\//.test(d) || /^(?:[\w-]+-)?v\d+\.\d+\.\d+(?:[-+][\w.-]+)?$/.test(d);
+    };
+    const soloEtiquetas = refsDePush.length
+      ? refsDePush.every(esEtiqueta)
+      : push.opciones.includes('--tags');
+    if (soloEtiquetas) continue;
     if (push.opciones.some((o) => /^(-f|--force|--force-with-lease(=.*)?|--force-if-includes)$/.test(o)) || push.args.some((a) => a.startsWith('+'))) {
       return ['deny', 'git push forzado',
         'Reescribe la historia remota y puede borrar el trabajo de otras personas.',

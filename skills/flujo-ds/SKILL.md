@@ -23,7 +23,7 @@ tiempo.
 - `references/publicar-el-ds.md` — qué publica cada rama (`-dev`, `-qa`, `-pre`, estable), quién hace cada paso y cómo verificarlo. Leer al publicar.
 - `references/subir-ds-a-productos.md` — qué versión fija un producto según el momento (estable, `-pre` solo en la rama, copia local) y cómo se migra. Leer antes de cambiar el DS de un producto.
 - `scripts/revisar_ds.py` — revisa la versión del DS que fija un producto (exacta, sin prerelease superada por una estable, lock, pareja) y si el código usa subpaths o valores que la versión publicada no tiene. Copia idéntica de la de `flujo-producto`; `npm test` del catálogo exige que coincidan. Pruebas: `python -m unittest discover -s scripts/tests`.
-- `references/hooks-bloqueantes.md` — qué frena el guardia (etiquetas `ds-v*`, `npm publish`, push a ramas protegidas) y por qué: la estable la publica el pipeline de `main` y su etiqueta la crea el job `tag ds`, no el agente.
+- `references/hooks-bloqueantes.md` — qué frena el guardia (`npm publish`, push a ramas protegidas) y por qué. Las etiquetas ya no se frenan (2026-12-10).
 - `references/respuesta-de-cierre.md` — estructura única de la respuesta que cierra un paso (resultado, «Lo que hice», «Lo que necesito de ti», «Lo siguiente»). Leer antes de cerrar.
 
 ## GUARD — verificar contexto
@@ -64,7 +64,7 @@ Si falta un componente o variante, no se inventa un envoltorio: se pregunta, y s
 ## Comportamientos bloqueantes
 
 - **B11 — Ciclo de retroalimentación obligatorio.** Al inicio y al cierre de cada desarrollo, mejora, análisis o definición, invocar a `em-orquestador-ux` y leer su [protocolo canónico](https://github.com/iamacalupuenzo-ui/Skills-Privado/blob/main/skills/em-orquestador-ux/references/ciclo-retroalimentacion.md) (resolver primero la versión local de ese skill o la fuente central). Sin informe de un agente de verificación previa distinto de quien construye, no empezar; sin sincronización comprobada, no declarar terminado. El orquestador conserva los formatos y dueños de artefactos; si falta el protocolo, detenerse y reportarlo.
-- **B1 — Las etiquetas `ds-v*` no se crean a mano.** Desde la 1.15 la estable la publica el job manual `publish` de `main`, y el job `tag ds` crea la etiqueta. Los pipelines ignoran las etiquetas: una creada a mano no publica nada y ocupa la que el pipeline debe crear. (Hasta la 1.14 se publicaba por etiqueta; esa guía quedó obsoleta.)
+- **B1 — La etiqueta `ds-v*` la suele crear el pipeline.** Desde la 1.15 la estable la publica el job manual `publish` de `main`, y el job `tag ds` crea la etiqueta. El agente puede crear, mover o borrar etiquetas cuando hace falta (Enzo, 2026-12-10), pero antes de crear una `ds-v*` comprueba que `publish` ya corrió: si no, el job `tag ds` choca con ella.
 - **B2 — No se abre el MR a `release` hasta que `check:release-notes` pase** y la versión base de `develop` tenga su nota.
 - **B3 — Cada paso tiene su dueño.** El agente sube ramas y abre o actualiza MR. Enzo fusiona a `develop` y a `release`. César fusiona `release` → `main` y ejecuta `publish`. Si el entorno bloquea una fusión sin revisión, se informa (no se rodea).
 - **B4 — La versión de los productos se fija exacta** (`"1.9.2"`, sin `^`): el DS es singleton compartido entre Shell y micro UIs.
