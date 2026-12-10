@@ -56,8 +56,12 @@ try {
   ok('push sin --force de una rama reescrita no sube', empuja(null, 'origin', 'feature/x').status !== 0);
   bloquea('borrar una rama remota', empuja(null, '--delete', 'origin', 'feature/x'), 'git push --delete');
   git(trabajo, 'tag', 'v1.0.0');
-  bloquea('push de una etiqueta', empuja(null, 'origin', 'v1.0.0'), 'etiquetas');
-  bloquea('push --tags', empuja(null, '--tags', 'origin'), 'etiquetas');
+  // Las etiquetas pasan (Enzo, 2026-12-10): crear, subir y actualizar es parte del flujo.
+  ok('push de una etiqueta pasa', empuja(null, 'origin', 'v1.0.0').status === 0);
+  ok('la etiqueta llegó al remoto', correr('git', ['--git-dir', remoto, 'rev-parse', '--verify', 'refs/tags/v1.0.0']).status === 0);
+  git(trabajo, 'tag', '-f', 'v1.0.0', 'HEAD~1');
+  ok('actualizar una etiqueta con --force pasa', empuja(null, '--force', 'origin', 'v1.0.0').status === 0);
+  ok('push --tags pasa', empuja(null, '--tags', 'origin').status === 0);
   // El hook propio del repositorio se encadena y su fallo se respeta.
   git(trabajo, 'checkout', '-q', 'feature/y');
   const propio = join(trabajo, '.git', 'hooks', 'pre-push');

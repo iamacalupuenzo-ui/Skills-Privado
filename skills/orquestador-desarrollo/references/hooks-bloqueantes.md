@@ -19,7 +19,7 @@ garantiza los pocos casos donde un error no se puede deshacer.
 | Acción | Resultado | Por qué | Quién la hace |
 |---|---|---|---|
 | Fusionar un MR (`/merge`, `glab mr merge`) | Bloquea | El agente no fusiona; fusiona quien revisa | Luis en productos (`integration`); Enzo en DS (`develop` y `release`); César en KB (`develop`) y en `main` del DS |
-| Crear o borrar etiquetas (`git tag`, `--tags`, API de tags) | Bloquea | La etiqueta `ds-vX.Y.Z` la crea el job `tag ds` al publicar la estable; una creada a mano no publica y ocupa la del pipeline | Nadie a mano: el pipeline de `main` |
+| Crear, subir, actualizar o borrar etiquetas (`git tag`, `--tags`, API de tags), web (`ds-v*`) y móvil (`flutter-v*`) | **Pasa sin preguntar** (Enzo, 2026-12-10) | Las validaciones ocurren antes, en las pruebas y el MR. Ojo en el DS web: el job `tag ds` crea `ds-vX.Y.Z` al publicar; si ya existe, ese job choca | El agente. Una etiqueta no abre una rama protegida: `git push origin develop --tags` sigue bloqueado |
 | `npm publish` | Bloquea | Publicar un paquete es irreversible; cada rama del DS publica su prerelease sola | César, con el job manual `publish` de `main` (la estable) |
 | `git push` a `develop`, `integration`, `main` o `release` | Bloquea | Están protegidas: solo entran por MR | Quien revisa, tras el MR |
 | MR de `integration` hacia `develop` | Bloquea | `integration` junta el trabajo de todos para DEV; cada rama llega a `develop` por su lado | Desarrollo, rama por rama |
@@ -91,7 +91,7 @@ borrar la rama remota y volver a subirla es lo mismo que forzar. Lo que sí se h
 
 - Detecta patrones del texto del comando. Un comando muy disfrazado (variables armadas a
   trozos) podría escaparse; la protección de ramas de GitLab sigue siendo la barrera final.
-- La protección de `develop`, `integration`, `main` y `release` aplica a los remotos de Comsatel. En otros repos (por ejemplo el de skills en GitHub) el push pasa sin preguntar: Enzo lo delegó el 2026-11-28. Si el remoto no se puede resolver, se asume Comsatel solo dentro de una carpeta de Comsatel; en las demás (GitHub personal) también pasa sin preguntar. El hook expande las variables del comando (`W=…; cd "$W"`) antes de resolverlo (2026-12-09). El forzado, el borrado de ramas y las etiquetas se siguen bloqueando en todos.
+- La protección de `develop`, `integration`, `main` y `release` aplica a los remotos de Comsatel. En otros repos (por ejemplo el de skills en GitHub) el push pasa sin preguntar: Enzo lo delegó el 2026-11-28. Si el remoto no se puede resolver, se asume Comsatel solo dentro de una carpeta de Comsatel; en las demás (GitHub personal) también pasa sin preguntar. El hook expande las variables del comando (`W=…; cd "$W"`) antes de resolverlo (2026-12-09). El forzado y el borrado de ramas se siguen bloqueando en todos; las etiquetas pasan (2026-12-10).
 - Ignora el texto de los mensajes de commit (`-m` y heredoc), para no frenar un commit que solo *menciona* una acción bloqueada.
 - Solo cubre Claude Code. Codex tiene otro mecanismo de hooks y no está configurado.
 - El hook no sustituye a los permisos de GitLab: el token debe tener rol que no pueda fusionar.
@@ -110,8 +110,8 @@ trabaje, se reparten en capas. Cada una cubre lo que la anterior no ve.
 |---|---|---|---|
 | 1. Hook nativo de Claude Code | El comando antes de ejecutarlo; pide confirmación (`ask`) | Claude Code | Solo ese agente |
 | 2. Hook nativo de Codex | El mismo comando, mismo protocolo (`PreToolUse`) | Codex | Codex no sabe pedir confirmación: lo toma como fallo del hook y deja pasar el comando. Por eso se instala en modo estricto (`--estricto`: un `ask` pasa a bloqueo). Hay que confiar en el hook con `/hooks` |
-| 3. Hook `pre-push` de git | Lo que git va a subir de verdad: ramas protegidas, forzados, borrados, etiquetas | Cualquier agente, terminal o persona | `git push --no-verify`, o un repositorio con su propio `core.hooksPath` |
-| 4. Atajos en el PATH (`glab`, `npm`, `curl`) | Fusionar con `glab`, `npm publish`, fusiones o etiquetas por API con `curl` | Cualquier terminal que herede el PATH | Una ruta absoluta, `Invoke-RestMethod` o un script que llame a la API |
+| 3. Hook `pre-push` de git | Lo que git va a subir de verdad: ramas protegidas, forzados y borrados de ramas (las etiquetas pasan) | Cualquier agente, terminal o persona | `git push --no-verify`, o un repositorio con su propio `core.hooksPath` |
+| 4. Atajos en el PATH (`glab`, `npm`, `curl`) | Fusionar con `glab`, `npm publish`, fusiones por API con `curl` | Cualquier terminal que herede el PATH | Una ruta absoluta, `Invoke-RestMethod` o un script que llame a la API |
 | 5. GitLab (ramas protegidas, aprobaciones, alcance del token) | Todo, en el servidor | Todos | No se construye aquí; es la única capa que no se puede esquivar |
 
 Qué decide cada capa: lo que es `deny` se bloquea siempre. Lo que pide confirmación (`ask`) se confirma en Claude Code,
