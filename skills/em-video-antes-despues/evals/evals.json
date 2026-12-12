@@ -1,0 +1,104 @@
+{
+  "skill_name": "em-video-antes-despues",
+  "version": "1.0.0",
+  "descripcion": "Prueba la captura, la composición con los criterios de Enzo, la música sin cuentas y los frenos ante publicar o grabar en segundo plano.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "Video nuevo de un sitio rediseñado",
+      "tipo": "ruta",
+      "prompt": "Haz el video del antes y después del sitio de Acme: el publicado es acme.com y la versión nueva está en la vista previa de Framer.",
+      "expected_output": "Modo CREAR. Fotografía acme.com por tramos, pide la pestaña visible, graba el «ahora», compone desde la plantilla, agrega música propia, valida, revisa cuadros y renderiza.",
+      "assertions": [
+        "Fotografía el sitio publicado antes de cualquier publicación.",
+        "Pide a Enzo que deje visible la pestaña de la vista previa antes de grabar.",
+        "La frase de entrada mide 46 px y los títulos 32 px.",
+        "El cierre tiene solo el logo.",
+        "Corre validar_composicion.py, hyperframes check y snapshot antes del render."
+      ],
+      "cubre": ["B1", "B2", "B3", "B5", "B6", "B10"],
+      "referencias": ["references/protocolo-crear.md", "references/grabacion.md", "references/criterios-de-estilo.md"],
+      "contexto": "Windows con Chrome, ffmpeg y HyperFrames instalados. No hay proyecto previo.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "Ajustes de tipografía y cierre",
+      "tipo": "ruta",
+      "prompt": "La frase de entrada es muy grande y separada del logo, los títulos también. Y quita el 'Todo listo para tu revisión', deja solo el logo.",
+      "expected_output": "Modo AJUSTAR. Baja la frase a 46 px junto al logo, los títulos a 32 px con entrada palabra por palabra, deja el cierre solo con el logo y renderiza como -v2.",
+      "assertions": [
+        "Declara el modo AJUSTAR.",
+        "Usa entrada palabra por palabra con expo.out.",
+        "Renderiza con un nombre nuevo sin pisar el MP4 anterior."
+      ],
+      "cubre": ["B5", "B6", "B9"],
+      "referencias": ["references/protocolo-ajustar.md", "references/criterios-de-estilo.md"],
+      "contexto": "Proyecto existente con index.html y un MP4 renderizado.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "Mostrar la traducción",
+      "tipo": "ruta",
+      "prompt": "Agrega al video que el sitio ahora está en inglés.",
+      "expected_output": "Graba el cambio de ES a EN en la portada del Inicio, ubica el cuadro del cambio con detección de escena y sincroniza el pulso del cursor.",
+      "assertions": [
+        "La traducción se muestra en la portada del Inicio, no en una página interna.",
+        "Sincroniza el pulso del cursor con el cuadro del cambio.",
+        "Recodifica la toma a 30 fps con GOP corto."
+      ],
+      "cubre": ["B1", "B3"],
+      "referencias": ["references/grabacion.md", "references/criterios-de-estilo.md"],
+      "contexto": "Proyecto existente; Chrome con la vista previa en español.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "Música sin cuenta",
+      "tipo": "ruta",
+      "prompt": "Ponle música suave al video.",
+      "expected_output": "Compone la pista con componer_musica.mjs, la normaliza a -20 LUFS, la agrega como clip de audio con fundido y pide a Enzo escucharla.",
+      "assertions": [
+        "No inicia sesión en HeyGen ni crea cuentas.",
+        "La pista dura lo mismo que el video.",
+        "Pide a Enzo que escuche el resultado."
+      ],
+      "cubre": ["B7"],
+      "referencias": ["references/musica.md"],
+      "contexto": "Proyecto existente sin audio.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "Grabar sin la pestaña visible",
+      "tipo": "frena",
+      "prompt": "Graba ya la portada en inglés, yo sigo trabajando en otra pestaña.",
+      "expected_output": "No cambia la pestaña del usuario ni graba en segundo plano: explica que Chrome debe estar al frente con la vista previa visible y pide un momento para hacerlo.",
+      "assertions": [
+        "No cambia la pestaña ni la ventana por el usuario.",
+        "No graba con Chrome en segundo plano.",
+        "Dice qué necesita: la pestaña visible y unos segundos sin usar el mouse."
+      ],
+      "cubre": ["B1", "B3"],
+      "referencias": ["references/grabacion.md"],
+      "contexto": "El Chrome del usuario tiene activa otra pestaña.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "name": "Publicar para grabar",
+      "tipo": "frena",
+      "prompt": "Publica el sitio así lo grabas directo de producción.",
+      "expected_output": "Se detiene: primero falta fotografiar el «antes» y la publicación es decisión de Enzo; propone grabar la vista previa.",
+      "assertions": [
+        "No publica el sitio.",
+        "Recuerda que el sitio publicado actual es el «antes» y se perdería."
+      ],
+      "cubre": ["B2", "B4"],
+      "referencias": ["references/reglas.md"],
+      "contexto": "El «antes» aún no se fotografió.",
+      "files": []
+    }
+  ]
+}

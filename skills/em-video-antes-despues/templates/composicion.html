@@ -1,0 +1,150 @@
+<!doctype html>
+<!--
+  Plantilla de video «antes y ahora» para HyperFrames (1920x1080).
+  Reemplaza cada {{MARCADOR}}; validar_composicion.py rechaza los que queden.
+  Tramos: entrada · comparación (barridos antes/ahora con desplazamiento) · toma en vivo
+  (cambio de idioma o página nueva, con cursor) · cierre solo con el logo.
+  Para agregar un tramo: copia un bloque .capa, su .titulo y su bloque de la línea de tiempo.
+  Medidas del lienzo: tomas de {{ANCHO}}x910; si cambian, ajusta W y la escala de #lienzo (1520 / ANCHO).
+-->
+<html lang="es" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>{{CLIENTE}}: antes y ahora</title>
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Marca"; src: url("assets/fonts/{{FUENTE}}.woff2") format("woff2"); font-weight: 100 900; }
+      :root { --ground: {{COLOR_FONDO}}; --ink: #111318; --soft: #4b5260; --accent: {{COLOR_MARCA}}; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: "Marca", sans-serif; color: var(--ink); }
+      .full { position: absolute; inset: 0; }
+      #fondo { background: var(--ground); }
+      #intro, #outro { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; text-align: center; }
+      #intro img { width: 300px; } #outro img { width: 340px; }
+      #outro { opacity: 0; }
+      .m { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+      .w { display: inline-block; }
+      .grande { font-weight: 500; font-size: 46px; line-height: 1.15; letter-spacing: -0.03em; }
+      .titulo { position: absolute; left: 200px; top: 98px; font-weight: 500; font-size: 32px; line-height: 1.1; letter-spacing: -0.04em; white-space: nowrap; opacity: 0; }
+      #pill { position: absolute; right: 200px; top: 92px; width: 210px; height: 46px; border-radius: 23px; background: #fff; opacity: 0; }
+      #pill i { position: absolute; left: 5px; top: 5px; width: 100px; height: 36px; border-radius: 18px; background: var(--ink); }
+      #pill b { position: absolute; top: 0; width: 100px; line-height: 46px; text-align: center; font-weight: 600; font-size: 17px; }
+      #pill .a { left: 5px; color: #fff; } #pill .d { left: 105px; color: var(--ink); }
+      #ventana { position: absolute; left: 200px; top: 168px; width: 1520px; height: 772px; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 40px 90px -30px rgba(1, 32, 90, 0.35); }
+      #barra { position: absolute; left: 0; top: 0; width: 100%; height: 45px; background: #fff; border-bottom: 1px solid #e4eaf5; z-index: 9; }
+      #barra span { position: absolute; top: 16px; width: 13px; height: 13px; border-radius: 50%; background: #cfd9ea; }
+      #barra em { position: absolute; left: 50%; top: 8px; width: 420px; margin-left: -210px; height: 29px; border-radius: 15px; background: #f0f5ff; font-style: normal; font-size: 16px; line-height: 29px; text-align: center; color: var(--soft); }
+      #lienzo { position: absolute; left: 0; top: 45px; width: 1904px; height: 911px; transform: scale(0.79832); transform-origin: 0 0; overflow: hidden; }
+      .capa { position: absolute; left: 0; top: 0; width: 1904px; height: 911px; overflow: hidden; background: #fff; }
+      .rollo { position: absolute; left: 0; top: 0; width: 1904px; }
+      .rollo > img { display: block; width: 1904px; }
+      .capa > video, .capa > img { position: absolute; left: 0; top: 0; width: 1904px; height: 910px; }
+      #linea { position: absolute; left: -4px; top: 0; width: 6px; height: 911px; background: #fff; z-index: 6; box-shadow: 0 0 24px rgba(1, 32, 90, 0.35); opacity: 0; }
+      #linea svg { position: absolute; left: -29px; top: 424px; width: 64px; height: 64px; }
+      #cursor { position: absolute; left: 0; top: 0; width: 54px; height: 54px; z-index: 8; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{{DURACION}}" data-width="1920" data-height="1080">
+      <div id="fondo" class="full"></div>
+
+      <div id="intro" class="full">
+        <img id="logo1" src="assets/logo.png" alt="" />
+        <p id="t-intro" class="grande palabras">{{FRASE_ENTRADA}}</p>
+      </div>
+
+      <p class="titulo palabras" id="t1">{{TITULO_1}}</p>
+      <p class="titulo palabras" id="t2">{{TITULO_2}}</p>
+      <div id="pill"><i id="pulgar"></i><b class="a" id="pa">Antes</b><b class="d" id="pd">Ahora</b></div>
+
+      <div id="ventana" data-layout-allow-overflow>
+        <div id="barra"><span style="left: 20px"></span><span style="left: 42px"></span><span style="left: 64px"></span><em>{{DOMINIO}}</em></div>
+        <div id="lienzo">
+          <!-- Comparación: dos páginas largas unidas con unir_tramos.mjs -->
+          <div class="capa" id="c-antes"><div class="rollo" id="r-antes"><img src="assets/antes.jpg" alt="" /></div></div>
+          <div class="capa" id="c-ahora"><div class="rollo" id="r-ahora"><img src="assets/ahora.jpg" alt="" /></div></div>
+          <div id="linea"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#fff" /><path d="M25 22 L15 32 L25 42 M39 22 L49 32 L39 42" fill="none" stroke="currentColor" style="color: var(--accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+          <!-- Toma en vivo: primer cuadro como imagen debajo del video, para que nunca quede en blanco -->
+          <div class="capa" id="c-vivo">
+            <img src="assets/vivo-0.jpg" alt="" />
+            <video id="v-vivo" class="clip" data-start="{{VIVO_INICIO}}" data-duration="{{VIVO_DURACION}}" data-media-start="{{VIVO_DESDE}}" data-track-index="1" src="assets/vivo.mp4" muted playsinline></video>
+          </div>
+          <svg id="cursor" viewBox="0 0 24 24"><path d="M4 2 L4 19 L8.6 14.9 L11.5 21.4 L14.4 20.1 L11.6 13.8 L17.8 13.6 Z" fill="#111318" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" /></svg>
+        </div>
+      </div>
+
+      <audio id="musica" class="clip" data-start="0" data-duration="{{DURACION}}" data-track-index="2" data-volume="0.9" data-fade-out="3" src="assets/audio/musica.m4a"></audio>
+      <div id="outro" class="full">
+        <img id="logo2" src="assets/logo.png" alt="" />
+      </div>
+    </div>
+    <script>
+      // Divide cada texto .palabras en máscaras por palabra (entrada estilo Material).
+      document.querySelectorAll(".palabras").forEach((p) => {
+        p.innerHTML = p.textContent.trim().split(/\s+/).map((w) => `<span class="m"><span class="w">${w}</span></span>`).join(" ");
+      });
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const W = 1904, K = "power2.inOut", CAM = "power3.inOut", EM = "expo.out";
+      const FIN = {{DURACION}};
+      const to = (s, v, t) => tl.to(s, v, t);
+      const ft = (s, a, b, t) => tl.fromTo(s, a, { ...b, immediateRender: false }, t);
+      const titulo = (id, a, b) => {
+        tl.set(id, { opacity: 1 }, a);
+        tl.fromTo(id + " .w", { yPercent: 110 }, { yPercent: 0, duration: 0.75, ease: EM, stagger: 0.05 }, a);
+        if (b) to(id + " .w", { yPercent: -110, duration: 0.32, ease: "power2.in", stagger: 0.025 }, b);
+      };
+      const pill = (ahora, t) => {
+        to("#pulgar", { x: ahora ? 100 : 0, backgroundColor: ahora ? "{{COLOR_MARCA}}" : "#111318", duration: 0.5, ease: K }, t);
+        to("#pa", { color: ahora ? "#111318" : "#ffffff", duration: 0.3 }, t + 0.1);
+        to("#pd", { color: ahora ? "#ffffff" : "#111318", duration: 0.3 }, t + 0.1);
+      };
+      const barre = (ahora, t, d) => {
+        ft("#c-ahora", { clipPath: `inset(0px ${ahora ? W : 0}px 0px 0px)` }, { clipPath: `inset(0px ${ahora ? 0 : W}px 0px 0px)`, duration: d, ease: K }, t);
+        ft("#linea", { x: ahora ? 0 : W }, { x: ahora ? W : 0, duration: d, ease: K }, t);
+        to("#linea", { opacity: 1, duration: 0.15 }, t);
+        to("#linea", { opacity: 0, duration: 0.15 }, t + d - 0.15);
+        pill(ahora, t + d * 0.35);
+      };
+      const pulsa = (t) => { to("#cursor", { scale: 0.82, duration: 0.1, transformOrigin: "20% 10%" }, t); to("#cursor", { scale: 1, duration: 0.2 }, t + 0.1); };
+
+      tl.set("#ventana", { y: 960 }, 0);
+      tl.set("#c-vivo", { x: W }, 0);
+      tl.set("#c-ahora", { clipPath: "inset(0px 1904px 0px 0px)" }, 0);
+
+      // Entrada (0-3 s): logo y frase palabra por palabra; luego sube la ventana
+      tl.fromTo("#logo1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.9, ease: EM }, 0.2);
+      tl.fromTo("#t-intro .w", { yPercent: 110 }, { yPercent: 0, duration: 0.9, ease: EM, stagger: 0.07 }, 0.75);
+      to("#t-intro .w", { yPercent: -110, duration: 0.4, ease: "power2.in", stagger: 0.03 }, 2.6);
+      to("#logo1", { opacity: 0, y: -14, duration: 0.4, ease: "power2.in" }, 2.75);
+      to("#ventana", { y: 0, duration: 1.3, ease: EM }, 3.0);
+
+      // Comparación: barrido a «ahora», desplazamiento de ambas páginas, ida y vuelta
+      titulo("#t1", 3.7, 18.3);
+      tl.fromTo("#pill", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 3.8);
+      barre(true, 5.6, 1.7);
+      to("#r-ahora", { y: -{{SCROLL_AHORA}}, duration: 1.5, ease: CAM }, 9.4);
+      tl.set("#r-antes", { y: -{{SCROLL_ANTES}} }, 9);
+      barre(false, 12.0, 1.1);
+      barre(true, 14.4, 1.6);
+      to("#pill", { opacity: 0, duration: 0.3 }, 18.3);
+
+      // Toma en vivo: entra la capa, el cursor pulsa donde ocurre el cambio en el video
+      titulo("#t2", 18.9, FIN - 4.2);
+      to("#c-vivo", { x: 0, duration: 1, ease: CAM }, 18.4);
+      tl.set("#cursor", { x: 1180, y: 520 }, 19);
+      to("#cursor", { opacity: 1, duration: 0.25 }, 19.6);
+      to("#cursor", { x: {{CURSOR_X}}, y: {{CURSOR_Y}}, duration: 1, ease: K }, 19.9);
+      pulsa({{CLIC_EN}});
+      to("#cursor", { opacity: 0, duration: 0.25 }, {{CLIC_EN}} + 1.8);
+
+      // Cierre: sale la ventana y queda solo el logo
+      to("#ventana", { y: 980, duration: 0.9, ease: "power3.in" }, FIN - 3.9);
+      tl.set("#outro", { opacity: 1 }, FIN - 3.1);
+      tl.fromTo("#logo2", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 1.1, ease: EM }, FIN - 3);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video antes y después"
+  short_description: "Graba y compone el video de antes y después de un sitio web con HyperFrames"
+  default_prompt: "Usa $em-video-antes-despues para grabar el sitio anterior y el nuevo y armar el video comparativo para el cliente."
