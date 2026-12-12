@@ -29,7 +29,7 @@ Distribución: [no solicitada / publicación solicitada / instalación solicitad
 
 ### Si el cambio es un renombre (B16)
 
-1. Proponer el nombre: prefijo `em-`, español, minúsculas con guiones.
+1. Proponer el nombre: prefijo `em-`, español, minúsculas con guiones; si dice qué hace y dónde (`em-<sistema>-<función>`), mejor.
 2. Buscar todas las citas del nombre viejo: `git grep -n "<nombre-viejo>"`. Separar las
    vivas (skills, manifiesto, README, documentos de uso) de las históricas (bitácoras e
    investigaciones fechadas), que no se tocan.

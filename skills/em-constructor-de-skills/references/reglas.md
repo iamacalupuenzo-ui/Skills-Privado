@@ -50,6 +50,10 @@ lista cada regla en una línea; aquí está el detalle.
 - **B16 — Nombre del molde**: un skill propio nuevo o renombrado lleva prefijo `em-`,
   nombre en español y `name` igual a la carpeta. Renombrar exige actualizar en el mismo
   cambio cada referencia al nombre viejo (otros skills, manifiesto, documentos, Notion).
+  Desde 2026-12-11, un skill **nuevo** se nombra `em-<sistema o canal>-<función concreta>`:
+  dice qué ejecuta y dónde (`em-jira-…`, `em-notion-…`, `em-whatsapp-…`), sin palabras
+  vagas (asistente, gestión, bot, helper). Su `description` empieza con verbo + objeto +
+  sistema. Los skills existentes conservan su nombre; no se renombran por esta regla.
 
 ## 2. Atajos previsibles
 

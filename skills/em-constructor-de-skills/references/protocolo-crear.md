@@ -77,7 +77,7 @@ Decisiones de arquitectura:
 Nivel del molde:   [base / entregable] — por qué (ver references/molde.md)
 Herramientas:      [MCP o API que usa, con su fila en Herramientas externas]
 
-Nombre del skill:  [em-nombre-en-espanol]
+Nombre del skill:  [em-<sistema>-<función-concreta>] (B16)
 Effort:            [low / medium / high] — por qué
 Allowed tools:     [lista y justificación de cada una]
 

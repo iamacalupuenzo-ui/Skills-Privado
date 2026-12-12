@@ -9,7 +9,7 @@ description: >
   "actualiza el skill de W" o "renombra este skill". Al cerrar una creación o actualización
   validada la publica, la instala y deja su fila y su página completas en Notion.
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 
 # Constructor de skills
@@ -81,7 +81,7 @@ Detalle y atajos previsibles en `references/reglas.md`.
 - **B13** — `Activo` solo con validación comprobada.
 - **B14** — Recursos externos con ruta de lectura verificable.
 - **B15** — No cerrar con `validar_skill.py` en rojo.
-- **B16** — Skill propio: `em-` y nombre en español; renombrar actualiza toda referencia.
+- **B16** — Skill propio: `em-` y nombre en español; renombrar actualiza toda referencia. Uno nuevo: `em-<sistema>-<función>`, sin palabras vagas.
 
 ## Cierre
 
