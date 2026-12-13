@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mejora de sitios en Framer"
+  short_description: "Revisa, edita, traduce y publica sitios de Framer con su MCP, una sección a la vez"
+  default_prompt: "Usa $em-framer-mejora-de-sitios para revisar o mejorar el sitio de Framer, en borrador y sin publicar."
