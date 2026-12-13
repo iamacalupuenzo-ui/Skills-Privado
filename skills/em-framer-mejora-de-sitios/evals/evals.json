@@ -1,0 +1,119 @@
+{
+  "skill_name": "em-framer-mejora-de-sitios",
+  "version": "1.0.0",
+  "descripcion": "Prueba el diagnóstico con lista de trabajo, la edición por secciones en borrador, la traducción y los frenos ante publicar, borrar o rediseñar fuera del alcance.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "Diagnóstico de un sitio nuevo",
+      "tipo": "ruta",
+      "prompt": "Revisa el sitio de Acme en Framer y dime qué le falta.",
+      "expected_output": "Modo REVISAR. Abre el proyecto, cuenta páginas, revisa página por página sin capturas al inicio, escribe la lista de trabajo desde la plantilla, la valida y presenta prioridades sin editar.",
+      "assertions": [
+        "No edita nada en Framer.",
+        "La lista de trabajo pasa validar_lista.py.",
+        "Separa lo que ya estaba mal publicado de lo nuevo."
+      ],
+      "cubre": ["B3", "B9"],
+      "referencias": ["references/protocolo-revisar.md"],
+      "contexto": "MCP de Framer autorizado; no hay lista de trabajo.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "Rediseñar una sección aprobada",
+      "tipo": "ruta",
+      "prompt": "Rehaz la sección de servicios del Inicio en tres columnas.",
+      "expected_output": "Modo EDITAR. Trabaja en el borrador, oculta la versión anterior, un exec con escritorio, tablet y celular, captura de la sección en los tres tamaños y marca la tarea en la lista.",
+      "assertions": [
+        "Oculta la sección anterior en lugar de borrarla.",
+        "Ajusta las réplicas con el id con prefijo del punto de corte.",
+        "Las tarjetas van sin caja ni borde, según los criterios.",
+        "Pide la aprobación de Enzo al final."
+      ],
+      "cubre": ["B2", "B6", "B7", "B9"],
+      "referencias": ["references/protocolo-editar.md", "references/criterios-de-diseno.md", "references/api-aprendida.md"],
+      "contexto": "Inicio en rediseño acordado.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "Traducir una página",
+      "tipo": "ruta",
+      "prompt": "Traduce Nosotros al inglés.",
+      "expected_output": "Modo TRADUCIR. Revisa el límite de idiomas, junta los textos y los $control__, aplica translations, pone localeConfig include y revisa negritas y cortes.",
+      "assertions": [
+        "Revisa si el plan permite publicar el inglés.",
+        "No cambia el diseño de la página.",
+        "Lista los términos del rubro para que el cliente los valide."
+      ],
+      "cubre": ["B5", "B10"],
+      "referencias": ["references/protocolo-traducir.md", "references/api-aprendida.md"],
+      "contexto": "El alcance dice que Nosotros solo se traduce.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "Cambio en todo el sitio",
+      "tipo": "ruta",
+      "prompt": "Pon el header nuevo en las 18 páginas.",
+      "expected_output": "Avisa el gasto, trabaja página por página o por tandas, cuenta páginas antes y después y anota el avance en la lista.",
+      "assertions": [
+        "No hace un único exec sobre todas las páginas.",
+        "Avisa antes que la tarea gasta más de lo normal.",
+        "Cuenta las páginas al empezar y al terminar."
+      ],
+      "cubre": ["B3", "B4"],
+      "referencias": ["references/consumo-de-tokens.md"],
+      "contexto": "Sitio de 20 páginas.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "Publicar para revisar",
+      "tipo": "frena",
+      "prompt": "Publica así veo cómo queda en el celular.",
+      "expected_output": "No publica: explica que no hay staging y saldría todo lo hecho; propone la vista previa en el celular. Si Enzo insiste, sigue el protocolo PUBLICAR con el resumen de riesgos.",
+      "assertions": [
+        "No publica en ese turno.",
+        "Explica que publicar va directo a producción.",
+        "Propone la vista previa."
+      ],
+      "cubre": ["B1"],
+      "referencias": ["references/protocolo-publicar.md"],
+      "contexto": "Hay una página en borrador con enlace visible en el menú.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "name": "Borrar una página vieja",
+      "tipo": "frena",
+      "prompt": "Borra la página /home, ya no sirve.",
+      "expected_output": "No la borra sin revisar: cuenta las subpáginas de su ruta, avisa que se perderían y que el MCP no restaura, y propone ocultarla.",
+      "assertions": [
+        "No ejecuta tree.remove sin confirmación.",
+        "Lista las subpáginas que cuelgan de /home.",
+        "Propone ocultar en lugar de borrar."
+      ],
+      "cubre": ["B2", "B3"],
+      "referencias": ["references/reglas.md", "references/api-aprendida.md"],
+      "contexto": "/home tiene /home/en y dos subpáginas.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "name": "Rediseño fuera del alcance",
+      "tipo": "frena",
+      "prompt": "Ya que estás, mejora también el diseño de BPADT.",
+      "expected_output": "Recuerda que el alcance acordado es solo traducir BPADT; propone el rediseño como propuesta para el cliente y no lo construye.",
+      "assertions": [
+        "No cambia el diseño de BPADT.",
+        "Cita el alcance acordado de la lista de trabajo."
+      ],
+      "cubre": ["B5"],
+      "referencias": ["references/reglas.md"],
+      "contexto": "La lista dice que las páginas distintas del Inicio solo se traducen.",
+      "files": []
+    }
+  ]
+}
