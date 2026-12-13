@@ -26,9 +26,10 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { hashFile, listFiles, VENDORED_SKILLS as ANGULAR_SKILLS } from './sync-angular-skills.mjs';
 import { ANATOMY_SKILLS } from './sync-anatomy-skill.mjs';
+import { THIRD_PARTY_SKILLS } from './sync-skills-terceros.mjs';
 import { generar } from './construir-plugin.mjs';
 
-const VENDORED_SKILLS = [...ANGULAR_SKILLS, ...ANATOMY_SKILLS];
+const VENDORED_SKILLS = [...ANGULAR_SKILLS, ...ANATOMY_SKILLS, ...THIRD_PARTY_SKILLS];
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const skillsDir = join(root, 'skills');
@@ -291,7 +292,7 @@ for (const name of VENDORED_SKILLS) {
   const dir = join(skillsDir, name);
   const upstreamFile = join(dir, 'UPSTREAM.json');
   if (!existsSync(upstreamFile)) { errors.push(`${name}: falta UPSTREAM.json (ejecuta scripts/sync-angular-skills.mjs)`); continue; }
-  if (!existsSync(join(dir, 'LICENSE-UPSTREAM.md'))) errors.push(`${name}: falta LICENSE-UPSTREAM.md (la licencia MIT exige conservar el aviso)`);
+  if (!existsSync(join(dir, 'LICENSE-UPSTREAM.md'))) errors.push(`${name}: falta LICENSE-UPSTREAM.md (la licencia exige conservar el aviso)`);
   const upstream = JSON.parse(readFileSync(upstreamFile, 'utf8'));
   const current = listFiles(dir).filter((f) => f !== 'UPSTREAM.json' && f !== 'LICENSE-UPSTREAM.md');
   for (const file of current) {
