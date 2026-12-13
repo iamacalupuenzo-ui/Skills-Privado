@@ -18,7 +18,8 @@
     "sync:anatomy": "node scripts/sync-anatomy-skill.mjs",
     "test:guards": "node skills/orquestador-desarrollo/hooks/probar-guardia.mjs && node skills/orquestador-desarrollo/hooks/probar-guardias-universales.mjs && node skills/em-orquestador-ux/hooks/probar-guardia-uxs.mjs",
     "test:environment": "node scripts/probar-entorno-skills.mjs",
-    "test:parity": "node scripts/probar-paridad.mjs"
+    "test:parity": "node scripts/probar-paridad.mjs",
+    "sync:terceros": "node scripts/sync-skills-terceros.mjs"
   },
   "files": [
     "bin/",

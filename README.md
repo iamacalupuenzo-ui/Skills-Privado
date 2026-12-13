@@ -52,10 +52,13 @@ La decisión y evidencia que justifican la CLI están documentadas en
 | `anatomy` | Activo (de terceros, sin modificar) | Claude Code |
 | `micro-interactions` | Activo (de terceros, MIT, sin modificar): microinteracciones, movimiento y haptics | Claude Code |
 | `m3-expressive` | Activo (de terceros, MIT, copia parcial de solo texto, sin modificar): Material 3 Expressive | Claude Code |
+| `impeccable` | Activo (de terceros, Apache-2.0, sin modificar): diseño, auditoría y pulido de interfaces web | Claude Code |
+| `hallmark` | Activo (de terceros, MIT, sin modificar): dirección visual y revisión de páginas nuevas | Claude Code |
+| `stageshow` | Activo (de terceros, MIT, sin modificar): demos animadas de producto y verificación de encuadre | Claude Code |
 
 Retirados: `stitch-ui-generator` (2026-11-28, sin uso tras el handoff 2.0.0).
 
-Los skills de terceros llevan su `LICENSE` original, un `LICENSE-UPSTREAM.md` y un `UPSTREAM.json` con el commit del que salieron. Solo se copian los que declaran licencia; los que no la declaran no se vendorizan: ver [`docs/skills-de-terceros-sin-licencia.md`](docs/skills-de-terceros-sin-licencia.md).
+Los skills de terceros llevan su `LICENSE` original, un `LICENSE-UPSTREAM.md` y un `UPSTREAM.json` con el commit del que salieron. Solo se copian los que declaran licencia; los que no la declaran no se vendorizan: ver [`docs/skills-de-terceros-sin-licencia.md`](docs/skills-de-terceros-sin-licencia.md). `impeccable`, `hallmark` y `stageshow` se copian con `npm run sync:terceros`, que fija su commit en `scripts/sync-skills-terceros.mjs`. La evaluación que justificó sumarlos está en [`research/2026-12-skills-diseno-ui-terceros.md`](research/2026-12-skills-diseno-ui-terceros.md).
 
 ### Skills de documentación de UX y desarrollo
 
