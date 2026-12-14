@@ -93,9 +93,64 @@ class Composicion(unittest.TestCase):
 
 class Plantilla(unittest.TestCase):
     def test_plantilla_solo_falla_por_marcadores_y_recursos(self):
-        hallazgos = validar(RAIZ / "templates" / "composicion.html")
+        hallazgos = validar(RAIZ / "templates" / "composicion-web.html")
         self.assertTrue(any(h.regla == "V6" for h in hallazgos))
         self.assertEqual({h.regla for h in hallazgos} - {"V5", "V6"}, set())
+
+    def test_plantilla_vertical_solo_falla_por_marcadores_y_recursos(self):
+        hallazgos = validar(RAIZ / "templates" / "composicion-vertical.html")
+        self.assertTrue(any(h.regla == "V6" for h in hallazgos))
+        self.assertEqual({h.regla for h in hallazgos} - {"V5", "V6"}, set())
+
+
+VERTICAL = """<!doctype html><html><head><style>
+.titulo { position: absolute; font-size: 36px; }
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+<div class="firma" id="f-in"><div class="ee"><img src="assets/ee.png" alt="" /></div></div>
+<div id="pantalla"><video id="app" class="clip" data-start="1.4" data-duration="5" src="assets/app.mp4"></video></div>
+<img id="marco" src="assets/marco.png" alt="" />
+<div class="firma" id="f-out"><div class="ee"><img src="assets/ee.png" alt="" /></div></div>
+<audio id="musica" class="clip" data-start="0" data-duration="10" src="assets/audio/musica.m4a"></audio>
+</div>
+<script>window.__timelines["main"] = tl;</script>
+</body></html>
+"""
+
+
+class Vertical(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        for f in ("assets/audio/musica.m4a", "assets/ee.png", "assets/app.mp4", "assets/marco.png"):
+            (self.tmp / f).parent.mkdir(parents=True, exist_ok=True)
+            (self.tmp / f).write_bytes(b"x")
+        self.html = self.tmp / "index.html"
+        self.html.write_text(VERTICAL, encoding="utf-8")
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def romper(self, viejo, nuevo):
+        self.html.write_text(VERTICAL.replace(viejo, nuevo), encoding="utf-8")
+
+    def reglas(self):
+        return {h.regla for h in validar(self.html)}
+
+    def test_vertical_buena_pasa_sin_frase(self):
+        self.assertEqual(self.reglas(), set())
+
+    def test_sin_marco(self):
+        self.romper('<img id="marco" src="assets/marco.png" alt="" />', "")
+        self.assertIn("V7", self.reglas())
+
+    def test_cierre_con_palabra(self):
+        self.romper('<div class="firma" id="f-out"><div class="ee"><img src="assets/ee.png" alt="" /></div></div>',
+                    '<div class="firma" id="f-out"><div class="ee"><img src="assets/ee.png" alt="" /></div><p>enke</p></div>')
+        self.assertIn("V3", self.reglas())
+
+    def test_titulo_grande_vertical(self):
+        self.romper("font-size: 36px", "font-size: 48px")
+        self.assertIn("V2", self.reglas())
 
 
 if __name__ == "__main__":

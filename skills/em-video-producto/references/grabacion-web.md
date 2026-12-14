@@ -1,4 +1,4 @@
-# Grabación del sitio
+# Grabación del sitio en el computador
 
 Se lee en los pasos 2 y 3 del protocolo. Resume lo que funcionó y lo que falló al
 grabar GEAMEDIC en Windows con el Chrome del usuario.

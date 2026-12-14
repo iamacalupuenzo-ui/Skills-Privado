@@ -1,0 +1,22 @@
+# Reglas de bloqueo: detalle
+
+| Regla | Atajo previsible | Qué hacer |
+|---|---|---|
+| B1 Chrome al frente | Grabar con Chrome detrás para no molestar | Avisar a Enzo y grabar con la pestaña visible; en segundo plano sale congelado |
+| B2 «Antes» primero | Publicar y luego intentar capturar el sitio antiguo | Fotografiar el sitio publicado antes de cualquier publicación |
+| B3 No mover al usuario | Cambiar de pestaña o de página por él | Pedirle que deje visible la pestaña; si el script dice «Interrumpido», preguntar |
+| B4 No publicar | Publicar el sitio para grabarlo «en producción» | Grabar la vista previa; publicar solo si Enzo lo pide |
+| B5 Textos pequeños | Agrandar la frase o el título para que «se lea» | Frase 46 px (opcional), títulos 32 px en web y 36 px en vertical |
+| B6 Cierre sin texto | Agregar «Todo listo» o la palabra «enke» | Solo logos: cliente y ojitos en web; solo ojitos en vertical |
+| B7 Música sin cuentas | Iniciar sesión en HeyGen o bajar de Pixabay | Pista propia o CC0 de `E:\Recursos\Musica` |
+| B8 Contenido sensible | Enviar el video con personas o niños sin autorización | Avisar antes de entregar |
+| B9 No pisar versiones | Renderizar sobre el MP4 anterior | Número nuevo en cada ajuste |
+| B10 Revisar antes de entregar | Entregar el render sin mirar cuadros | Validador, `check` y `snapshot` revisados |
+| B11 Cuenta demo | Pedir la contraseña real «para que se vea auténtico» | Cuenta de demostración del proyecto; nunca credenciales reales en el chat |
+| B12 Huella con aviso | Lanzar la toma y esperar que la persona adivine | Avisar cuándo y cuántas veces; si no llega, `corta` |
+| B13 Velocidad humana | Acelerar 3× para que quepa en 55 s | Máximo 1,35×; acortar quitando pausas o tramos |
+| B14 Ensayo primero | Grabar leyendo la pantalla entre toques | Ensayo con coordenadas y toma con ritmo de persona |
+| B15 Teléfono limpio | Grabar con la app ya usada o en modo oscuro | Modo claro y app reinstalada antes de la toma |
+| B16 Dispositivo real | Marco dibujado con CSS o un iPhone para una app Android | Marco oficial de Android Studio del mismo formato |
+| B17 Barra sin fondo | Velo blanco fijo que corta las hojas oscuras | Solo cambiar el color de los íconos según lo que hay debajo |
+| B18 Disco rápido | Dejar tomas y renders en C: | Proyectos y salidas en `E:\` (o `D:\` si falta E:) |

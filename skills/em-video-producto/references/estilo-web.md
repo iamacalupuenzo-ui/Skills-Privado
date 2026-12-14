@@ -1,4 +1,4 @@
-# Criterios de estilo del video
+# Estilo del video web (horizontal)
 
 Se lee al componer (paso 4 del protocolo) y al revisar cuadros. Son decisiones de Enzo
 tomadas sobre el video de GEAMEDIC (2026-12-12); no se cambian sin que él lo pida.
@@ -12,7 +12,7 @@ giros de cámara, destellos ni rebotes. Si una animación se nota más que la p�
 
 | Pieza | Medida | Por qué |
 |---|---|---|
-| Frase de entrada (`.grande`) | 46 px, peso 500, junto al logo (separación de 30 px) | A 92 px parecía un cartel y se separaba del logo |
+| Frase de entrada (`.grande`), si Enzo la pide | 46 px, peso 500, junto al logo | A 92 px parecía un cartel. Por defecto no hay frase: la entrada es «ee │ cliente» |
 | Logo de entrada / cierre | 300 px / 340 px de ancho | Acompaña a la frase sin competir |
 | Títulos de sección (`.titulo`) | 32 px, arriba a la izquierda | A 54 px tapaban la atención sobre el sitio |
 | Selector «Antes / Ahora» | 210 × 46 px, texto de 17 px | Del mismo peso visual que los títulos |
@@ -36,13 +36,13 @@ giros de cámara, destellos ni rebotes. Si una animación se nota más que la p�
 
 - **Fondo de color** liso, tomado de la marca en un tono claro (GEAMEDIC: `#dce8ff`).
   Un tono cálido de transición solo si una sección lo pide (Salario social: `#fff0c7`).
-- **Entrada**: logo + una frase corta («Tu sitio web, antes y ahora»).
+- **Entrada**: lockup «ee │ logo del cliente», sin frase (`marca-y-musica.md`).
 - **Comparación**: las secciones que más cambiaron, con ida y vuelta antes/ahora.
 - **Traducción**: se muestra en la **portada del Inicio**, que es lo primero que ve el
   cliente, no en una página interna.
 - **Páginas nuevas**: mostrar cómo se llega desde el menú y luego recorrerlas.
-- **Cierre**: **solo el logo**. Sin «Todo listo para tu revisión» ni otro texto.
-- **Música** suave y baja (alrededor de −20 LUFS), con fundido al final.
+- **Cierre**: logo del cliente y luego **solo los ojitos de enke**. Sin texto.
+- **Música**: pista propia animada, baja, con fundido al final (`marca-y-musica.md`).
 - Duración orientativa: 60–70 s.
 
 ## Cuidado con el contenido
