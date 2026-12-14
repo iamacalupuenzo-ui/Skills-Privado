@@ -7,7 +7,7 @@ description: >
   de código, límites del plan) y los criterios de diseño aprobados. Usar cuando pidan
   "revisa el sitio de Framer", "mejora esta sección en Framer", "traduce la página al
   inglés", "corrige el header en todas las páginas" o "publica el sitio". No graba el video
-  de antes y después (usa em-video-antes-despues).
+  de antes y después (usa em-video-producto).
 metadata:
   version: "1.0.0"
 ---

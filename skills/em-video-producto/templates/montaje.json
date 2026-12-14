@@ -1,0 +1,14 @@
+{
+  "tomas": {"t1": "tomas/toma.mkv"},
+  "toques": "tomas/toques.txt",
+  "toma_de_toques": "t1",
+  "desfase": 1.5,
+  "fundido": 0.35,
+  "salida": "edicion/montaje.mp4",
+  "tramos": [
+    ["entrada", "t1", 3.0, 11.6, 1.0, 0],
+    ["acceso", "t1", 11.6, 24.2, 1.3, 0],
+    ["activar", "t1", 44.3, 58.3, 1.3, 1.4],
+    ["reingreso", "t1", 94.8, 100.0, 1.0, 0]
+  ]
+}
