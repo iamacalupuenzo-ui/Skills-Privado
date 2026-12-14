@@ -19,8 +19,9 @@ Raíz GitLab: `comsatel/development/products/clocator2/apps/` (servidor `project
 
 ## Ramas y quién fusiona
 
-- Trabajo: `feature/*` desde `origin/develop`; MR a `develop`.
-- Las fusiones y las etiquetas las hace César (`cquevedo`) o el responsable del repositorio. **El agente no fusiona ni etiqueta.** Sube la rama `feature/*`, abre el MR a `develop` y lo asigna a César.
+- Trabajo: `feature/*` desde `origin/develop`.
+- **Biblioteca:** MR a `develop`; la controla UX (Enzo, 2026-12-13): el agente fusiona tras validar y crea la etiqueta. César (`cquevedo`, 91) va como revisor para enterarse.
+- **App:** MR primero a `integration` (DEV) y después a `develop` (QA), con César como revisor. **El agente no fusiona la app sin la confirmación de Enzo.**
 - `develop`, `main` y `release` están protegidas: nadie empuja directo.
 
 ## Entorno de desarrollo

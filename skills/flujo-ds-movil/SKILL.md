@@ -10,7 +10,7 @@ description: >
   pantallas de la app (usa flujo-app-movil), no cambia el Design System de Angular (usa flujo-ds)
   y no verifica en el emulador (usa verificar-movil).
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Flujo de la biblioteca de componentes móvil
@@ -74,7 +74,7 @@ tocar nada. Aquí vive el orden de trabajo y las trampas que ya costaron tiempo.
 
 ## Comportamientos bloqueantes
 
-- **B1 — La etiqueta `flutter-vX.Y.Z` va después de fusionar a `develop`.** La crea César, no el agente.
+- **B1 — La etiqueta `flutter-vX.Y.Z` va después de fusionar a `develop`, sobre el commit de la fusión.** La biblioteca la controla UX (Enzo, 2026-12-13): con la validación en verde el agente fusiona su MR y crea la etiqueta; a César solo se le avisa como revisor.
 - **B2 — La biblioteca no se cambia sin confirmación.** Un cambio aquí afecta a todas las pantallas de la app.
 - **B3 — Un componente nuevo se confirma antes de construirse.** No se inventa para tapar un hueco de una pantalla.
 - **B4 — El archivo de tokens generado no se edita a mano.** Se regenera; si un valor tiene un formato desconocido, el generador falla en vez de adivinar.
