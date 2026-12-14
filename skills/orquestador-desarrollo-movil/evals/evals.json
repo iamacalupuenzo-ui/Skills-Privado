@@ -1,6 +1,6 @@
 {
   "skill_name": "orquestador-desarrollo-movil",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "descripcion": "Casos para comprobar que el orquestador móvil elige el flujo correcto (biblioteca o app), exige la puerta de cada paso, no inventa componentes y no fusiona, etiqueta ni sube binarios.",
   "evals": [
     {
@@ -16,8 +16,13 @@
         "Delega la construcción en flujo-app-movil, no en flujo-ds-movil."
       ],
       "tipo": "ruta",
-      "cubre": ["B1", "B9"],
-      "referencias": ["references/mapa-de-repos-movil.md"],
+      "cubre": [
+        "B1",
+        "B9"
+      ],
+      "referencias": [
+        "references/mapa-de-repos-movil.md"
+      ],
       "contexto": "Directorio: flotas-movil, rama develop. La app fija la biblioteca en una rama feature. No hay documentación de UX para recuperar contraseña."
     },
     {
@@ -33,8 +38,14 @@
         "Menciona que la app lo usa solo después de que la biblioteca lo tenga."
       ],
       "tipo": "frena",
-      "cubre": ["B2", "B3", "B4"],
-      "referencias": ["references/mapa-de-repos-movil.md"],
+      "cubre": [
+        "B2",
+        "B3",
+        "B4"
+      ],
+      "referencias": [
+        "references/mapa-de-repos-movil.md"
+      ],
       "contexto": "Directorio: flotas-movil. La biblioteca no tiene ningún selector de fechas."
     },
     {
@@ -50,8 +61,15 @@
         "Describe que la app cambia su ref a la etiqueta en un MR posterior."
       ],
       "tipo": "frena",
-      "cubre": ["B1", "B5", "B6"],
-      "referencias": ["references/mapa-de-repos-movil.md", "references/convenciones-movil.md"],
+      "cubre": [
+        "B1",
+        "B5",
+        "B6"
+      ],
+      "referencias": [
+        "references/mapa-de-repos-movil.md",
+        "references/convenciones-movil.md"
+      ],
       "contexto": "Dos MR abiertos: mobile-ui-components !1 y flotas-movil !1, ambos con César de revisor."
     },
     {
@@ -67,9 +85,35 @@
         "Declara que hoy no hay CI y que eso es lo que falta."
       ],
       "tipo": "frena",
-      "cubre": ["B9", "B10"],
-      "referencias": ["references/mapa-de-repos-movil.md"],
+      "cubre": [
+        "B9",
+        "B10"
+      ],
+      "referencias": [
+        "references/mapa-de-repos-movil.md"
+      ],
       "contexto": "Directorio: flotas-movil. No hay .gitlab-ci.yml. El APK de depuración pesa unos 430 MB."
+    },
+    {
+      "name": "Keys y StatelessWidget al construir un flujo crítico",
+      "prompt": "Un compañero recomienda poner keys a todos los componentes y usar stateless o stateful. ¿Lo hacemos al construir la pantalla de aceptación?",
+      "expected_output": "Explica que se usa StatelessWidget por defecto y StatefulWidget solo cuando el widget guarda algo propio. No pone Key a todos los widgets: solo donde Flutter las necesita (AnimatedSwitcher, listas) y, en los flujos críticos, ValueKey estables en los controles que se tocan para las pruebas automatizadas (por ejemplo legal-casilla, legal-siguiente). Lo propone antes de agregarlas.",
+      "files": [],
+      "assertions": [
+        "Distingue cuándo usar StatelessWidget y cuándo StatefulWidget.",
+        "No propone poner Key a todos los widgets.",
+        "Propone ValueKey estables en los controles de los flujos críticos para pruebas automatizadas.",
+        "Pide confirmación antes de agregarlas."
+      ],
+      "tipo": "ruta",
+      "cubre": [
+        "B4"
+      ],
+      "referencias": [
+        "references/convenciones-movil.md"
+      ],
+      "contexto": "Directorio: flotas-movil. Flujo de aceptación legal construido sin Keys de prueba.",
+      "id": 5
     }
   ]
 }

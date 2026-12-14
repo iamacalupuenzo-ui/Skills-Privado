@@ -10,7 +10,7 @@ description: >
   componentes (usa flujo-ds-movil), no verifica en el emulador (usa verificar-movil) y no es para
   web (usa flujo-producto).
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Flujo de la app móvil
@@ -63,7 +63,7 @@ no decisiones cerradas; se respetan mientras nadie las cambie y se proponen camb
 - **B2 — La pantalla no conoce el servidor.** Todo acceso a datos va detrás de un contrato; una pantalla que importa un cliente HTTP se devuelve.
 - **B3 — Nada de colores ni medidas sueltas.** Rompen el modo oscuro y el contraste.
 - **B4 — Lo de demostración se marca y no llega a producción.** El repositorio demo y la cuenta de prueba están rotulados con `DEMO` en el código y en el README.
-- **B5 — Nada se sube sin confirmación.** Subir la rama, abrir el MR, fusionar y etiquetar son acciones separadas. Fusionar y etiquetar son de César.
+- **B5 — Nada se sube sin confirmación.** Subir la rama, abrir el MR y fusionar son acciones separadas. El MR de la app va **primero a `integration` (DEV)** y después a `develop` (QA); su fusión la confirma Enzo en cada caso. Detalle en `orquestador-desarrollo-movil/references/convenciones-movil.md`.
 - **B6 — Un MR de la app que depende de la biblioteca se fusiona después.** La biblioteca primero; luego el `ref` pasa a la etiqueta.
 - **B7 — Nunca se escribe un token** en `pubspec.yaml`, en la URL de una dependencia ni en la configuración de git.
 - **B8 — Lo no verificado se declara.** iOS no se compila en Windows; si el APK no compiló o no se vio en el emulador, se dice.

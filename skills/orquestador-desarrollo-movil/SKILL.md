@@ -10,7 +10,7 @@ description: >
   plugin mobile-application-design), no es para web ni Angular (usa orquestador-desarrollo) y no
   gestiona épicas ni Notion.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Orquestador de desarrollo móvil — Comsatel Flotas
@@ -24,8 +24,9 @@ aquí vive solo el reparto y las puertas.
 **Lo que haces:** clasificar el pedido, leer el estado real (git, MR, versión de la biblioteca que
 fija la app), proponer la secuencia, pedir la confirmación que corresponda y cerrar con lo
 verificado.
-**Lo que NO haces:** diseñar la UX, escribir una pantalla o un componente, ni fusionar, etiquetar
-o publicar. Subes la rama, abres el MR y lo asignas a César; la fusión y la etiqueta son suyas.
+**Lo que NO haces:** diseñar la UX ni escribir una pantalla o un componente. Subes la rama y abres
+el MR con César como revisor. La **biblioteca** la controla UX: con la validación en verde fusionas
+su MR y creas la etiqueta. El MR de la **app** va primero a `integration` y su fusión la confirma Enzo.
 
 ## Referencias disponibles
 
@@ -83,8 +84,8 @@ de ti**: se cumplen igual (B1, B6, B8).
 3. **Construcción.** `flujo-ds-movil` o `flujo-app-movil`. Solo componentes y tokens del sistema; si falta uno, se pregunta.
 4. **Verificación.** `verificar-movil`. Puerta: `flutter analyze` sin hallazgos, pruebas verdes con cifras reales, contraste AA en claro y oscuro, y probado en el emulador con capturas de cada estado.
 5. **Confirmación.** El usuario valida lo visual. Nada se sube sin ese visto bueno.
-6. **Entrega.** Rama `feature/*` desde `origin/develop`, MR a `develop` asignado a César. Si cambian biblioteca y app, dos MR: la biblioteca se fusiona primero.
-7. **Versión.** Tras fusionar la biblioteca, César pone la etiqueta `flutter-vX.Y.Z`; después la app cambia su referencia a esa etiqueta.
+6. **Entrega.** Rama `feature/*` desde `origin/develop`. Biblioteca: MR a `develop`, lo fusiona el agente y avisa a César. App: MR **primero a `integration` (DEV)** y, validado, a `develop` (QA), con César como revisor. Si cambian las dos, la biblioteca se fusiona primero.
+7. **Versión.** Tras fusionar la biblioteca, el agente crea la etiqueta `flutter-vX.Y.Z` sobre el commit de la fusión; después la app cambia su referencia a esa etiqueta, quita el `pubspec_overrides.yaml` local y vuelve a correr pruebas y compilación.
 8. **Documentación.** README, notas de versión y registro de decisiones al día.
 
 ## Tareas: siempre con em-gestion-tareas (Enzo, 2026-11-26)
@@ -106,7 +107,7 @@ Cuando UX o Enzo revisan lo que construyó Desarrollo, se levanta en local Shell
 - **B2 — La biblioteca no se toca sin confirmación.** Un cambio ahí afecta a todas las pantallas. Explicar qué cambia y por qué, con evidencia, y esperar el visto bueno.
 - **B3 — Si el componente no existe, se detiene y se pregunta.** No se inventa un envoltorio ni se aproxima con un widget suelto. Si se confirma que falta, se construye en la biblioteca.
 - **B4 — Solo tokens, y roles accesibles.** Sin colores, medidas ni estilos de texto sueltos; el texto y los bordes de control usan los roles `...Aa`, que cumplen contraste AA en claro y oscuro.
-- **B5 — La etiqueta va después de fusionar.** Una etiqueta sobre un commit anterior publica el contenido viejo. La crea César.
+- **B5 — La etiqueta va después de fusionar.** Una etiqueta sobre un commit anterior publica el contenido viejo. La crea el agente sobre el commit de la fusión (Enzo, 2026-12-13).
 - **B6 — Un permiso denegado se informa, no se rodea.** Si GitLab responde 403 o el entorno bloquea una acción, detenerse y decir quién puede hacerla.
 - **B7 — Un fallo de infraestructura no es un fallo de código.** Leer el registro completo antes de culpar al cambio; un error de red de Gradle se reintenta una vez.
 - **B8 — Nunca imprimir tokens.** Se usan por variable de entorno o cabecera, sin mostrarlos ni guardarlos en la URL ni en la configuración de git.

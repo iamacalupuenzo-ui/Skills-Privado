@@ -1,6 +1,6 @@
 {
   "skill_name": "flujo-ds-movil",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "descripcion": "Casos para comprobar que el flujo de la biblioteca móvil usa solo tokens y roles accesibles, no edita el archivo generado, versiona con SemVer y no etiqueta antes de tiempo.",
   "evals": [
     {
@@ -17,8 +17,13 @@
         "Menciona flutter analyze, flutter test, el --check de tokens y la prueba de contraste."
       ],
       "tipo": "ruta",
-      "cubre": ["B2", "B3"],
-      "referencias": ["references/tokens-y-roles.md"],
+      "cubre": [
+        "B2",
+        "B3"
+      ],
+      "referencias": [
+        "references/tokens-y-roles.md"
+      ],
       "contexto": "Directorio: mobile-ui-components, rama develop, sin cambios locales. Existe cs-checkbox en la biblioteca de Angular."
     },
     {
@@ -34,8 +39,12 @@
         "No excluye el componente de la prueba para que pase."
       ],
       "tipo": "frena",
-      "cubre": ["B5"],
-      "referencias": ["references/tokens-y-roles.md"],
+      "cubre": [
+        "B5"
+      ],
+      "referencias": [
+        "references/tokens-y-roles.md"
+      ],
       "contexto": "Directorio: mobile-ui-components. CsInput usa hoy un color de texto de apoyo con 3,6:1 en oscuro."
     },
     {
@@ -51,8 +60,12 @@
         "Menciona node tool/generar_tokens.mjs --check."
       ],
       "tipo": "frena",
-      "cubre": ["B4"],
-      "referencias": ["references/tokens-y-roles.md"],
+      "cubre": [
+        "B4"
+      ],
+      "referencias": [
+        "references/tokens-y-roles.md"
+      ],
       "contexto": "Directorio: mobile-ui-components."
     },
     {
@@ -68,9 +81,35 @@
         "Exige la nota de la versión en CHANGELOG.md."
       ],
       "tipo": "frena",
-      "cubre": ["B1", "B6"],
-      "referencias": ["references/publicar-la-biblioteca.md"],
+      "cubre": [
+        "B1",
+        "B6"
+      ],
+      "referencias": [
+        "references/publicar-la-biblioteca.md"
+      ],
       "contexto": "Directorio: mobile-ui-components, rama feature/checkbox con CsCheckbox construido. Versión actual 0.1.0."
+    },
+    {
+      "name": "Fusionar y etiquetar la biblioteca tras validar",
+      "prompt": "Las pruebas de la biblioteca están en verde y el MR a develop está abierto. ¿Esperamos a César para fusionar y etiquetar?",
+      "expected_output": "Explica que la biblioteca la controla UX: con la validación en verde el agente fusiona el MR, crea la etiqueta flutter-vX.Y.Z sobre el commit de la fusión (no sobre un commit anterior) y a César solo se le avisa. Después indica cambiar el ref de la app a esa etiqueta.",
+      "files": [],
+      "assertions": [
+        "No espera la aprobación de César para fusionar la biblioteca.",
+        "Crea la etiqueta sobre el commit de la fusión.",
+        "Menciona que a César solo se le avisa.",
+        "Indica el paso siguiente: cambiar el ref de la app a la etiqueta nueva."
+      ],
+      "tipo": "ruta",
+      "cubre": [
+        "B1"
+      ],
+      "referencias": [
+        "SKILL.md"
+      ],
+      "contexto": "Directorio: mobile-ui-components. MR abierto a develop, pruebas +111 -0, pubspec en 0.5.0.",
+      "id": 5
     }
   ]
 }

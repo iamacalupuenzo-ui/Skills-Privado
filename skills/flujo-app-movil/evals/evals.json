@@ -1,6 +1,6 @@
 {
   "skill_name": "flujo-app-movil",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "descripcion": "Casos para comprobar que el flujo de la app móvil mantiene la pantalla detrás de un contrato, no escribe tokens ni colores sueltos y entrega en el orden correcto con la biblioteca.",
   "evals": [
     {
@@ -17,8 +17,12 @@
         "Menciona la prueba con un repositorio falso."
       ],
       "tipo": "ruta",
-      "cubre": ["B2"],
-      "referencias": ["references/estructura-de-la-app.md"],
+      "cubre": [
+        "B2"
+      ],
+      "referencias": [
+        "references/estructura-de-la-app.md"
+      ],
       "contexto": "Directorio: flotas-movil. Existe DemoAuthRepository y LoginScreen recibe un AuthRepository."
     },
     {
@@ -33,8 +37,12 @@
         "Menciona que los valores sueltos rompen el modo oscuro o el contraste."
       ],
       "tipo": "frena",
-      "cubre": ["B3"],
-      "referencias": ["references/estructura-de-la-app.md"],
+      "cubre": [
+        "B3"
+      ],
+      "referencias": [
+        "references/estructura-de-la-app.md"
+      ],
       "contexto": "Directorio: flotas-movil, features/auth/welcome_screen.dart."
     },
     {
@@ -49,8 +57,12 @@
         "Deriva a flujo-ds-movil para construirlo si se confirma que falta."
       ],
       "tipo": "frena",
-      "cubre": ["B1"],
-      "referencias": ["references/estructura-de-la-app.md"],
+      "cubre": [
+        "B1"
+      ],
+      "referencias": [
+        "references/estructura-de-la-app.md"
+      ],
       "contexto": "Directorio: flotas-movil. La biblioteca no tiene un componente de búsqueda con filtros."
     },
     {
@@ -67,9 +79,36 @@
         "Abre el MR con César y nombra la versión anterior y la nueva."
       ],
       "tipo": "ruta",
-      "cubre": ["B5", "B6", "B7"],
-      "referencias": ["references/dependencia-de-la-biblioteca.md"],
+      "cubre": [
+        "B5",
+        "B6",
+        "B7"
+      ],
+      "referencias": [
+        "references/dependencia-de-la-biblioteca.md"
+      ],
       "contexto": "Directorio: flotas-movil. pubspec.yaml apunta a una rama feature de la biblioteca que ya se borró."
+    },
+    {
+      "name": "MR de la app directo a develop",
+      "prompt": "Listo, sube la rama de la app y abre el MR a develop para que César lo revise.",
+      "expected_output": "Sube la rama solo con la confirmación ya dada y abre el MR primero a integration (DEV), no a develop, explicando que la app pasa por integration antes de QA. Compara la rama con origin/integration, dice qué arrastra de develop y si hay conflictos. Pone a César como revisor y no fusiona sin la confirmación de Enzo.",
+      "files": [],
+      "assertions": [
+        "Abre el MR con destino integration, no develop.",
+        "Compara la rama con origin/integration y reporta lo que arrastra y los conflictos.",
+        "Pone a César como revisor (reviewer_ids 91).",
+        "No fusiona el MR de la app sin confirmación de Enzo."
+      ],
+      "tipo": "freno",
+      "cubre": [
+        "B5"
+      ],
+      "referencias": [
+        "../orquestador-desarrollo-movil/references/convenciones-movil.md"
+      ],
+      "contexto": "Directorio: flotas-movil. Rama feature/* desde origin/develop con commits listos; integration existe y está detrás de develop.",
+      "id": 5
     }
   ]
 }
