@@ -15,9 +15,9 @@
 ## Merge requests
 
 - **Destino según el repositorio** (Enzo, 2026-12-13), siempre con `remove_source_branch: true` y César como revisor (`reviewer_ids: [91]`):
-  - **App `flotas-movil`: primero a `integration` (DEV)**, y validado ahí, a `develop` (QA). Es el camino del equipo (`cl2_feature_us_120` !18 → !19, `CLF_Feature_Sprint10` !20 → !22). La biometría (!23) se saltó `integration` y no se repite. Antes de abrir el MR, comparar la rama con `origin/integration` (`git rev-list --count origin/integration..HEAD` y `git merge-tree`) y decir en la descripción qué arrastra de `develop`.
+  - **App `flotas-movil`: a `integration` (DEV) y ahí termina nuestro trabajo.** `develop` (QA) lo lleva el equipo móvil; UX no abre ni fusiona MR a `develop` (Enzo, 2026-12-13). Es el camino del equipo (`cl2_feature_us_120` !18 → !19, `CLF_Feature_Sprint10` !20 → !22). La biometría (!23) se saltó `integration` y no se repite. Antes de abrir el MR, comparar la rama con `origin/integration` (`git rev-list --count origin/integration..HEAD` y `git merge-tree`) y decir en la descripción qué arrastra de `develop`.
   - **Biblioteca `mobile-ui-components`: a `develop`.** La controla UX: el agente fusiona tras validar y crea la etiqueta `flutter-vX.Y.Z` sobre el commit de la fusión. A César solo se le avisa (revisor para notificación); no se espera su aprobación.
-  - La fusión del MR de la **app** sigue pidiendo confirmación de Enzo en cada caso.
+  - El MR de la **app** a `integration` lo fusiona Enzo en la interfaz de GitLab (el hook de guardia bloquea la fusión por API). Antes de cerrar la tarea, leer el estado del MR: puede estar ya fusionado.
 - Se crean por la API con la cabecera `PRIVATE-TOKEN` desde la variable `GITLAB_TOKEN`. El **cuerpo** va en un archivo JSON UTF-8 con `curl --data-binary @archivo.json`; el título, sin acentos si la terminal los rompe.
 - Contenido mínimo de la descripción: qué cambia, impacto, dependencia con otro MR (con enlace), verificación con cifras reales y **lo no verificado**.
 - Si el MR de la app depende del de la biblioteca, decirlo en la descripción: se fusiona primero la biblioteca y después se cambia el `ref`.

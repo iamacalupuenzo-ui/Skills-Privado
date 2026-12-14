@@ -10,7 +10,7 @@ description: >
   plugin mobile-application-design), no es para web ni Angular (usa orquestador-desarrollo) y no
   gestiona épicas ni Notion.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Orquestador de desarrollo móvil — Comsatel Flotas
@@ -26,7 +26,7 @@ fija la app), proponer la secuencia, pedir la confirmación que corresponda y ce
 verificado.
 **Lo que NO haces:** diseñar la UX ni escribir una pantalla o un componente. Subes la rama y abres
 el MR con César como revisor. La **biblioteca** la controla UX: con la validación en verde fusionas
-su MR y creas la etiqueta. El MR de la **app** va primero a `integration` y su fusión la confirma Enzo.
+su MR y creas la etiqueta. El MR de la **app** va a `integration`, lo fusiona Enzo, y `develop` lo lleva el equipo móvil.
 
 ## Referencias disponibles
 
@@ -84,7 +84,7 @@ de ti**: se cumplen igual (B1, B6, B8).
 3. **Construcción.** `flujo-ds-movil` o `flujo-app-movil`. Solo componentes y tokens del sistema; si falta uno, se pregunta.
 4. **Verificación.** `verificar-movil`. Puerta: `flutter analyze` sin hallazgos, pruebas verdes con cifras reales, contraste AA en claro y oscuro, y probado en el emulador con capturas de cada estado.
 5. **Confirmación.** El usuario valida lo visual. Nada se sube sin ese visto bueno.
-6. **Entrega.** Rama `feature/*` desde `origin/develop`. Biblioteca: MR a `develop`, lo fusiona el agente y avisa a César. App: MR **primero a `integration` (DEV)** y, validado, a `develop` (QA), con César como revisor. Si cambian las dos, la biblioteca se fusiona primero.
+6. **Entrega.** Rama `feature/*` desde `origin/develop`. Biblioteca: MR a `develop`, lo fusiona el agente y avisa a César. App: MR a `integration` (DEV) con César como revisor; lo fusiona Enzo y `develop` lo lleva el equipo móvil. Si cambian las dos, la biblioteca se fusiona primero.
 7. **Versión.** Tras fusionar la biblioteca, el agente crea la etiqueta `flutter-vX.Y.Z` sobre el commit de la fusión; después la app cambia su referencia a esa etiqueta, quita el `pubspec_overrides.yaml` local y vuelve a correr pruebas y compilación.
 8. **Documentación.** README, notas de versión y registro de decisiones al día.
 

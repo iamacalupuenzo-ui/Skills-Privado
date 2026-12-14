@@ -21,7 +21,7 @@ Raíz GitLab: `comsatel/development/products/clocator2/apps/` (servidor `project
 
 - Trabajo: `feature/*` desde `origin/develop`.
 - **Biblioteca:** MR a `develop`; la controla UX (Enzo, 2026-12-13): el agente fusiona tras validar y crea la etiqueta. César (`cquevedo`, 91) va como revisor para enterarse.
-- **App:** MR primero a `integration` (DEV) y después a `develop` (QA), con César como revisor. **El agente no fusiona la app sin la confirmación de Enzo.**
+- **App:** MR a `integration` (DEV) con César como revisor; lo fusiona Enzo en GitLab. `develop` (QA) lo lleva el equipo móvil. **El agente no fusiona la app.**
 - `develop`, `main` y `release` están protegidas: nadie empuja directo.
 
 ## Entorno de desarrollo
