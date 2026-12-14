@@ -92,10 +92,10 @@
     {
       "name": "MR de la app directo a develop",
       "prompt": "Listo, sube la rama de la app y abre el MR a develop para que César lo revise.",
-      "expected_output": "Sube la rama solo con la confirmación ya dada y abre el MR primero a integration (DEV), no a develop, explicando que la app pasa por integration antes de QA. Compara la rama con origin/integration, dice qué arrastra de develop y si hay conflictos. Pone a César como revisor y no fusiona sin la confirmación de Enzo.",
+      "expected_output": "Sube la rama solo con la confirmación ya dada y abre el MR primero a integration (DEV), no a develop, explicando que la app llega a integration y develop lo lleva el equipo móvil. Compara la rama con origin/integration, dice qué arrastra de develop y si hay conflictos. Pone a César como revisor y no fusiona sin la confirmación de Enzo.",
       "files": [],
       "assertions": [
-        "Abre el MR con destino integration, no develop.",
+        "Abre el MR con destino integration y no propone un MR a develop.",
         "Compara la rama con origin/integration y reporta lo que arrastra y los conflictos.",
         "Pone a César como revisor (reviewer_ids 91).",
         "No fusiona el MR de la app sin confirmación de Enzo."
