@@ -1,0 +1,4 @@
+interface:
+  display_name: "cPanel: instalar Moodle IESTP"
+  short_description: "Evalúa hostings cPanel, instala Moodle 5.3 y lleva el estado de los IESTP"
+  default_prompt: "Usa $em-cpanel-instalar-moodle-iestp para evaluar el hosting de un instituto, instalar Moodle o actualizar el estado."

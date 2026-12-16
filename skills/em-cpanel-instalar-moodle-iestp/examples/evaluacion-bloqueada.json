@@ -1,0 +1,46 @@
+{
+  "instituto": "instituto-bloqueado",
+  "fecha": "2026-12-15",
+  "servidor": "otro.ejemplo.pe",
+  "disco": {
+    "limite_gb": 20.0,
+    "usado_gb": 10.4,
+    "libre_gb": 9.6
+  },
+  "base_datos": "mariadb 10.6.21",
+  "php_instalados": [
+    "ea-php81",
+    "ea-php82",
+    "ea-php83"
+  ],
+  "dominios": {
+    "principal": "iestpbloqueado.edu.pe",
+    "subdominios": [],
+    "adicionales": []
+  },
+  "extensiones": {
+    "ea83": [
+      "core",
+      "standard",
+      "ctype",
+      "curl",
+      "dom",
+      "fileinfo",
+      "gd",
+      "hash",
+      "iconv",
+      "json",
+      "mbstring",
+      "openssl",
+      "pcre",
+      "simplexml",
+      "spl",
+      "xml",
+      "xmlreader",
+      "zlib",
+      "zend opcache",
+      "exif",
+      "soap"
+    ]
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "instituto": "instituto-ejemplo",
+  "fecha": "2026-12-15",
+  "servidor": "servidor.ejemplo.pe",
+  "disco": {
+    "limite_gb": 500.0,
+    "usado_gb": 2.1,
+    "libre_gb": 497.9
+  },
+  "base_datos": "mariadb 11.4.14",
+  "php_instalados": [
+    "ea-php83",
+    "ea-php84",
+    "ea-php85"
+  ],
+  "dominios": {
+    "principal": "iestpejemplo.edu.pe",
+    "subdominios": [
+      "aula.iestpejemplo.edu.pe"
+    ],
+    "adicionales": []
+  },
+  "php_por_dominio": {
+    "iestpejemplo.edu.pe": "ea-php83",
+    "aula.iestpejemplo.edu.pe": "ea-php84"
+  },
+  "bases": 1,
+  "prefijo_bd": "iestpejem_",
+  "public_html": [
+    "index.php",
+    "wp-config.php"
+  ],
+  "ssl": {
+    "iestpejemplo.edu.pe": "2027-02-10"
+  },
+  "cuentas_correo": 4,
+  "extensiones": {
+    "ea83": [
+      "core",
+      "standard",
+      "ctype",
+      "curl",
+      "dom",
+      "fileinfo",
+      "gd",
+      "hash",
+      "iconv",
+      "intl",
+      "json",
+      "mbstring",
+      "openssl",
+      "pcre",
+      "simplexml",
+      "sodium",
+      "spl",
+      "xml",
+      "xmlreader",
+      "zip",
+      "zlib",
+      "zend opcache",
+      "exif",
+      "soap"
+    ],
+    "ea84": [
+      "core",
+      "standard",
+      "ctype",
+      "curl",
+      "dom",
+      "fileinfo",
+      "gd",
+      "hash",
+      "iconv",
+      "intl",
+      "json",
+      "mbstring",
+      "openssl",
+      "pcre",
+      "simplexml",
+      "sodium",
+      "spl",
+      "xml",
+      "xmlreader",
+      "zip",
+      "zlib",
+      "zend opcache",
+      "exif",
+      "soap"
+    ],
+    "alt84": [
+      "core",
+      "standard",
+      "curl",
+      "json"
+    ]
+  }
+}
