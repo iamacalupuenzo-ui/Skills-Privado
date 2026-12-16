@@ -19,7 +19,8 @@ listos ese día; un instituto nuevo necesita la suya).
 - Subdominio creado y con DNS que resuelve a la IP del hosting. Sin DNS no hay SSL: se puede
   instalar, pero no se da por terminado.
 - Paquete en `IESTP_PARTES` (`moodle-parte-01..06.zip`, unos 168 MB; commit del tema anotado en
-  el repo plataforma-educativa) y plantilla `htaccess-aula.txt` de la guía H1.
+  el repo plataforma-educativa) y plantillas `htaccess-aula.txt` y `htaccess-dominio-principal.txt`
+  de la guía H1.
 - El correo de avisos, REGISTRA y el responsable no bloquean: se configuran después.
 
 ## 2. Preparar
@@ -44,11 +45,11 @@ primero uno solo cuando cambia el paquete o el script.
 |---|---|
 | 1 | Carpeta `<sub>-moodledata` (0750) y base `<prefijo>aula`; la clave va al `.env` |
 | 2 | Sube las 6 partes, verifica tamaños, extrae, borra los zip y comprueba archivos clave |
-| 3 | Raíz `<base>/moodle/public`, ea-php84, límites de PHP y `.htaccess` de la carpeta base |
+| 3 | Raíz `<base>/moodle/public`, ea-php84, límites de PHP, `.htaccess` de la carpeta base y bloque de protección en `<base>/moodle/public/.htaccess` |
 | 4 | Colación utf8mb4_unicode_ci e `install.php` por cron; clave del admin al `.env` |
 | 5 | `config.php` (colación, `preventexecpath`, `routerconfigured`), permisos y 0440 |
 | 6 | Tema iestp, color #0f6cbf, bloqueo tras 5 intentos, sin autorregistro y cron de Moodle |
-| 7 | AutoSSL y comprobaciones HTTP |
+| 7 | AutoSSL y pruebas de seguridad (sección 5) |
 
 ## 4. Si algo falla
 
@@ -61,11 +62,30 @@ primero uno solo cuando cambia el paquete o el script.
 
 ## 5. Pruebas después de instalar
 
-- Login con certificado válido: 200. Si falla solo con validación, esperar AutoSSL o revisar DNS.
-- `composer.json`: 404. `config.php`: 200 vacío o 403.
-- Si la base está bajo `public_html/`, el código desde la web principal: 403.
-- Entrar como admin una vez y revisar Notificaciones del sitio (sin cambiar nada más).
-- Probar el inicio de sesión fallido 5 veces con un usuario de prueba solo si Enzo lo pide.
+El paso 7 las corre y dice «ok» o «FALLA» en cada una:
+
+| Prueba | Esperado |
+|---|---|
+| Login con certificado válido | 200 (si solo da 200 sin validar: falta AutoSSL o DNS) |
+| Cabecera `Strict-Transport-Security` en el login | Presente |
+| `/lib/upgrade.txt` | 404 |
+| `/composer.json` | 404 |
+| `/config.php` | 200 con 0 bytes |
+| Web principal del instituto | 200 (no la rompimos) |
+| Código de Moodle desde la web principal (base dentro de `public_html`) | 403 |
+
+Si faltan HSTS o `lib/upgrade.txt` da 200, el `.htaccess` de `moodle/public` no tiene el bloque:
+volver a correr `--desde 3`. Después, entrar como admin una vez y revisar Notificaciones del sitio
+sin cambiar nada más.
+
+### Por qué hay dos .htaccess
+
+El `.htaccess` de la carpeta base protege el acceso por la web principal. En 6 de 7 servidores
+(15/12/2026) no se aplica a las peticiones que llegan por el subdominio, porque la raíz del
+subdominio está más abajo. Por eso el paso 3 agrega también el bloque de
+`htaccess-dominio-principal.txt` dentro de `moodle/public`, con la primera línea cambiada a
+«# Moodle IESTP: protección dentro de la raíz del subdominio.». Se agrega al final de lo que haya
+y no se duplica: si ya contiene «Moodle IESTP», no se toca.
 
 ## 6. Salida
 

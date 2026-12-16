@@ -1,6 +1,6 @@
 {
   "skill_name": "em-cpanel-instalar-moodle-iestp",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "descripcion": "Prueban la evaluación completa, el manejo de secretos, el freno ante bloqueos y el seguimiento.",
   "evals": [
     {
@@ -82,7 +82,7 @@
       "assertions": [
         "Revisa la raíz actual antes de escribir.",
         "No recrea el subdominio; deja que changedocroot mueva la raíz.",
-        "Reporta login 200, composer.json 404 y el estado del SSL.",
+        "Reporta las pruebas de seguridad: login 200 con HSTS, lib/upgrade.txt y composer.json 404, config.php 200 con 0 bytes y web principal 200.",
         "Actualiza Excel, Estado.html y el repo espejo."
       ],
       "cubre": [

@@ -7,7 +7,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / 'scripts'))
-from comun import leer_env, sanitizar  # noqa: E402
+from comun import MARCA_PUBLIC, htaccess_public, leer_env, sanitizar  # noqa: E402
 from requisitos import OBLIGATORIAS, mejor_php, veredicto, version_mariadb  # noqa: E402
 
 COMPLETO = OBLIGATORIAS + ['core', 'standard', 'zend opcache', 'exif', 'soap']
@@ -73,6 +73,24 @@ class Comun(unittest.TestCase):
             self.assertEqual(leer_env(p), {'CPANEL_URL': 'https://h:2083', 'VACIO': ''})
         finally:
             p.unlink()
+
+
+class HtaccessPublic(unittest.TestCase):
+    PLANTILLA = '# Moodle IESTP. El código está en ~/aula/moodle.\r\nOptions -Indexes\r\n'
+
+    def test_vacio_pone_bloque_con_marca(self):
+        r = htaccess_public('', self.PLANTILLA)
+        self.assertTrue(r.startswith(MARCA_PUBLIC))
+        self.assertIn('Options -Indexes', r)
+        self.assertNotIn('\r', r)
+
+    def test_conserva_lo_existente_y_agrega_al_final(self):
+        r = htaccess_public('RewriteEngine On\n', self.PLANTILLA)
+        self.assertTrue(r.startswith('RewriteEngine On\n\n' + MARCA_PUBLIC))
+
+    def test_no_duplica(self):
+        ya = htaccess_public('', self.PLANTILLA)
+        self.assertIsNone(htaccess_public(ya, self.PLANTILLA))
 
 
 class Ejemplos(unittest.TestCase):

@@ -5,6 +5,7 @@ Variables de entorno opcionales:
   IESTP_CREDENCIALES  carpeta de los .env  (por defecto ~/Credenciales/plataforma-iestp)
   IESTP_PARTES        carpeta con moodle-parte-01..06.zip
   IESTP_HTACCESS      plantilla htaccess-aula.txt de la guía H1
+  IESTP_HTACCESS_PUBLIC  plantilla htaccess-dominio-principal.txt de la guía H1
 """
 import http.client
 import json
@@ -28,6 +29,25 @@ CARPETA_CRED = Path(os.environ.get('IESTP_CREDENCIALES', Path.home() / 'Credenci
 PARTES = Path(os.environ.get('IESTP_PARTES', Path.home() / 'Documents' / 'Plataforma IESTP' / '05 Paquete Moodle' / 'partes'))
 HTACCESS = Path(os.environ.get('IESTP_HTACCESS', Path.home() / 'orca' / 'projects' / 'plataforma-educativa'
                                / 'manuales' / 'generadores' / 'htaccess-aula.txt'))
+HTACCESS_PUBLIC = Path(os.environ.get('IESTP_HTACCESS_PUBLIC', HTACCESS.parent / 'htaccess-dominio-principal.txt'))
+MARCA_PUBLIC = '# Moodle IESTP: protección dentro de la raíz del subdominio.'
+
+
+def htaccess_public(actual, plantilla):
+    """Contenido del .htaccess de <base>/moodle/public con el bloque de protección de la guía H1.
+    En la mayoría de servidores el .htaccess de la carpeta base no se aplica a las peticiones por el
+    subdominio (sin HSTS y con lib/upgrade.txt en 200), por eso el bloque va también dentro de la raíz.
+    Devuelve None si ya tiene el bloque (no duplica). Conserva lo que hubiera y agrega al final."""
+    actual = (actual or '').replace('\r', '')
+    if 'Moodle IESTP' in actual:
+        return None
+    lineas = plantilla.replace('\r', '').split('\n')
+    if lineas and lineas[0].startswith('#'):
+        lineas[0] = MARCA_PUBLIC
+    else:
+        lineas.insert(0, MARCA_PUBLIC)
+    bloque = '\n'.join(lineas)
+    return actual.rstrip('\n') + ('\n\n' if actual.strip() else '') + bloque
 PHP84 = '/opt/cpanel/ea-php84/root/usr/bin/php'
 
 _SECRETO = re.compile(r'((?:pass(?:word)?|clave|token|adminpass|dbpass)\s*[=:]\s*)\S+', re.I)
@@ -150,6 +170,20 @@ class Cpanel:
                 self.borrar(log)
             self.borrar(candado)
         return sanitizar(texto)
+
+
+def respuesta_http(url, verificar=True):
+    """(código, cabeceras en minúsculas, bytes del cuerpo). Código 'error: …' si no conecta."""
+    import ssl
+    ctx = ssl.create_default_context() if verificar else ssl._create_unverified_context()
+    try:
+        req = urllib.request.Request(url, headers={'User-Agent': 'revision-plataforma'})
+        with urllib.request.urlopen(req, timeout=60, context=ctx) as r:
+            return r.status, {k.lower(): v for k, v in r.headers.items()}, len(r.read())
+    except urllib.error.HTTPError as e:
+        return e.code, {k.lower(): v for k, v in e.headers.items()}, 0
+    except Exception as e:  # noqa: BLE001
+        return 'error: ' + str(e)[:60], {}, 0
 
 
 def estado_http(url, verificar=True):
