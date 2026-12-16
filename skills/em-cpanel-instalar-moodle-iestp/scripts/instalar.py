@@ -197,7 +197,10 @@ if P(5, 'ajustes de config.php, permisos y solo lectura'):
     t = c.leer(MOODLE, 'config.php')
     t2 = t.replace("'dbcollation' => 'utf8mb4_uca1400_ai_ci'", "'dbcollation' => 'utf8mb4_unicode_ci'")
     extra = ''.join(x for x, k in (("$CFG->preventexecpath = true;\n", 'preventexecpath'),
-                                   ("$CFG->routerconfigured = true;\n", 'routerconfigured')) if k not in t2)
+                                   ("$CFG->routerconfigured = true;\n", 'routerconfigured'),
+                                   # En servidores compartidos, /tmp/requestdir lo crea la primera cuenta y las
+                                   # demás no pueden escribir: el cron falla con invaliddatarootpermissions.
+                                   ("$CFG->localrequestdir = $CFG->dataroot . '/localrequest';\n", 'localrequestdir')) if k not in t2)
     if extra:
         t2 = t2.replace("require_once(__DIR__ . '/lib/setup.php');", extra + "\nrequire_once(__DIR__ . '/lib/setup.php');")
     if t2 != t:
