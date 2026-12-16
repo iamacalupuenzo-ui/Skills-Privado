@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>De una capacidad a un resultado</title>
+  <style>
+    :root {
+      --paper: #f1f5f0;
+      --surface: #fcfdf9;
+      --ink: #182a23;
+      --muted: #46594f;
+      --line: #d4dacf;
+      --forest: #152b24;
+      --forest-raised: #1c362e;
+      --forest-line: #718e7f;
+      --pale: #d4e3da;
+      --focus: #975516;
+      --radius: 14px;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.55;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    [hidden] { display: none !important; }
+    a { color: inherit; text-underline-offset: .24em; }
+    button { font: inherit; cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+
+    .page {
+      width: min(1112px, calc(100% - 64px));
+      margin-inline: auto;
+      padding-block: 50px 72px;
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(230px, .8fr);
+      gap: clamp(28px, 7vw, 96px);
+      align-items: end;
+      padding-block-end: 34px;
+    }
+
+    .opening-question {
+      margin: 0 0 13px;
+      color: #754816;
+      font-size: .94rem;
+      font-weight: 650;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+
+    h1 {
+      max-width: 12ch;
+      font: 400 clamp(3rem, 6.3vw, 6.1rem)/.99 Georgia, serif;
+      letter-spacing: -.039em;
+      text-wrap: balance;
+    }
+
+    h2, h3 { line-height: 1.2; text-wrap: balance; }
+    .summary { border-inline-start: 2px solid #b67a39; padding-inline-start: 17px; }
+    .summary h2 { font-size: .91rem; margin-block-end: 6px; }
+    .summary p { color: var(--muted); max-width: 35ch; }
+
+    .workbench {
+      display: grid;
+      grid-template-columns: minmax(0, 1.37fr) minmax(0, 1fr);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .map {
+      --focus: #f9d6a6;
+      padding: clamp(21px, 3.2vw, 40px);
+      color: #fffdf4;
+      background-color: var(--forest);
+      background-image: radial-gradient(#385247 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+
+    .map h2 { font-size: clamp(1.3rem, 2.2vw, 1.8rem); font-weight: 650; }
+    .map-intro { color: var(--pale); margin-block-start: 7px; font-size: .93rem; }
+    .graph { margin-block-start: 23px; }
+    .top-node { width: min(280px, 84%); margin-inline: auto; }
+
+    .node {
+      display: block;
+      min-height: 68px;
+      padding: 11px 13px;
+      border: 1px solid var(--forest-line);
+      border-radius: 8px;
+      color: #fffdf4;
+      background: var(--forest-raised);
+      text-decoration: none;
+      transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+    }
+
+    .node:hover { background: #29493e; }
+    .node[aria-current="true"] { background: #ffdcaa; border-color: #ffdcaa; color: #242811; }
+    .node[data-entering] { animation: node-select 210ms ease-out; }
+    @keyframes node-select { from { transform: translateY(3px); } to { transform: translateY(0); } }
+
+    .node-term { display: block; font-size: .8rem; font-weight: 700; }
+    .node-example { display: block; margin-top: 3px; line-height: 1.3; font-size: clamp(.88rem, 1.4vw, 1rem); }
+    .branch { position: relative; height: 26px; }
+    .branch::before, .branch::after { content: ''; position: absolute; }
+    .branch::before { height: 50%; inset-inline-start: 50%; border-inline-start: 1px solid var(--forest-line); }
+    .branch::after {
+      inset: 50% 23% 0;
+      border: 1px solid var(--forest-line);
+      border-bottom: 0;
+      border-radius: 5px 5px 0 0;
+    }
+
+    .work-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; }
+    .connector { display: grid; align-content: center; justify-items: center; gap: 2px; padding-inline: 7px; color: var(--pale); font-size: .73rem; }
+    .connector-line { width: 24px; height: 6px; position: relative; }
+    .connector-line::before, .connector-line::after { content: ''; position: absolute; }
+    .connector-line::before { width: 100%; top: 2px; border-top: 1px solid currentColor; }
+    .connector-line::after { width: 5px; height: 5px; inset-inline-end: 0; top: 0; border: solid currentColor; border-width: 1px 1px 0 0; transform: rotate(45deg); }
+
+    .script-branch { position: relative; padding-block-start: 25px; }
+    .script-branch::before { content: ''; position: absolute; inset-block-start: 0; inset-inline-start: 23%; height: 25px; border-inline-start: 1px solid var(--forest-line); }
+    .script-branch-label { position: absolute; inset-block-start: 4px; inset-inline-start: calc(23% + 8px); color: var(--pale); font-size: .73rem; }
+    .script-branch .node { width: min(280px, 70%); }
+
+    .automation { margin-block-start: 22px; padding-block-start: 17px; border-top: 1px solid var(--forest-line); }
+    .automation h3 { margin-block-end: 10px; font-size: .9rem; color: var(--pale); font-weight: 600; }
+    .automation-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .automation-note { margin-top: 10px; font-size: .82rem; color: var(--pale); }
+
+    .reader { padding: clamp(21px, 3.3vw, 42px); display: flex; flex-direction: column; }
+    .reader-tools { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+    .step-label { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+    .button { min-height: 44px; padding: 7px 13px; border-radius: 7px; border: 1px solid #9caa9f; color: var(--ink); background: var(--surface); font-weight: 600; font-size: .88rem; }
+    .button:hover { background: #edf1e8; }
+    .button:disabled { color: #637268; background: #f1f1e9; border-color: var(--line); cursor: default; }
+    .button.primary { color: #fffdf4; background: var(--forest); border-color: var(--forest); }
+    .button.primary:hover { background: #29493e; }
+    .explanation { padding-block: 18px 16px; scroll-margin-block-start: 12px; }
+    .explanation + .explanation { border-top: 1px solid var(--line); }
+    .explanation h3 { font: 400 clamp(2.15rem, 4vw, 3.25rem)/1.05 Georgia, serif; letter-spacing: -.045em; margin-bottom: 10px; }
+    .definition { font-weight: 600; font-size: 1.03rem; line-height: 1.45; }
+    .story { margin-top: 11px; color: var(--muted); text-wrap: pretty; }
+    .story code { overflow-wrap: anywhere; }
+    .reference { margin-top: 10px; font-size: .85rem; }
+    .reader-actions { margin-top: auto; padding-top: 13px; display: flex; gap: 8px; flex-wrap: wrap; border-top: 1px solid var(--line); }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+    .catalogue, .quiz { margin-block-start: 34px; }
+    .catalogue h2, .quiz h2 { margin-bottom: 8px; font: 400 1.8rem/1.15 Georgia, serif; letter-spacing: -.03em; }
+    .catalogue-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 12px; }
+    .catalogue-card { border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
+    .catalogue-card summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 13px 15px; cursor: pointer; list-style: none; }
+    .catalogue-card summary::-webkit-details-marker { display: none; }
+    .catalogue-card summary::after { content: ''; align-self: center; width: 7px; height: 7px; border: solid var(--ink); border-width: 0 1px 1px 0; transform: rotate(45deg); }
+    .catalogue-card[open] summary::after { transform: rotate(225deg); }
+    .catalogue-card summary strong { grid-column: 1; grid-row: 1; }
+    .catalogue-card summary span { grid-column: 1 / -1; grid-row: 2; color: var(--muted); font-size: .91rem; }
+    .catalogue-example { padding: 12px 15px 15px; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
+    .catalogue-example p + p { margin-block-start: 9px; }
+    .catalogue-example code { overflow-wrap: anywhere; }
+    .catalogue-note { margin-top: 13px; color: var(--muted); font-size: .91rem; }
+    .quiz { max-width: 760px; }
+    .quiz fieldset { margin: 0; padding: 0; border: 0; }
+    .quiz legend { padding: 0; }
+    .choices { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
+    .choice { display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 6px 11px; border: 1px solid #9caa9f; border-radius: 7px; background: var(--surface); cursor: pointer; }
+    .choice:has(input:checked) { border-color: #46735d; background: #e3eee3; }
+    .choice input { margin: 0; accent-color: #22513b; }
+    .feedback { color: var(--muted); font-size: .95rem; }
+    .feedback:not(:empty) { margin-top: 10px; }
+
+    @media (max-width: 900px) {
+      .intro { gap: 32px; }
+      .workbench { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); }
+    }
+
+    @media (max-width: 720px) {
+      .page { width: calc(100% - 32px); padding-block: 31px 45px; }
+      .intro { grid-template-columns: 1fr; gap: 19px; padding-bottom: 24px; }
+      .workbench { grid-template-columns: 1fr; }
+      .reader { border-top: 1px solid var(--line); }
+      .catalogue-grid { grid-template-columns: 1fr; }
+      .catalogue, .quiz { margin-top: 27px; }
+    }
+
+    @media (max-width: 365px) {
+      .map, .reader { padding: 16px; }
+      .connector { padding-inline: 4px; }
+      .connector-line { width: 18px; }
+      .node { padding-inline: 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="intro">
+      <div>
+        <p class="opening-question">Antes de leer, ¿qué buscarías para producir un video y cómo repetirías sus comprobaciones?</p>
+        <h1>De una capacidad a un resultado</h1>
+      </div>
+      <section class="summary" aria-labelledby="resumen">
+        <h2 id="resumen">En 30 segundos</h2>
+        <p>La capacidad agrupa. El skill guía.<br>Herramientas y scripts ejecutan pasos.<br>El hook reacciona. El job hace un trabajo.</p>
+      </section>
+    </header>
+
+    <section class="workbench" aria-label="Diagrama interactivo y recorrido">
+      <div class="map">
+        <h2>Así se arma un video</h2>
+        <p class="map-intro">Elige un concepto para ver qué papel cumple.</p>
+        <div class="graph" aria-label="Producción de video agrupa un skill y sus herramientas. El skill usa herramientas y ejecuta scripts.">
+          <div class="top-node">
+            <a class="node" href="#detalle-capacidad" data-topic="capacidad">
+              <span class="node-term">Capacidad</span>
+              <span class="node-example">Producción de video</span>
+            </a>
+          </div>
+          <div class="branch" aria-hidden="true"></div>
+          <div class="work-row">
+            <a class="node" href="#detalle-skill" data-topic="skill">
+              <span class="node-term">Skill</span>
+              <span class="node-example">Video de antes y después</span>
+            </a>
+            <div class="connector" aria-hidden="true">usa<span class="connector-line"></span></div>
+            <a class="node" href="#detalle-herramienta" data-topic="herramienta">
+              <span class="node-term">Herramientas</span>
+              <span class="node-example">HyperFrames y FFmpeg</span>
+            </a>
+          </div>
+          <div class="script-branch">
+            <span class="script-branch-label" aria-hidden="true">ejecuta</span>
+            <a class="node" href="#detalle-script" data-topic="script">
+              <span class="node-term">Script</span>
+              <span class="node-example">Validar la composición</span>
+            </a>
+          </div>
+        </div>
+        <section class="automation" aria-labelledby="automation-title">
+          <h3 id="automation-title">Dos piezas de una automatización</h3>
+          <div class="automation-row">
+            <a class="node" href="#detalle-hook" data-topic="hook">
+              <span class="node-term">Hook</span>
+              <span class="node-example">Ocurre un evento</span>
+            </a>
+            <a class="node" href="#detalle-job" data-topic="job">
+              <span class="node-term">Job</span>
+              <span class="node-example">Se ejecuta un trabajo</span>
+            </a>
+          </div>
+          <p class="automation-note"><a href="https://app.notion.com/p/4261a7d0638881818983e83180bb8c5b">Automatizaciones</a> reúne rutinas programadas, hooks globales y scripts operativos.</p>
+        </section>
+      </div>
+
+      <div class="reader" aria-label="Explicación de cada concepto">
+        <div class="reader-tools" id="reader-tools" hidden>
+          <span class="step-label" id="step-label"></span>
+          <button class="button" id="listen" type="button" aria-pressed="false" hidden>Escuchar</button>
+        </div>
+        <p class="visually-hidden" id="announcement" aria-live="polite" aria-atomic="true"></p>
+
+        <article class="explanation" id="detalle-capacidad" data-detail="capacidad">
+          <h3>Capacidad</h3>
+          <p class="definition">Es algo que puedes hacer. En el catálogo, sirve para reunir los recursos que ayudan a lograrlo.</p>
+          <p class="story">Imagina que terminas de mejorar la web de un cliente y quieres mostrar el cambio. Empiezas por <strong>Producción de video</strong>. Ahí encuentras herramientas para capturar y renderizar, y un skill que te guía en el caso de antes y después. También puedes encontrar alternativas para otros tipos de video.</p>
+          <p class="reference"><a href="https://app.notion.com/p/4351a7d063888112a791eec3294dba26">Producción de video en Notion</a></p>
+        </article>
+
+        <article class="explanation" id="detalle-skill" data-detail="skill">
+          <h3>Skill</h3>
+          <p class="definition">Es un procedimiento reutilizable que le indica al agente qué pasos seguir y qué revisar antes de entregar.</p>
+          <p class="story">Cuando pides «haz el video del antes y después», el skill le indica al agente cómo capturar la web publicada y la versión nueva, componer la comparación y entregar el MP4. También le indica <strong>cuándo ejecutar el script</strong> que valida la composición.</p>
+          <p class="reference"><a href="https://app.notion.com/p/4341a7d06388816fb52bdcdfd099cd52">Skill de video de antes y después</a></p>
+        </article>
+
+        <article class="explanation" id="detalle-herramienta" data-detail="herramienta">
+          <h3>Herramienta</h3>
+          <p class="definition">Es un programa, aplicación o servicio que permite realizar una acción concreta.</p>
+          <p class="story">En el mismo encargo, <strong>FFmpeg</strong> ayuda a capturar y procesar las tomas. <strong>HyperFrames</strong> compone y renderiza el video. El agente puede usar estas herramientas directamente o un script puede llamarlas para repetir la misma operación.</p>
+          <p class="reference"><a href="https://app.notion.com/p/4341a7d063888166803bd671f9a1fa20">FFmpeg</a> y <a href="https://app.notion.com/p/4341a7d0638881caa6a0cdb2c3f6f03f">HyperFrames</a> en Notion</p>
+        </article>
+
+        <article class="explanation" id="detalle-script" data-detail="script">
+          <h3>Script</h3>
+          <p class="definition">Es un programa que ejecuta una tarea concreta. Deja por escrito los pasos repetitivos para poder correrlos otra vez.</p>
+          <p class="story">Cada vez que ajustas el video, <code>validar_composicion.py</code> revisa el archivo de composición con las mismas reglas. Por ejemplo, comprueba que existan los recursos y que los títulos respeten sus tamaños. Así el agente recibe una lista de errores sin repetir la revisión a mano.</p>
+          <p class="story"><code>unir_tramos.mjs</code> es otro ejemplo. Está escrito en JavaScript, se ejecuta con <strong>Node.js</strong> y llama a FFmpeg para unir capturas en una imagen. Python y JavaScript son lenguajes. TypeScript añade un sistema de tipos a JavaScript.</p>
+          <p class="reference"><a href="https://app.notion.com/p/4341a7d06388816fb52bdcdfd099cd52">Validación y scripts del skill de video</a></p>
+        </article>
+
+        <article class="explanation" id="detalle-hook" data-detail="hook">
+          <h3>Hook</h3>
+          <p class="definition">Es una acción configurada para ejecutarse cuando el sistema detecta un evento.</p>
+          <p class="story">Al terminar una sesión de Claude Code, el hook de Orca recibe ese evento y comunica el nuevo estado del agente. Un hook también puede lanzar un script cuando ocurre un evento, por ejemplo, para comprobar un archivo antes de usarlo.</p>
+          <p class="reference"><a href="https://app.notion.com/p/4261a7d06388814c9779cfb6e0b72d8d">Hook de Orca</a></p>
+        </article>
+
+        <article class="explanation" id="detalle-job" data-detail="job">
+          <h3>Job</h3>
+          <p class="definition">Es una unidad de trabajo que un sistema ejecuta. Puede arrancar a una hora programada, por un evento o a demanda.</p>
+          <p class="story">En tu catálogo, la revisión diaria de tareas se programa de lunes a viernes a las 8 a. m. de Lima. A esa hora lee las tareas y genera la revisión del día. Un job de este tipo puede llamar a un script para repetir un paso, como preparar la lista de tareas.</p>
+          <p class="reference"><a href="https://app.notion.com/p/4261a7d0638881ddb8c7e154e02b7c90">Revisión diaria de tareas</a></p>
+        </article>
+
+        <nav class="reader-actions" id="reader-actions" aria-label="Recorrer conceptos" hidden>
+          <button class="button" id="previous" type="button">Anterior</button>
+          <button class="button primary" id="next" type="button">Siguiente</button>
+        </nav>
+      </div>
+    </section>
+
+    <section class="catalogue" aria-labelledby="catalogue-title">
+      <h2 id="catalogue-title">Lo que también registra tu catálogo</h2>
+      <div class="catalogue-grid">
+        <details class="catalogue-card">
+          <summary><strong>Controles</strong><span>Verifican una entrega o ponen una condición para avanzar.</span></summary>
+          <div class="catalogue-example">
+            <p>En el video, <code>validar_composicion.py</code> aplica un control al montaje que estás preparando. Si faltan recursos o los títulos superan el tamaño definido, el agente debe corregirlos antes de renderizar.</p>
+            <p>Notion registra scripts validadores, hooks, compuertas entre etapas, reglas bloqueantes y aprobaciones humanas.</p>
+            <p><a href="https://app.notion.com/p/4261a7d0638881f09bd3d6607faafab9">Base de Controles</a></p>
+          </div>
+        </details>
+        <details class="catalogue-card">
+          <summary><strong>Evals</strong><span>Ponen a prueba el comportamiento del skill con pedidos de ejemplo.</span></summary>
+          <div class="catalogue-example">
+            <p>Uno de los casos de prueba del skill de video espera que el agente valide la composición y revise sus cuadros antes de renderizar. Así compruebas que el agente siga el procedimiento en un pedido de prueba.</p>
+            <p><a href="https://app.notion.com/p/4261a7d0638881bebc45da50c5f6f6aa">Base de Evals</a> · <a href="https://app.notion.com/p/4341a7d06388816fb52bdcdfd099cd52">Skill de video y sus casos</a></p>
+          </div>
+        </details>
+        <details class="catalogue-card">
+          <summary><strong>Investigaciones</strong><span>Guardan la evidencia que orienta qué adoptar o probar.</span></summary>
+          <div class="catalogue-example">
+            <p>Tu investigación sobre la CLI de instalación reúne pruebas de cómo instalar los mismos skills en Claude Code y Codex. Esa evidencia sirve para decidir si el procedimiento se puede repetir en otras computadoras.</p>
+            <p><a href="https://app.notion.com/p/3d91a7d06388812eba24d2d1e4cc4e40">Investigación sobre la CLI</a> · <a href="https://app.notion.com/p/f481a7d063888272bc7f01197d112886">Base de Investigaciones</a></p>
+          </div>
+        </details>
+      </div>
+      <p class="catalogue-note">Los repositorios guardan el código y su historial. Las guías, plantillas y ejemplos acompañan a las fichas. <a href="https://app.notion.com/p/4351a7d0638881ed9cc8c522e2fa79d3">Mapa de recursos y repositorios</a></p>
+    </section>
+
+    <section class="quiz" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">Comprueba lo que entendiste</h2>
+      <form id="quiz-form" hidden>
+        <fieldset aria-describedby="feedback">
+          <legend>Si quieres probar con un pedido de ejemplo que el skill recuerde validar el video antes de renderizar, ¿qué usarías?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="answer" value="control"> Un control de la entrega</label>
+            <label class="choice"><input type="radio" name="answer" value="eval"> Un eval del skill</label>
+            <label class="choice"><input type="radio" name="answer" value="investigacion"> Una investigación</label>
+          </div>
+        </fieldset>
+        <p id="feedback" class="feedback" role="status"></p>
+      </form>
+      <noscript><p>Si quieres probar con un pedido de ejemplo que el skill recuerde validar el video antes de renderizar, ¿qué usarías?</p></noscript>
+    </section>
+  </main>
+
+  <script>
+    const topics = [...document.querySelectorAll('[data-topic]')];
+    const explanations = [...document.querySelectorAll('[data-detail]')];
+    const announcement = document.getElementById('announcement');
+    const stepLabel = document.getElementById('step-label');
+    const previous = document.getElementById('previous');
+    const next = document.getElementById('next');
+    const listen = document.getElementById('listen');
+    const quiz = document.getElementById('quiz-form');
+    const speech = 'speechSynthesis' in window ? window.speechSynthesis : null;
+    let activeIndex = 0;
+    let narration = null;
+
+    function stopNarration() {
+      if (!narration) return;
+      narration = null;
+      speech.cancel();
+      listen.textContent = 'Escuchar';
+      listen.setAttribute('aria-pressed', 'false');
+    }
+
+    function selectConcept(index, inform = true) {
+      stopNarration();
+      activeIndex = (index + topics.length) % topics.length;
+      const selected = topics[activeIndex];
+      const topic = selected.dataset.topic;
+
+      for (const link of topics) {
+        link.removeAttribute('data-entering');
+        if (link === selected) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      }
+
+      for (const explanation of explanations) explanation.hidden = explanation.dataset.detail !== topic;
+      const heading = document.querySelector(`#detalle-${topic} h3`).textContent;
+      stepLabel.textContent = `Concepto ${activeIndex + 1} de ${topics.length}`;
+      previous.disabled = activeIndex === 0;
+      next.textContent = activeIndex === topics.length - 1 ? 'Volver al inicio' : 'Siguiente';
+
+      if (inform) {
+        selected.setAttribute('data-entering', '');
+        announcement.textContent = `${heading}. ${document.querySelector(`#detalle-${topic} .definition`).textContent}`;
+      }
+    }
+
+    for (const [index, link] of topics.entries()) {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const compact = window.matchMedia('(max-width: 720px)').matches;
+        const moveFocus = compact || event.detail === 0;
+        selectConcept(index, !moveFocus);
+
+        if (moveFocus) {
+          const active = document.getElementById(`detalle-${link.dataset.topic}`);
+          active.tabIndex = -1;
+          active.focus({ preventScroll: true });
+          active.scrollIntoView({ block: compact ? 'start' : 'nearest' });
+        }
+      });
+    }
+
+    previous.addEventListener('click', () => selectConcept(activeIndex - 1));
+    next.addEventListener('click', () => selectConcept(activeIndex + 1));
+
+    if (speech && 'SpeechSynthesisUtterance' in window) {
+      listen.hidden = false;
+      listen.addEventListener('click', () => {
+        if (narration) {
+          stopNarration();
+          return;
+        }
+
+        const topic = topics[activeIndex].dataset.topic;
+        const article = document.getElementById(`detalle-${topic}`);
+        const spokenText = [...article.querySelectorAll('h3, .definition, .story')]
+          .map(element => element.textContent.trim()).join('. ').replaceAll('..', '.');
+        const message = new SpeechSynthesisUtterance(spokenText);
+        const voices = speech.getVoices();
+        const voice = voices.find(item => item.lang.toLowerCase() === 'es-pe')
+          ?? voices.find(item => item.lang.toLowerCase().startsWith('es'));
+
+        if (voice) message.voice = voice;
+        message.lang = voice?.lang ?? 'es-PE';
+        message.rate = 0.95;
+        message.onend = () => { if (narration === message) stopNarration(); };
+        message.onerror = () => {
+          if (narration !== message) return;
+          stopNarration();
+          announcement.textContent = 'El navegador no pudo reproducir la narración. Puedes leerla en pantalla.';
+        };
+        narration = message;
+        listen.textContent = 'Detener narración';
+        listen.setAttribute('aria-pressed', 'true');
+        speech.speak(message);
+      });
+    }
+
+    const feedback = {
+      control: 'El control revisa el video que estás preparando. Un eval prueba si el skill recuerda aplicar ese control cuando recibe el pedido.',
+      eval: 'Correcto. Un eval plantea el pedido de prueba y comprueba que el skill valide el video antes de renderizar.',
+      investigacion: 'La investigación aporta evidencia para tomar decisiones. Un eval comprueba cómo actúa el skill ante ese pedido de prueba.'
+    };
+
+    quiz.addEventListener('change', event => {
+      if (event.target.name === 'answer') document.getElementById('feedback').textContent = feedback[event.target.value];
+    });
+
+    document.getElementById('reader-tools').hidden = false;
+    document.getElementById('reader-actions').hidden = false;
+    quiz.hidden = false;
+    const linkedTopic = topics.findIndex(link => link.hash === window.location.hash);
+    selectConcept(linkedTopic === -1 ? 0 : linkedTopic, false);
+  </script>
+</body>
+</html>
