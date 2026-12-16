@@ -59,6 +59,8 @@ Para lo que necesita la consola (`php -m`, `install.php`, `chmod -R`, `cfg.php`)
 - MariaDB 11.4+ crea la base con `utf8mb4_uca1400_ai_ci`; se cambia a `utf8mb4_unicode_ci`
   antes de instalar y en `config.php`.
 - La consola de Windows usa cp1252: `comun.py` fuerza UTF-8 en la salida.
+- El `.htaccess` de la carpeta base no se aplica por el subdominio en la mayoría de servidores
+  (sí en Arpynet): el bloque de protección va también en `<base>/moodle/public/.htaccess`.
 - WHM (puerto 2087) casi nunca está disponible con el token de cuenta; no es necesario.
 
 ## 5. Lo que no se hace

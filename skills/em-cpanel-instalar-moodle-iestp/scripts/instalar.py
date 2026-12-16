@@ -9,8 +9,8 @@ Uso:
   instalar.py <instituto> <fq> <base> "<Nombre del instituto>" [--desde N] [--solo-revisar]
     fq    subdominio completo, p. ej. aula.iestpjctello.edu.pe
     base  carpeta del subdominio relativa al home: «aula» o «public_html/aula.dominio.edu.pe»
-Pasos: 1 datos y BD · 2 paquete · 3 raíz, PHP, límites y .htaccess · 4 install.php ·
-       5 config.php y permisos · 6 tema, bloqueo y cron · 7 SSL y comprobaciones
+Pasos: 1 datos y BD · 2 paquete · 3 raíz, PHP, límites y .htaccess (base y moodle/public) · 4 install.php ·
+       5 config.php y permisos · 6 tema, bloqueo y cron · 7 SSL y pruebas de seguridad
 """
 import argparse
 import datetime
@@ -26,7 +26,7 @@ import uuid
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from comun import HTACCESS, PARTES, PHP84, Cpanel, anexar_env, estado_http  # noqa: E402
+from comun import HTACCESS, HTACCESS_PUBLIC, PARTES, PHP84, Cpanel, anexar_env, htaccess_public, respuesta_http  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument('instituto'); ap.add_argument('fq'); ap.add_argument('base'); ap.add_argument('nombre')
@@ -153,6 +153,15 @@ if P(3, 'raíz del subdominio, PHP 8.4, límites y protección de la carpeta'):
     if FQ not in hta:
         raise SystemExit('la plantilla htaccess-aula.txt no tiene el dominio de referencia aula.iestplurin.edu.pe')
     r = c.guardar(f'{HOME}/{BASE}', '.htaccess', hta); log('  .htaccess de la carpeta base:', r['status'] == 1)
+    # El de la carpeta base no siempre se aplica por el subdominio (6 de 7 servidores el 15/12/2026):
+    # el bloque de protección va también dentro de la raíz, sin duplicar ni borrar lo que haya.
+    pub = f'{HOME}/{BASE}/moodle/public'
+    actual = c.leer(pub, '.htaccess') if '.htaccess' in c.listar(pub) else ''
+    nuevo = htaccess_public(actual, HTACCESS_PUBLIC.read_text(encoding='utf-8'))
+    if nuevo is None:
+        log('  .htaccess de la raíz del subdominio: ya tenía el bloque')
+    else:
+        r = c.guardar(pub, '.htaccess', nuevo); log('  .htaccess de la raíz del subdominio:', r['status'] == 1)
 
 # 4. Instalar por línea de comandos (cron de una sola vez)
 if P(4, 'instalar Moodle (unos 5 a 10 minutos)'):
@@ -220,11 +229,27 @@ if P(7, 'certificado SSL y comprobaciones'):
         c.uapi('SSL/start_autossl_check'); log('  AutoSSL solicitado')
     except Exception as e:  # noqa: BLE001
         log('  AutoSSL no disponible:', str(e)[:80])
-    log('  login con certificado válido (200):', estado_http(f'https://{FQ}/login/index.php'))
-    log('  login sin validar certificado (200):', estado_http(f'https://{FQ}/login/index.php', False))
-    log('  composer.json (404):', estado_http(f'https://{FQ}/composer.json', False))
-    log('  config.php (200 vacío o 403):', estado_http(f'https://{FQ}/config.php', False))
+    def prueba(nombre, ok, detalle):
+        log(f"  {'ok   ' if ok else 'FALLA'} {nombre}: {detalle}")
+        return ok
+    res = []
+    cod, cab, _ = respuesta_http(f'https://{FQ}/login/index.php')
+    res.append(prueba('login con certificado válido (200)', cod == 200, cod))
+    if cod != 200:
+        cod, cab, _ = respuesta_http(f'https://{FQ}/login/index.php', False)
+        log('  login sin validar certificado:', cod, '(si es 200, falta AutoSSL o DNS)')
+    res.append(prueba('cabecera Strict-Transport-Security en login', 'strict-transport-security' in cab,
+                      'presente' if 'strict-transport-security' in cab else 'ausente: revisa el .htaccess de moodle/public'))
+    cod, _, _ = respuesta_http(f'https://{FQ}/lib/upgrade.txt', False)
+    res.append(prueba('/lib/upgrade.txt (404)', cod == 404, cod))
+    cod, _, _ = respuesta_http(f'https://{FQ}/composer.json', False)
+    res.append(prueba('/composer.json (404)', cod == 404, cod))
+    cod, _, n = respuesta_http(f'https://{FQ}/config.php', False)
+    res.append(prueba('/config.php (200 con 0 bytes)', cod == 200 and n == 0, f'{cod}, {n} bytes'))
+    cod, _, _ = respuesta_http(f'https://{ROOT}/', False)
+    res.append(prueba('web principal del instituto (200)', cod == 200, cod))
     if BASE.startswith('public_html/'):
-        log('  código desde la web principal (403):',
-            estado_http(f'https://{ROOT}/{BASE.split("/", 1)[1]}/moodle/composer.json', False))
+        cod, _, _ = respuesta_http(f'https://{ROOT}/{BASE.split("/", 1)[1]}/moodle/composer.json', False)
+        res.append(prueba('código de Moodle desde la web principal (403)', cod == 403, cod))
+    log(f'  pruebas de seguridad: {sum(res)} de {len(res)} bien')
 log('FIN')

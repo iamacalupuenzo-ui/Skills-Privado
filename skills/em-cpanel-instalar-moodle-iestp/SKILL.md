@@ -9,7 +9,7 @@ description: >
   "crea el subdominio aula", "instala Moodle en <instituto>" o "actualiza el estado de los
   institutos". No diseña el tema ni los manuales (eso es del repo plataforma-educativa).
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # cPanel: instalar Moodle en los IESTP
@@ -21,7 +21,7 @@ la página de estado y el panel lateral.
 ## Verificación de arranque
 
 1. El `.env` del instituto existe y tiene sus campos: `py -3 scripts/campos.py <instituto>`.
-2. Para instalar: paquete en `IESTP_PARTES` y plantilla en `IESTP_HTACCESS` (rutas en `scripts/comun.py`).
+2. Para instalar: paquete en `IESTP_PARTES` y plantillas `IESTP_HTACCESS` e `IESTP_HTACCESS_PUBLIC` (rutas en `scripts/comun.py`).
 3. Para seguimiento: el Excel en `01 Status` y el clon del repo `estado-plataforma-iestp`.
 4. Si falta algo, detener solo esa operación y decir qué falta y su ruta.
 
