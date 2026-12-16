@@ -1,0 +1,74 @@
+# Protocolo INSTALAR
+
+Instala Moodle 5.3 con el paquete del proyecto en el subdominio del instituto. Requiere la
+autorización de Enzo para instalar en ese instituto (la del 15/12/2026 cubre a los que estaban
+listos ese día; un instituto nuevo necesita la suya).
+
+## Índice
+
+1. Condiciones para empezar
+2. Preparar
+3. Instalar
+4. Si algo falla
+5. Pruebas después de instalar
+6. Salida
+
+## 1. Condiciones para empezar
+
+- Veredicto **LISTO** con prueba de extensiones (si no, primero EVALUAR).
+- Subdominio creado y con DNS que resuelve a la IP del hosting. Sin DNS no hay SSL: se puede
+  instalar, pero no se da por terminado.
+- Paquete en `IESTP_PARTES` (`moodle-parte-01..06.zip`, unos 168 MB; commit del tema anotado en
+  el repo plataforma-educativa) y plantilla `htaccess-aula.txt` de la guía H1.
+- El correo de avisos, REGISTRA y el responsable no bloquean: se configuran después.
+
+## 2. Preparar
+
+1. Si no existe el subdominio: `py -3 scripts/crear_subdominio.py <inst> <dominio> [aula]`.
+   Anotar la raíz que devolvió: si el servidor la forzó a `public_html/…`, esa es la `<base>`.
+2. `py -3 scripts/instalar.py <inst> <fq> <base> "<Nombre>" --solo-revisar` muestra home, raíz
+   actual y objetivo, prefijo de la base y PHP. No escribe nada.
+   - Si la raíz actual tiene contenido del instituto, detenerse y consultar a Enzo.
+
+## 3. Instalar
+
+```bash
+py -3 scripts/instalar.py <inst> <fq> <base> "<Nombre>" > <scratchpad>/inst-<inst>.log 2>&1
+```
+
+Correrlo en segundo plano; tarda de 10 a 20 minutos (la subida depende del hosting). Se pueden
+correr varios institutos en paralelo porque cada uno usa su propio cPanel. Conviene probar
+primero uno solo cuando cambia el paquete o el script.
+
+| Paso | Qué hace |
+|---|---|
+| 1 | Carpeta `<sub>-moodledata` (0750) y base `<prefijo>aula`; la clave va al `.env` |
+| 2 | Sube las 6 partes, verifica tamaños, extrae, borra los zip y comprueba archivos clave |
+| 3 | Raíz `<base>/moodle/public`, ea-php84, límites de PHP y `.htaccess` de la carpeta base |
+| 4 | Colación utf8mb4_unicode_ci e `install.php` por cron; clave del admin al `.env` |
+| 5 | `config.php` (colación, `preventexecpath`, `routerconfigured`), permisos y 0440 |
+| 6 | Tema iestp, color #0f6cbf, bloqueo tras 5 intentos, sin autorregistro y cron de Moodle |
+| 7 | AutoSSL y comprobaciones HTTP |
+
+## 4. Si algo falla
+
+- Leer el log; retomar con `--desde <paso>`. Cada paso revisa lo hecho antes de repetirlo.
+- Paso 2 con reintentos de subida: el hosting limita el tamaño o el tiempo; volver a correr.
+- Paso 4 sin `FIN 0`: leer `instalar.log` en la carpeta de datos con
+  `Fileman/get_file_content` (ya sanitizado). Si la base quedó a medias, no borrarla sin consultar.
+- «la base ya existe y no está en el .env»: alguien la creó; no se toca, consultar a Enzo.
+- Después de un corte, confirmar que no quedó ninguna línea temporal en el cron.
+
+## 5. Pruebas después de instalar
+
+- Login con certificado válido: 200. Si falla solo con validación, esperar AutoSSL o revisar DNS.
+- `composer.json`: 404. `config.php`: 200 vacío o 403.
+- Si la base está bajo `public_html/`, el código desde la web principal: 403.
+- Entrar como admin una vez y revisar Notificaciones del sitio (sin cambiar nada más).
+- Probar el inicio de sesión fallido 5 veces con un usuario de prueba solo si Enzo lo pide.
+
+## 6. Salida
+
+Estado «Instalada (en pruebas)» en SEGUIMIENTO. Al instituto se le dice que se están
+ejecutando pruebas, no que ya está instalada. La clave del admin queda en el `.env`; no se
+muestra.
