@@ -93,3 +93,11 @@ También se aceptan las variables `CODEX_SKILLS_DIR` y `CLAUDE_SKILLS_DIR`.
 
 No se debe editar directamente una copia instalada como versión definitiva. El cambio se
 hace en este repositorio, se revisa y luego se instala desde aquí.
+
+## Skills de terceros que no se copian al catálogo
+
+Algunos skills se instalan desde su propio origen y no se copian aquí, para no mantenerlos a mano:
+
+- **HyperFrames** (`hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`,
+  `reverse-any-video`, `style-sampling`): `npx hyperframes skills update` desde la carpeta de usuario.
+  Los necesita `em-video-producto` para el motion de web y de móvil.

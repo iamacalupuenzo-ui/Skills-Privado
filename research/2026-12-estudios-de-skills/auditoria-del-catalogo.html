@@ -1,0 +1,1078 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auditoría del catálogo de skills</title>
+<style>
+:root {
+  color: #1b2b24; background: #f7f6ef; font: 16px/1.5 'Segoe UI', system-ui, sans-serif;
+  --dark: #152b24; --muted: #46594f; --line: #d3d9cf; --paper: #fffef8;
+}
+* { box-sizing: border-box; }
+[hidden] { display:none !important; }
+body { margin:0; }
+main { width:min(1120px, 100% - 56px); margin:auto; padding-block:37px 60px; }
+h1,h2,p { margin:0; }
+h1,h2 { font-family:Georgia,serif; font-weight:400; line-height:1.09; letter-spacing:-.035em; }
+h1 { font-size:clamp(2.6rem,6vw,4.8rem); max-width:18ch; margin-block:8px 12px; }
+h2 { font-size:clamp(1.65rem,3vw,2.2rem); margin-block-end:9px; }
+a { color:#1d5d46; text-underline-offset:.22em; overflow-wrap:anywhere; }
+:focus-visible { outline:3px solid #95511f; outline-offset:3px; }
+.eyebrow { color:#744518; font-size:.92rem; font-weight:650; }
+.lead { color:var(--muted); max-width:75ch; }
+.snapshot { color:var(--muted); margin-top:8px; font-size:.9rem; }
+.metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-block:23px; }
+.metric { display:grid; gap:3px; padding:12px 15px; border-radius:8px; background:var(--dark); color:#fffdf4; }
+.metric strong { font:400 2rem/1.05 Georgia,serif; }
+.metric span { font-size:.9rem; }
+section { margin-block-start:24px; }
+.priority { padding:12px 15px; border-left:3px solid #a16a2e; background:#f0ece0; max-width:91ch; }
+.priority + .priority { margin-top:7px; }
+.filters { display:flex; align-items:end; flex-wrap:wrap; gap:10px; margin-block:10px; }
+.filters label { display:grid; gap:4px; font-size:.88rem; }
+input, select { color:inherit; background:var(--paper); border:1px solid #879a8d; padding:6px 8px; border-radius:6px; min-height:40px; font:inherit; }
+#visible-count { margin-block:7px; font-size:.88rem; color:var(--muted); }
+table { width:100%; table-layout:fixed; border-spacing:0; background:var(--paper); border:1px solid var(--line); border-radius:8px; }
+thead th { background:#eaf0e6; }
+th,td { padding:10px 12px; text-align:left; vertical-align:top; overflow-wrap:anywhere; }
+thead th:first-child { width:30%; }
+thead th:nth-child(2) { width:18%; }
+.usage-value { font-size:1.25rem; font-variant-numeric:tabular-nums; }
+.usage-missing { font-size:.86rem; color:var(--muted); }
+.result { margin-block-end:6px; }
+tbody th,tbody td { border-top:1px solid var(--line); }
+tbody th { font-weight:400; }
+tbody tr:target { background:#f7e8cf; }
+.skill-name { font-weight:700; }
+.secondary,.links { display:block; color:var(--muted); font-size:.82rem; margin-top:3px; }
+.badge { display:inline-block; font-size:.8rem; font-weight:650; padding:2px 7px; border-radius:4px; }
+.pass { background:#deeee0; color:#194e31; }
+.warnings { background:#f3e6c7; color:#654513; }
+.fix { background:#f4dfd8; color:#772c20; }
+.external,.retired,.unknown { background:#edf0eb; color:#394f44; }
+.catalogue { color:#734817; margin-top:5px; font-size:.9rem; }
+details { margin-top:5px; color:var(--muted); }
+summary { cursor:pointer; font-size:.87rem; font-weight:600; }
+details p { margin-top:7px; }
+details ul { margin-top:4px; padding-left:20px; }
+details li + li { margin-top:4px; }
+.method { color:var(--muted); max-width:91ch; }
+.method li + li { margin-top:6px; }
+.quiz { border-top:1px solid var(--line); padding-top:14px; }
+@media(max-width:720px) {
+ main { width:calc(100% - 28px); padding-top:23px; }
+ table,tbody,tr,td,tbody th { display:block; }
+ thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+ tbody tr { padding:7px 0; border-top:1px solid var(--line); }
+ tbody tr:first-child { border-top:0; }
+ tbody td,tbody th { border-top:0; padding:4px 10px; }
+ td.usage { display:flex; align-items:baseline; flex-wrap:wrap; gap:5px; }
+ td.usage::before { content:"Uso en sesiones"; font-size:.82rem; color:var(--muted); }
+ .usage-value { font-size:1.05rem; }
+ .metric { padding:9px; }
+ .metric span { font-size:.78rem; }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="eyebrow">Antes de leer, ¿qué skills pasan el molde y cuáles tienen pendientes de validación o registro?</p>
+<h1>Auditoría del catálogo de skills</h1>
+<h2>En 30 segundos</h2>
+<p class="lead">De 47 fichas, 13 pasan el molde aplicado y 24 requieren ajustes. Los tres skills de UX consultados pasan el nivel entregable y sus pruebas locales.</p>
+<p class="snapshot"><a href="https://app.notion.com/p/baa1a7d0638883f3b83d81e8697cc2b7">Base Skills en Notion</a> · 13 de diciembre de 2026 · Constructor 2.2.0 · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7">Skills-Privado en el commit 2c2fa64</a></p>
+</header>
+<div class="metrics" aria-label="Resultados de las fichas de Notion">
+  <div class="metric"><strong>13</strong><span>Pasan el molde. 1 con avisos.</span></div>
+  <div class="metric"><strong>24</strong><span>Requieren ajustes. 19 por evals, entre otros motivos.</span></div>
+  <div class="metric"><strong>10</strong><span>9 externos y 1 retirado.</span></div>
+</div>
+<section aria-labelledby="focus">
+  <h2 id="focus">Los tres skills que revisaste</h2>
+  <p class="priority"><strong>Requisitos, pantallas y especificación</strong> pasan con cero errores y cero avisos en nivel entregable. Pasaron 53 pruebas locales de sus validadores entre los tres.</p>
+  <p class="priority">Las tres fichas tienen casos de eval en sus archivos y falta enlazarlos a la base <strong>Evals</strong>. Pantallas menciona <code>adsa-cli</code> en el arranque y aún falta su relación en <strong>Herramientas externas</strong>.</p>
+</section>
+<section aria-labelledby="table-title">
+  <h2 id="table-title">Tabla de resultados</h2>
+  <p class="lead">El uso cuenta las sesiones de Claude y Codex de esta laptop en las que se invocó o leyó el skill. El corte registrado en Notion es del 28 de noviembre de 2026.</p>
+  <div class="filters" id="filters" hidden>
+    <label>Buscar un skill<input type="search" id="search" placeholder="Nombre del skill"></label>
+    <label>Resultado<select id="status"><option value="">Todos los resultados</option><option value="pass">Cumple</option>
+<option value="warnings">Cumple con avisos</option>
+<option value="fix">Requiere ajustes</option>
+<option value="external">Externo</option>
+<option value="retired">Retirado</option></select></label>
+    <label>Presencia en Notion<select id="scope"><option value="">Cualquier origen</option><option value="notion">Con ficha en Notion</option><option value="repo">Solo en el repositorio</option></select></label>
+    <label>Orden<select id="order"><option value="original">Orden de auditoría</option><option value="most">Mayor uso primero</option><option value="least">Menor uso primero</option></select></label>
+  </div>
+  <p id="visible-count" role="status">50 skills en la tabla.</p>
+  <table aria-labelledby="table-title">
+    <thead><tr><th scope="col">Skill y fuente</th><th scope="col">Uso (sesiones)</th><th scope="col">Resultado y pendientes</th></tr></thead>
+    <tbody>
+      <tr data-status="pass" data-scope="notion" data-key="em-ux-requisitos" data-sessions="2">
+        <th scope="row">
+          <span class="skill-name">em-ux-requisitos</span>
+          <span class="secondary">Activo · Skills-Privado · main · v3.0.0</span>
+          <span class="links"><a href="https://app.notion.com/p/3f81a7d063888113b4f7fa3dffac5240">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/em-ux-requisitos">Fuente</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">2</strong><span class="secondary">Casi sin uso</span></td>
+        <td>
+          <div class="result">
+          <span class="badge pass">Cumple</span>
+          <span class="secondary">Entregable · 0 errores · 0 avisos</span>
+          <span class="secondary">7 evals · 4 de freno</span>
+          </div>
+          <p>Sin errores ni avisos en el nivel aplicado.</p>
+          
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>12 pruebas locales de los validadores pasaron. G1 y validador de UXR documentados en SKILL.md:45.</li><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li></ul><p><strong>Registro y distribución</strong></p><ul><li>Hay casos en el archivo del skill y falta su relación con la base Evals en Notion.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="pass" data-scope="notion" data-key="em-ux-pantallas" data-sessions="3">
+        <th scope="row">
+          <span class="skill-name">em-ux-pantallas</span>
+          <span class="secondary">Activo · Skills-Privado · main · v3.0.0</span>
+          <span class="links"><a href="https://app.notion.com/p/3f81a7d06388817da093db0266a9e464">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/em-ux-pantallas">Fuente</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">3</strong><span class="secondary">Poco uso</span></td>
+        <td>
+          <div class="result">
+          <span class="badge pass">Cumple</span>
+          <span class="secondary">Entregable · 0 errores · 0 avisos</span>
+          <span class="secondary">7 evals · 4 de freno</span>
+          </div>
+          <p>Sin errores ni avisos en el nivel aplicado.</p>
+          <p class="catalogue">El arranque indica usar adsa-cli (SKILL.md:21). La ficha no tiene una relación en Herramientas externas.</p>
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>21 pruebas locales de los validadores pasaron. G3 y validador de SCR documentados en SKILL.md:47.</li><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li></ul><p><strong>Registro y distribución</strong></p><ul><li>Hay casos en el archivo del skill y falta su relación con la base Evals en Notion.</li><li>El arranque indica usar adsa-cli (SKILL.md:21). La ficha no tiene una relación en Herramientas externas.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="pass" data-scope="notion" data-key="em-ux-especificacion" data-sessions="3">
+        <th scope="row">
+          <span class="skill-name">em-ux-especificacion</span>
+          <span class="secondary">Activo · Skills-Privado · main · v3.0.0</span>
+          <span class="links"><a href="https://app.notion.com/p/4261a7d0638881f0bc50d074705441e6">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/em-ux-especificacion">Fuente</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">3</strong><span class="secondary">Poco uso</span></td>
+        <td>
+          <div class="result">
+          <span class="badge pass">Cumple</span>
+          <span class="secondary">Entregable · 0 errores · 0 avisos</span>
+          <span class="secondary">8 evals · 4 de freno</span>
+          </div>
+          <p>Sin errores ni avisos en el nivel aplicado.</p>
+          
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>20 pruebas locales de los validadores pasaron. Armado, validación de UXS y verificación del paquete documentados en SKILL.md:43.</li><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li></ul><p><strong>Registro y distribución</strong></p><ul><li>Hay casos en el archivo del skill y falta su relación con la base Evals en Notion.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="fix" data-scope="notion" data-key="angular-product-builder" data-sessions="19">
+        <th scope="row">
+          <span class="skill-name">angular-product-builder</span>
+          <span class="secondary">Activo · Skills-Privado · main · v2.11.2</span>
+          <span class="links"><a href="https://app.notion.com/p/3e51a7d06388812496aecac827edba22">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/angular-product-builder">Fuente</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">19</strong><span class="secondary">Frecuente</span></td>
+        <td>
+          <div class="result">
+          <span class="badge fix">Requiere ajustes</span>
+          <span class="secondary">Entregable · 13 errores · 1 avisos</span>
+          <span class="secondary">6 evals · 3 de freno</span>
+          </div>
+          <p>Descripción por corregir. Referencias extensas sin el índice que reconoce el validador. Referencias en subcarpetas. Faltan estas piezas. plantilla, ejemplo resuelto, pruebas.</p>
+          
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li></ul><p><strong>Registro y distribución</strong></p><ul><li>El archivo y Notion difieren en estas casillas. Pruebas. El medidor detecta presencia de piezas.</li></ul><p><strong>Hallazgos del validador</strong></p><ul><li><strong>Error</strong> en <code>SKILL.md:3</code>. la descripción tiene 1314 caracteres (máximo 1024). recórtala y mueve el detalle al cuerpo.</li><li><strong>Aviso</strong> en <code>SKILL.md</code>. el cuerpo tiene 471 líneas (objetivo 80). evalúa mover detalle condicional a references/.</li><li><strong>Error</strong> en <code>references/angular-moderno.md:1</code>. tiene 106 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/arquitectura-proyecto.md:1</code>. tiene 233 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/capas-y-trabajo-existente.md:1</code>. tiene 141 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/design-system-contract.md:1</code>. tiene 109 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/design-systems/comsatel-ds.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/design-systems/comsatel-ds.md:1</code>. tiene 304 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/elegir-en-el-ds.md:1</code>. tiene 107 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/mapa-del-piloto-y-reglas-ui.md:1</code>. tiene 108 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/verification.md:1</code>. tiene 106 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>templates/</code>. falta o está vacía. agrega la plantilla del entregable.</li><li><strong>Error</strong> en <code>examples/</code>. falta o está vacía. agrega un ejemplo resuelto.</li><li><strong>Error</strong> en <code>tests/</code>. falta o está vacía. agrega las pruebas de los scripts.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="fix" data-scope="notion" data-key="comsatel-design-system" data-sessions="19">
+        <th scope="row">
+          <span class="skill-name">comsatel-design-system</span>
+          <span class="secondary">Activo · Skills-Privado · main · v2.11.0</span>
+          <span class="links"><a href="https://app.notion.com/p/3d61a7d0638881b1b054fd84f97e1034">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/comsatel-design-system">Fuente</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">19</strong><span class="secondary">Frecuente</span></td>
+        <td>
+          <div class="result">
+          <span class="badge fix">Requiere ajustes</span>
+          <span class="secondary">Entregable · 18 errores · 0 avisos</span>
+          <span class="secondary">Sin casos en el archivo</span>
+          </div>
+          <p>Descripción por corregir. Evals ausentes o por completar. Cuerpo sobre el límite del molde. Lectura obligatoria al inicio. Referencias extensas sin el índice que reconoce el validador. Faltan estas piezas. plantilla, ejemplo resuelto, pruebas, validador.</p>
+          
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li></ul><p><strong>Hallazgos del validador</strong></p><ul><li><strong>Error</strong> en <code>SKILL.md:3</code>. la descripción tiene 2106 caracteres (máximo 1024). recórtala y mueve el detalle al cuerpo.</li><li><strong>Error</strong> en <code>SKILL.md</code>. el cuerpo tiene 822 líneas (límite 500). mueve protocolos y detalle a references/.</li><li><strong>Error</strong> en <code>SKILL.md:122</code>. ordena leer todas las referencias al iniciar. indica qué referencia se lee en cada paso.</li><li><strong>Error</strong> en <code>SKILL.md:145</code>. ordena leer todas las referencias al iniciar. indica qué referencia se lee en cada paso.</li><li><strong>Error</strong> en <code>references/accessibility-patterns.md:1</code>. tiene 339 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/audit-checklist.md:1</code>. tiene 480 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/component-inventory.md:1</code>. tiene 1692 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/entry-points.md:1</code>. tiene 112 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/environment-issues.md:1</code>. tiene 206 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/page-pattern.md:1</code>. tiene 302 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/storybook-pattern.md:1</code>. tiene 127 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/token-architecture.md:1</code>. tiene 179 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/verification-gates.md:1</code>. tiene 119 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>evals/evals.json</code>. no existe. escribe al menos 5 casos con templates/evals.plantilla.json.</li><li><strong>Error</strong> en <code>templates/</code>. falta o está vacía. agrega la plantilla del entregable.</li><li><strong>Error</strong> en <code>examples/</code>. falta o está vacía. agrega un ejemplo resuelto.</li><li><strong>Error</strong> en <code>tests/</code>. falta o está vacía. agrega las pruebas de los scripts.</li><li><strong>Error</strong> en <code>scripts/</code>. no hay validador por consola. agrega un script que compruebe el entregable.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="fix" data-scope="notion" data-key="design-qa" data-sessions="7">
+        <th scope="row">
+          <span class="skill-name">design-qa</span>
+          <span class="secondary">En revisión · Skills-Privado · main · v3.1.0</span>
+          <span class="links"><a href="https://app.notion.com/p/3f81a7d063888115972afcbb1b413c25">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/design-qa">Fuente</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">7</strong><span class="secondary">Poco uso</span></td>
+        <td>
+          <div class="result">
+          <span class="badge fix">Requiere ajustes</span>
+          <span class="secondary">Entregable · 13 errores · 1 avisos</span>
+          <span class="secondary">Sin casos en el archivo</span>
+          </div>
+          <p>Evals ausentes o por completar. Lectura obligatoria al inicio. Referencias extensas sin el índice que reconoce el validador. Faltan estas piezas. plantilla, ejemplo resuelto, pruebas.</p>
+          
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li></ul><p><strong>Registro y distribución</strong></p><ul><li>El archivo y Notion difieren en estas casillas. Validador. El medidor detecta presencia de piezas.</li></ul><p><strong>Hallazgos del validador</strong></p><ul><li><strong>Aviso</strong> en <code>SKILL.md</code>. el cuerpo tiene 187 líneas (objetivo 80). evalúa mover detalle condicional a references/.</li><li><strong>Error</strong> en <code>SKILL.md:25</code>. ordena leer todas las referencias al iniciar. indica qué referencia se lee en cada paso.</li><li><strong>Error</strong> en <code>references/anti-hallucination.md:1</code>. tiene 132 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/clarity-check.md:1</code>. tiene 106 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/component-audit-checklist.md:1</code>. tiene 200 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/components.md:1</code>. tiene 226 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/design-system-maturity.md:1</code>. tiene 109 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/documentation-build.md:1</code>. tiene 461 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/figma-execution.md:1</code>. tiene 169 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/figma-gotchas.md:1</code>. tiene 171 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>evals/evals.json</code>. no existe. escribe al menos 5 casos con templates/evals.plantilla.json.</li><li><strong>Error</strong> en <code>templates/</code>. falta o está vacía. agrega la plantilla del entregable.</li><li><strong>Error</strong> en <code>examples/</code>. falta o está vacía. agrega un ejemplo resuelto.</li><li><strong>Error</strong> en <code>tests/</code>. falta o está vacía. agrega las pruebas de los scripts.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="fix" data-scope="notion" data-key="diseno-movil-comsatel" data-sessions="0">
+        <th scope="row">
+          <span class="skill-name">diseno-movil-comsatel</span>
+          <span class="secondary">Activo · Skills-Privado · main · v1.0.0</span>
+          <span class="links"><a href="https://app.notion.com/p/4261a7d06388813aa561f986c1d51615">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/diseno-movil-comsatel">Fuente</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">0</strong><span class="secondary">Sin sesiones registradas</span></td>
+        <td>
+          <div class="result">
+          <span class="badge fix">Requiere ajustes</span>
+          <span class="secondary">Entregable · 5 errores · 1 avisos</span>
+          <span class="secondary">Sin casos en el archivo</span>
+          </div>
+          <p>Evals ausentes o por completar. Referencias extensas sin el índice que reconoce el validador. Faltan estas piezas. plantilla, ejemplo resuelto, pruebas.</p>
+          
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li></ul><p><strong>Hallazgos del validador</strong></p><ul><li><strong>Aviso</strong> en <code>SKILL.md</code>. el cuerpo tiene 126 líneas (objetivo 80). evalúa mover detalle condicional a references/.</li><li><strong>Error</strong> en <code>references/medidas-y-reglas.md:1</code>. tiene 102 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>evals/evals.json</code>. no existe. escribe al menos 5 casos con templates/evals.plantilla.json.</li><li><strong>Error</strong> en <code>templates/</code>. falta o está vacía. agrega la plantilla del entregable.</li><li><strong>Error</strong> en <code>examples/</code>. falta o está vacía. agrega un ejemplo resuelto.</li><li><strong>Error</strong> en <code>tests/</code>. falta o está vacía. agrega las pruebas de los scripts.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="fix" data-scope="notion" data-key="documentacion-handoff" data-sessions="10">
+        <th scope="row">
+          <span class="skill-name">documentacion-handoff</span>
+          <span class="secondary">En revisión · Skills-Privado · main · v3.2.0</span>
+          <span class="links"><a href="https://app.notion.com/p/3d61a7d06388815899e9e2eb8e529603">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/documentacion-handoff">Fuente</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">10</strong><span class="secondary">Frecuente</span></td>
+        <td>
+          <div class="result">
+          <span class="badge fix">Requiere ajustes</span>
+          <span class="secondary">Entregable · 13 errores · 1 avisos</span>
+          <span class="secondary">Sin casos en el archivo</span>
+          </div>
+          <p>Evals ausentes o por completar. Lectura obligatoria al inicio. Referencias extensas sin el índice que reconoce el validador. Faltan estas piezas. plantilla, ejemplo resuelto, pruebas, validador.</p>
+          
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li></ul><p><strong>Hallazgos del validador</strong></p><ul><li><strong>Aviso</strong> en <code>SKILL.md</code>. el cuerpo tiene 207 líneas (objetivo 80). evalúa mover detalle condicional a references/.</li><li><strong>Error</strong> en <code>SKILL.md:25</code>. ordena leer todas las referencias al iniciar. indica qué referencia se lee en cada paso.</li><li><strong>Error</strong> en <code>references/anti-hallucination.md:1</code>. tiene 132 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/component-audit-checklist.md:1</code>. tiene 200 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/components.md:1</code>. tiene 226 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/design-system-maturity.md:1</code>. tiene 109 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/documentation-build.md:1</code>. tiene 466 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/figma-execution.md:1</code>. tiene 174 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/figma-gotchas.md:1</code>. tiene 171 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>evals/evals.json</code>. no existe. escribe al menos 5 casos con templates/evals.plantilla.json.</li><li><strong>Error</strong> en <code>templates/</code>. falta o está vacía. agrega la plantilla del entregable.</li><li><strong>Error</strong> en <code>examples/</code>. falta o está vacía. agrega un ejemplo resuelto.</li><li><strong>Error</strong> en <code>tests/</code>. falta o está vacía. agrega las pruebas de los scripts.</li><li><strong>Error</strong> en <code>scripts/</code>. no hay validador por consola. agrega un script que compruebe el entregable.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="fix" data-scope="notion" data-key="em-proyecto-jira" data-sessions="">
+        <th scope="row">
+          <span class="skill-name">em-proyecto-jira</span>
+          <span class="secondary">Activo · Skills-Privado · main · v1.3.0</span>
+          <span class="links"><a href="https://app.notion.com/p/4311a7d063888186b669f190b6731c17">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/em-proyecto-jira">Fuente</a></span>
+        </th>
+        <td class="usage"><span class="usage-missing">Sin medición</span></td>
+        <td>
+          <div class="result">
+          <span class="badge fix">Requiere ajustes</span>
+          <span class="secondary">Entregable · 3 errores · 0 avisos</span>
+          <span class="secondary">7 evals · 3 de freno</span>
+          </div>
+          <p>Faltan estas piezas. plantilla, ejemplo resuelto, pruebas.</p>
+          
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li></ul><p><strong>Registro y distribución</strong></p><ul><li>Hay casos en el archivo del skill y falta su relación con la base Evals en Notion.</li><li>El archivo y Notion difieren en estas casillas. Validador. El medidor detecta presencia de piezas.</li></ul><p><strong>Hallazgos del validador</strong></p><ul><li><strong>Error</strong> en <code>templates/</code>. falta o está vacía. agrega la plantilla del entregable.</li><li><strong>Error</strong> en <code>examples/</code>. falta o está vacía. agrega un ejemplo resuelto.</li><li><strong>Error</strong> en <code>tests/</code>. falta o está vacía. agrega las pruebas de los scripts.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="fix" data-scope="notion" data-key="epica-a-plan-desarrollo" data-sessions="4">
+        <th scope="row">
+          <span class="skill-name">epica-a-plan-desarrollo</span>
+          <span class="secondary">Activo · Skills-Privado · main · v1.8.0</span>
+          <span class="links"><a href="https://app.notion.com/p/3de1a7d0638881ad9b9aef696221743d">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/epica-a-plan-desarrollo">Fuente</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">4</strong><span class="secondary">Poco uso</span></td>
+        <td>
+          <div class="result">
+          <span class="badge fix">Requiere ajustes</span>
+          <span class="secondary">Entregable · 7 errores · 1 avisos</span>
+          <span class="secondary">Sin casos en el archivo</span>
+          </div>
+          <p>Descripción por corregir. Evals ausentes o por completar. Referencias extensas sin el índice que reconoce el validador. Faltan estas piezas. plantilla, ejemplo resuelto, pruebas.</p>
+          
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li></ul><p><strong>Registro y distribución</strong></p><ul><li>El archivo y Notion difieren en estas casillas. Validador. El medidor detecta presencia de piezas.</li></ul><p><strong>Hallazgos del validador</strong></p><ul><li><strong>Error</strong> en <code>SKILL.md:3</code>. la descripción tiene 1060 caracteres (máximo 1024). recórtala y mueve el detalle al cuerpo.</li><li><strong>Aviso</strong> en <code>SKILL.md</code>. el cuerpo tiene 177 líneas (objetivo 80). evalúa mover detalle condicional a references/.</li><li><strong>Error</strong> en <code>references/plantilla-plan-desarrollo.md:1</code>. tiene 128 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/trazabilidad-notion.md:1</code>. tiene 215 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>evals/evals.json</code>. no existe. escribe al menos 5 casos con templates/evals.plantilla.json.</li><li><strong>Error</strong> en <code>templates/</code>. falta o está vacía. agrega la plantilla del entregable.</li><li><strong>Error</strong> en <code>examples/</code>. falta o está vacía. agrega un ejemplo resuelto.</li><li><strong>Error</strong> en <code>tests/</code>. falta o está vacía. agrega las pruebas de los scripts.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="fix" data-scope="notion" data-key="figma-design-validator" data-sessions="1">
+        <th scope="row">
+          <span class="skill-name">figma-design-validator</span>
+          <span class="secondary">En revisión · Skills-Privado · main · v1.1.2</span>
+          <span class="links"><a href="https://app.notion.com/p/3fd1a7d06388817fa1e3e49d25de6396">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/figma-design-validator">Fuente</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">1</strong><span class="secondary">Casi sin uso</span></td>
+        <td>
+          <div class="result">
+          <span class="badge fix">Requiere ajustes</span>
+          <span class="secondary">Entregable · 3 errores · 1 avisos</span>
+          <span class="secondary">Sin casos en el archivo</span>
+          </div>
+          <p>Evals ausentes o por completar. Faltan estas piezas. pruebas, validador.</p>
+          
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li></ul><p><strong>Hallazgos del validador</strong></p><ul><li><strong>Aviso</strong> en <code>SKILL.md:23</code>. depende de `em-ux-entrega-a-desarrollo/references/prototipo-aprobado.md`, de otro skill. copia la guía dentro del skill o enlázala por URL para que se instale solo.</li><li><strong>Error</strong> en <code>evals/evals.json</code>. no existe. escribe al menos 5 casos con templates/evals.plantilla.json.</li><li><strong>Error</strong> en <code>tests/</code>. falta o está vacía. agrega las pruebas de los scripts.</li><li><strong>Error</strong> en <code>scripts/</code>. no hay validador por consola. agrega un script que compruebe el entregable.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="fix" data-scope="notion" data-key="flujo-app-movil" data-sessions="2">
+        <th scope="row">
+          <span class="skill-name">flujo-app-movil</span>
+          <span class="secondary">Activo · Skills-Privado · main · v1.0.0</span>
+          <span class="links"><a href="https://app.notion.com/p/4261a7d063888174b869fe108d8d3776">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/flujo-app-movil">Fuente</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">2</strong><span class="secondary">Casi sin uso</span></td>
+        <td>
+          <div class="result">
+          <span class="badge fix">Requiere ajustes</span>
+          <span class="secondary">Entregable · 5 errores · 0 avisos</span>
+          <span class="secondary">4 evals · 2 de freno</span>
+          </div>
+          <p>Evals ausentes o por completar. Faltan estas piezas. plantilla, ejemplo resuelto, pruebas, validador.</p>
+          <p class="catalogue">La carpeta existe en main y está fuera del manifiesto de instalación del catálogo.</p>
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li></ul><p><strong>Registro y distribución</strong></p><ul><li>La carpeta existe en main y está fuera del manifiesto de instalación del catálogo.</li></ul><p><strong>Hallazgos del validador</strong></p><ul><li><strong>Error</strong> en <code>evals/evals.json</code>. tiene 4 casos (mínimo 5). agrega casos de ruta y de freno.</li><li><strong>Error</strong> en <code>templates/</code>. falta o está vacía. agrega la plantilla del entregable.</li><li><strong>Error</strong> en <code>examples/</code>. falta o está vacía. agrega un ejemplo resuelto.</li><li><strong>Error</strong> en <code>tests/</code>. falta o está vacía. agrega las pruebas de los scripts.</li><li><strong>Error</strong> en <code>scripts/</code>. no hay validador por consola. agrega un script que compruebe el entregable.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="fix" data-scope="notion" data-key="flujo-ds" data-sessions="11">
+        <th scope="row">
+          <span class="skill-name">flujo-ds</span>
+          <span class="secondary">Activo · Skills-Privado · main · v1.4.1</span>
+          <span class="links"><a href="https://app.notion.com/p/3f81a7d06388811d8c16c467b40f4c92">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/flujo-ds">Fuente</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">11</strong><span class="secondary">Frecuente</span></td>
+        <td>
+          <div class="result">
+          <span class="badge fix">Requiere ajustes</span>
+          <span class="secondary">Entregable · 4 errores · 2 avisos</span>
+          <span class="secondary">12 evals · 8 de freno</span>
+          </div>
+          <p>Referencias extensas sin el índice que reconoce el validador. Faltan estas piezas. plantilla, ejemplo resuelto, pruebas.</p>
+          
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Registro y distribución</strong></p><ul><li>El archivo y Notion difieren en estas casillas. Pruebas. El medidor detecta presencia de piezas.</li><li>El SKILL.md instalado difiere de main en Codex y Claude Code.</li></ul><p><strong>Hallazgos del validador</strong></p><ul><li><strong>Aviso</strong> en <code>SKILL.md</code>. el cuerpo tiene 94 líneas (objetivo 80). evalúa mover detalle condicional a references/.</li><li><strong>Aviso</strong> en <code>SKILL.md:78</code>. depende de `flujo-producto/references/evidencia-de-avance.md`, de otro skill. copia la guía dentro del skill o enlázala por URL para que se instale solo.</li><li><strong>Error</strong> en <code>references/hooks-bloqueantes.md:1</code>. tiene 146 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>templates/</code>. falta o está vacía. agrega la plantilla del entregable.</li><li><strong>Error</strong> en <code>examples/</code>. falta o está vacía. agrega un ejemplo resuelto.</li><li><strong>Error</strong> en <code>tests/</code>. falta o está vacía. agrega las pruebas de los scripts.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="fix" data-scope="notion" data-key="flujo-ds-movil" data-sessions="1">
+        <th scope="row">
+          <span class="skill-name">flujo-ds-movil</span>
+          <span class="secondary">Activo · Skills-Privado · main · v1.0.0</span>
+          <span class="links"><a href="https://app.notion.com/p/4261a7d063888184b6cfead88e74f836">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/flujo-ds-movil">Fuente</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">1</strong><span class="secondary">Casi sin uso</span></td>
+        <td>
+          <div class="result">
+          <span class="badge fix">Requiere ajustes</span>
+          <span class="secondary">Entregable · 5 errores · 1 avisos</span>
+          <span class="secondary">4 evals · 3 de freno</span>
+          </div>
+          <p>Evals ausentes o por completar. Faltan estas piezas. plantilla, ejemplo resuelto, pruebas, validador.</p>
+          <p class="catalogue">La carpeta existe en main y está fuera del manifiesto de instalación del catálogo.</p>
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li></ul><p><strong>Registro y distribución</strong></p><ul><li>La carpeta existe en main y está fuera del manifiesto de instalación del catálogo.</li></ul><p><strong>Hallazgos del validador</strong></p><ul><li><strong>Aviso</strong> en <code>SKILL.md</code>. el cuerpo tiene 89 líneas (objetivo 80). evalúa mover detalle condicional a references/.</li><li><strong>Error</strong> en <code>evals/evals.json</code>. tiene 4 casos (mínimo 5). agrega casos de ruta y de freno.</li><li><strong>Error</strong> en <code>templates/</code>. falta o está vacía. agrega la plantilla del entregable.</li><li><strong>Error</strong> en <code>examples/</code>. falta o está vacía. agrega un ejemplo resuelto.</li><li><strong>Error</strong> en <code>tests/</code>. falta o está vacía. agrega las pruebas de los scripts.</li><li><strong>Error</strong> en <code>scripts/</code>. no hay validador por consola. agrega un script que compruebe el entregable.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="fix" data-scope="notion" data-key="flujo-producto" data-sessions="11">
+        <th scope="row">
+          <span class="skill-name">flujo-producto</span>
+          <span class="secondary">Activo · Skills-Privado · main · v1.6.1</span>
+          <span class="links"><a href="https://app.notion.com/p/3f81a7d0638881799d89d8cbe10275af">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/flujo-producto">Fuente</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">11</strong><span class="secondary">Frecuente</span></td>
+        <td>
+          <div class="result">
+          <span class="badge fix">Requiere ajustes</span>
+          <span class="secondary">Entregable · 4 errores · 2 avisos</span>
+          <span class="secondary">17 evals · 14 de freno</span>
+          </div>
+          <p>Referencias extensas sin el índice que reconoce el validador. Faltan estas piezas. plantilla, ejemplo resuelto, pruebas.</p>
+          
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li></ul><p><strong>Registro y distribución</strong></p><ul><li>El archivo y Notion difieren en estas casillas. Pruebas. El medidor detecta presencia de piezas.</li></ul><p><strong>Hallazgos del validador</strong></p><ul><li><strong>Aviso</strong> en <code>SKILL.md</code>. el cuerpo tiene 130 líneas (objetivo 80). evalúa mover detalle condicional a references/.</li><li><strong>Aviso</strong> en <code>SKILL.md:74</code>. depende de `em-orquestador-ux/references/mapa-de-decisiones-y-validacion.md`, de otro skill. copia la guía dentro del skill o enlázala por URL para que se instale solo.</li><li><strong>Error</strong> en <code>references/hooks-bloqueantes.md:1</code>. tiene 146 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>templates/</code>. falta o está vacía. agrega la plantilla del entregable.</li><li><strong>Error</strong> en <code>examples/</code>. falta o está vacía. agrega un ejemplo resuelto.</li><li><strong>Error</strong> en <code>tests/</code>. falta o está vacía. agrega las pruebas de los scripts.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="fix" data-scope="notion" data-key="gestion-proyectos" data-sessions="44">
+        <th scope="row">
+          <span class="skill-name">gestion-proyectos</span>
+          <span class="secondary">Activo · Skills-Privado · main · v1.10.0</span>
+          <span class="links"><a href="https://app.notion.com/p/3d61a7d06388812fab8aec6004662f7b">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/gestion-proyectos">Fuente</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">44</strong><span class="secondary">Frecuente</span></td>
+        <td>
+          <div class="result">
+          <span class="badge fix">Requiere ajustes</span>
+          <span class="secondary">Entregable · 7 errores · 1 avisos</span>
+          <span class="secondary">Sin casos en el archivo</span>
+          </div>
+          <p>Evals ausentes o por completar. Referencias extensas sin el índice que reconoce el validador. Faltan estas piezas. plantilla, ejemplo resuelto, pruebas, validador.</p>
+          
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>El SKILL.md coincide con la copia instalada de Codex.</li></ul><p><strong>Registro y distribución</strong></p><ul><li>El archivo y Notion difieren en estas casillas. Tiene evals. El medidor detecta presencia de piezas.</li><li>El SKILL.md instalado difiere de main en Claude Code.</li></ul><p><strong>Hallazgos del validador</strong></p><ul><li><strong>Aviso</strong> en <code>SKILL.md</code>. el cuerpo tiene 304 líneas (objetivo 80). evalúa mover detalle condicional a references/.</li><li><strong>Error</strong> en <code>references/dependencias-bloqueos.md:1</code>. tiene 137 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/modelo-notion.md:1</code>. tiene 166 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>evals/evals.json</code>. no existe. escribe al menos 5 casos con templates/evals.plantilla.json.</li><li><strong>Error</strong> en <code>templates/</code>. falta o está vacía. agrega la plantilla del entregable.</li><li><strong>Error</strong> en <code>examples/</code>. falta o está vacía. agrega un ejemplo resuelto.</li><li><strong>Error</strong> en <code>tests/</code>. falta o está vacía. agrega las pruebas de los scripts.</li><li><strong>Error</strong> en <code>scripts/</code>. no hay validador por consola. agrega un script que compruebe el entregable.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="fix" data-scope="notion" data-key="gestor-notion" data-sessions="19">
+        <th scope="row">
+          <span class="skill-name">gestor-notion</span>
+          <span class="secondary">Activo · Skills-Privado · main · v1.3.1</span>
+          <span class="links"><a href="https://app.notion.com/p/3d61a7d06388812098bfe4275b9d89dd">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/gestor-notion">Fuente</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">19</strong><span class="secondary">Frecuente</span></td>
+        <td>
+          <div class="result">
+          <span class="badge fix">Requiere ajustes</span>
+          <span class="secondary">Entregable · 9 errores · 1 avisos</span>
+          <span class="secondary">Sin casos en el archivo</span>
+          </div>
+          <p>Evals ausentes o por completar. Referencias extensas sin el índice que reconoce el validador. Faltan estas piezas. plantilla, ejemplo resuelto, pruebas, validador.</p>
+          
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li></ul><p><strong>Hallazgos del validador</strong></p><ul><li><strong>Aviso</strong> en <code>SKILL.md</code>. el cuerpo tiene 329 líneas (objetivo 80). evalúa mover detalle condicional a references/.</li><li><strong>Error</strong> en <code>references/process-modeling.md:1</code>. tiene 247 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/registration-flows.md:1</code>. tiene 451 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/template-authoring.md:1</code>. tiene 231 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/workspace-map.md:1</code>. tiene 468 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>evals/evals.json</code>. no existe. escribe al menos 5 casos con templates/evals.plantilla.json.</li><li><strong>Error</strong> en <code>templates/</code>. falta o está vacía. agrega la plantilla del entregable.</li><li><strong>Error</strong> en <code>examples/</code>. falta o está vacía. agrega un ejemplo resuelto.</li><li><strong>Error</strong> en <code>tests/</code>. falta o está vacía. agrega las pruebas de los scripts.</li><li><strong>Error</strong> en <code>scripts/</code>. no hay validador por consola. agrega un script que compruebe el entregable.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="fix" data-scope="notion" data-key="ilustraciones-ds" data-sessions="3">
+        <th scope="row">
+          <span class="skill-name">ilustraciones-ds</span>
+          <span class="secondary">Activo · Skills-Privado · main · v1.0.0</span>
+          <span class="links"><a href="https://app.notion.com/p/4261a7d063888110860ddbf9838fc96d">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/ilustraciones-ds">Fuente</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">3</strong><span class="secondary">Poco uso</span></td>
+        <td>
+          <div class="result">
+          <span class="badge fix">Requiere ajustes</span>
+          <span class="secondary">Entregable · 5 errores · 1 avisos</span>
+          <span class="secondary">Sin casos en el archivo</span>
+          </div>
+          <p>Evals ausentes o por completar. Faltan estas piezas. plantilla, ejemplo resuelto, pruebas, validador.</p>
+          <p class="catalogue">La carpeta existe en main y está fuera del manifiesto de instalación del catálogo.</p>
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li></ul><p><strong>Registro y distribución</strong></p><ul><li>La carpeta existe en main y está fuera del manifiesto de instalación del catálogo.</li></ul><p><strong>Hallazgos del validador</strong></p><ul><li><strong>Aviso</strong> en <code>SKILL.md</code>. el cuerpo tiene 105 líneas (objetivo 80). evalúa mover detalle condicional a references/.</li><li><strong>Error</strong> en <code>evals/evals.json</code>. no existe. escribe al menos 5 casos con templates/evals.plantilla.json.</li><li><strong>Error</strong> en <code>templates/</code>. falta o está vacía. agrega la plantilla del entregable.</li><li><strong>Error</strong> en <code>examples/</code>. falta o está vacía. agrega un ejemplo resuelto.</li><li><strong>Error</strong> en <code>tests/</code>. falta o está vacía. agrega las pruebas de los scripts.</li><li><strong>Error</strong> en <code>scripts/</code>. no hay validador por consola. agrega un script que compruebe el entregable.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="fix" data-scope="notion" data-key="investigador-de-producto" data-sessions="7">
+        <th scope="row">
+          <span class="skill-name">investigador-de-producto</span>
+          <span class="secondary">Activo · Skills-Privado · main · v2.3.2</span>
+          <span class="links"><a href="https://app.notion.com/p/3d91a7d0638881a59e3ecf987e21a953">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/investigador-de-producto">Fuente</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">7</strong><span class="secondary">Poco uso</span></td>
+        <td>
+          <div class="result">
+          <span class="badge fix">Requiere ajustes</span>
+          <span class="secondary">Entregable · 8 errores · 1 avisos</span>
+          <span class="secondary">Sin casos en el archivo</span>
+          </div>
+          <p>Evals ausentes o por completar. Referencias extensas sin el índice que reconoce el validador. Referencias en subcarpetas. Faltan estas piezas. plantilla, ejemplo resuelto, pruebas.</p>
+          
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li></ul><p><strong>Hallazgos del validador</strong></p><ul><li><strong>Aviso</strong> en <code>SKILL.md</code>. el cuerpo tiene 261 líneas (objetivo 80). evalúa mover detalle condicional a references/.</li><li><strong>Error</strong> en <code>references/casos/2026-09-adsa-agent-readiness.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/casos/2026-09-adsa-agent-readiness.md:1</code>. tiene 209 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/estructura-de-informe.md:1</code>. tiene 141 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/evaluacion-en-uso.md:1</code>. tiene 152 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>evals/evals.json</code>. no existe. escribe al menos 5 casos con templates/evals.plantilla.json.</li><li><strong>Error</strong> en <code>templates/</code>. falta o está vacía. agrega la plantilla del entregable.</li><li><strong>Error</strong> en <code>examples/</code>. falta o está vacía. agrega un ejemplo resuelto.</li><li><strong>Error</strong> en <code>tests/</code>. falta o está vacía. agrega las pruebas de los scripts.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="fix" data-scope="notion" data-key="orquestacion-multi-harness" data-sessions="2">
+        <th scope="row">
+          <span class="skill-name">orquestacion-multi-harness</span>
+          <span class="secondary">Activo · Skills-Privado · main · v1.0.0</span>
+          <span class="links"><a href="https://app.notion.com/p/4261a7d0638881aaa47edf05abb68834">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/orquestacion-multi-harness">Fuente</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">2</strong><span class="secondary">Casi sin uso</span></td>
+        <td>
+          <div class="result">
+          <span class="badge fix">Requiere ajustes</span>
+          <span class="secondary">Base · 1 errores · 1 avisos</span>
+          <span class="secondary">Sin casos en el archivo</span>
+          </div>
+          <p>Evals ausentes o por completar.</p>
+          
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li><li>Organiza la ejecución entre agentes y reporta el estado por fase.</li></ul><p><strong>Hallazgos del validador</strong></p><ul><li><strong>Aviso</strong> en <code>SKILL.md</code>. el cuerpo tiene 116 líneas (objetivo 80). evalúa mover detalle condicional a references/.</li><li><strong>Error</strong> en <code>evals/evals.json</code>. no existe. escribe al menos 5 casos con templates/evals.plantilla.json.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="fix" data-scope="notion" data-key="orquestador-desarrollo" data-sessions="6">
+        <th scope="row">
+          <span class="skill-name">orquestador-desarrollo</span>
+          <span class="secondary">Activo · Skills-Privado · main · v1.9.3</span>
+          <span class="links"><a href="https://app.notion.com/p/3f81a7d06388817fba5bcf2a81d7377b">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/orquestador-desarrollo">Fuente</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">6</strong><span class="secondary">Poco uso</span></td>
+        <td>
+          <div class="result">
+          <span class="badge fix">Requiere ajustes</span>
+          <span class="secondary">Base · 1 errores · 2 avisos</span>
+          <span class="secondary">10 evals · 6 de freno</span>
+          </div>
+          <p>Referencias extensas sin el índice que reconoce el validador.</p>
+          
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li><li>Coordina y deriva la construcción, el registro y el despliegue a otros skills.</li></ul><p><strong>Registro y distribución</strong></p><ul><li>El archivo y Notion difieren en estas casillas. Pruebas. El medidor detecta presencia de piezas.</li></ul><p><strong>Hallazgos del validador</strong></p><ul><li><strong>Aviso</strong> en <code>SKILL.md</code>. el cuerpo tiene 153 líneas (objetivo 80). evalúa mover detalle condicional a references/.</li><li><strong>Aviso</strong> en <code>SKILL.md:117</code>. depende de `em-orquestador-ux/references/mapa-de-decisiones-y-validacion.md`, de otro skill. copia la guía dentro del skill o enlázala por URL para que se instale solo.</li><li><strong>Error</strong> en <code>references/hooks-bloqueantes.md:1</code>. tiene 146 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="fix" data-scope="notion" data-key="orquestador-desarrollo-movil" data-sessions="0">
+        <th scope="row">
+          <span class="skill-name">orquestador-desarrollo-movil</span>
+          <span class="secondary">Activo · Skills-Privado · main · v1.0.0</span>
+          <span class="links"><a href="https://app.notion.com/p/4261a7d0638881f697a3d4d62db17b8b">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/orquestador-desarrollo-movil">Fuente</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">0</strong><span class="secondary">Sin sesiones registradas</span></td>
+        <td>
+          <div class="result">
+          <span class="badge fix">Requiere ajustes</span>
+          <span class="secondary">Base · 1 errores · 2 avisos</span>
+          <span class="secondary">4 evals · 3 de freno</span>
+          </div>
+          <p>Evals ausentes o por completar.</p>
+          <p class="catalogue">La carpeta existe en main y está fuera del manifiesto de instalación del catálogo.</p>
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li><li>Coordina la construcción y verificación móvil. El registro y la producción se delegan.</li></ul><p><strong>Registro y distribución</strong></p><ul><li>La carpeta existe en main y está fuera del manifiesto de instalación del catálogo.</li></ul><p><strong>Hallazgos del validador</strong></p><ul><li><strong>Aviso</strong> en <code>SKILL.md</code>. el cuerpo tiene 123 líneas (objetivo 80). evalúa mover detalle condicional a references/.</li><li><strong>Aviso</strong> en <code>SKILL.md:101</code>. depende de `em-orquestador-ux/references/mapa-de-decisiones-y-validacion.md`, de otro skill. copia la guía dentro del skill o enlázala por URL para que se instale solo.</li><li><strong>Error</strong> en <code>evals/evals.json</code>. tiene 4 casos (mínimo 5). agrega casos de ruta y de freno.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="fix" data-scope="notion" data-key="paridad-diseno-desarrollo" data-sessions="16">
+        <th scope="row">
+          <span class="skill-name">paridad-diseno-desarrollo</span>
+          <span class="secondary">Activo · Skills-Privado · main · v1.3.0</span>
+          <span class="links"><a href="https://app.notion.com/p/3d61a7d06388816d82f4d79a2f9ddd21">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/paridad-diseno-desarrollo">Fuente</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">16</strong><span class="secondary">Frecuente</span></td>
+        <td>
+          <div class="result">
+          <span class="badge fix">Requiere ajustes</span>
+          <span class="secondary">Entregable · 12 errores · 1 avisos</span>
+          <span class="secondary">Sin casos en el archivo</span>
+          </div>
+          <p>Evals ausentes o por completar. Cuerpo sobre el límite del molde. Referencias extensas sin el índice que reconoce el validador. Faltan estas piezas. plantilla.</p>
+          <p class="catalogue">Versión en Notion 1.2.0. Fuente revisada 1.3.0.</p>
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li></ul><p><strong>Registro y distribución</strong></p><ul><li>Versión en Notion 1.2.0. Fuente revisada 1.3.0.</li><li>El archivo y Notion difieren en estas casillas. Referencias por paso, Validador, Pruebas, Ejemplos. El medidor detecta presencia de piezas.</li></ul><p><strong>Hallazgos del validador</strong></p><ul><li><strong>Error</strong> en <code>SKILL.md</code>. el cuerpo tiene 704 líneas (límite 500). mueve protocolos y detalle a references/.</li><li><strong>Aviso</strong> en <code>SKILL.md:121</code>. depende de `documentacion-handoff/references/anti-hallucination.md`, de otro skill. copia la guía dentro del skill o enlázala por URL para que se instale solo.</li><li><strong>Error</strong> en <code>references/engine.md:1</code>. tiene 281 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/figma-build.md:1</code>. tiene 1003 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/handoff.md:1</code>. tiene 237 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/paridad-kb-codigo.md:1</code>. tiene 119 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/probe.md:1</code>. tiene 524 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/runbook.md:1</code>. tiene 326 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/setup.md:1</code>. tiene 145 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/verdicts.md:1</code>. tiene 424 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/versioning.md:1</code>. tiene 107 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>evals/evals.json</code>. no existe. escribe al menos 5 casos con templates/evals.plantilla.json.</li><li><strong>Error</strong> en <code>templates/</code>. falta o está vacía. agrega la plantilla del entregable.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="fix" data-scope="notion" data-key="product-orchestrator" data-sessions="1">
+        <th scope="row">
+          <span class="skill-name">product-orchestrator</span>
+          <span class="secondary">En revisión · Skills-Privado · main · v2.1.0</span>
+          <span class="links"><a href="https://app.notion.com/p/3de1a7d063888172a814fa339096225d">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/product-orchestrator">Fuente</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">1</strong><span class="secondary">Casi sin uso</span></td>
+        <td>
+          <div class="result">
+          <span class="badge fix">Requiere ajustes</span>
+          <span class="secondary">Entregable · 6 errores · 1 avisos</span>
+          <span class="secondary">Sin casos en el archivo</span>
+          </div>
+          <p>Evals ausentes o por completar. Referencias extensas sin el índice que reconoce el validador. Faltan estas piezas. plantilla, ejemplo resuelto, pruebas, validador.</p>
+          
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li></ul><p><strong>Hallazgos del validador</strong></p><ul><li><strong>Aviso</strong> en <code>SKILL.md</code>. el cuerpo tiene 268 líneas (objetivo 80). evalúa mover detalle condicional a references/.</li><li><strong>Error</strong> en <code>references/routing-map.md:1</code>. tiene 108 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>evals/evals.json</code>. no existe. escribe al menos 5 casos con templates/evals.plantilla.json.</li><li><strong>Error</strong> en <code>templates/</code>. falta o está vacía. agrega la plantilla del entregable.</li><li><strong>Error</strong> en <code>examples/</code>. falta o está vacía. agrega un ejemplo resuelto.</li><li><strong>Error</strong> en <code>tests/</code>. falta o está vacía. agrega las pruebas de los scripts.</li><li><strong>Error</strong> en <code>scripts/</code>. no hay validador por consola. agrega un script que compruebe el entregable.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="fix" data-scope="notion" data-key="traspaso-entre-computadoras" data-sessions="6">
+        <th scope="row">
+          <span class="skill-name">traspaso-entre-computadoras</span>
+          <span class="secondary">Activo · Skills-Privado · main · v1.1.0</span>
+          <span class="links"><a href="https://app.notion.com/p/4261a7d0638881959e79fdabd410947b">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/traspaso-entre-computadoras">Fuente</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">6</strong><span class="secondary">Poco uso</span></td>
+        <td>
+          <div class="result">
+          <span class="badge fix">Requiere ajustes</span>
+          <span class="secondary">Entregable · 5 errores · 0 avisos</span>
+          <span class="secondary">3 evals · 1 de freno</span>
+          </div>
+          <p>Evals ausentes o por completar. Faltan estas piezas. plantilla, ejemplo resuelto, pruebas, validador.</p>
+          
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li></ul><p><strong>Hallazgos del validador</strong></p><ul><li><strong>Error</strong> en <code>evals/evals.json</code>. tiene 3 casos (mínimo 5). agrega casos de ruta y de freno.</li><li><strong>Error</strong> en <code>templates/</code>. falta o está vacía. agrega la plantilla del entregable.</li><li><strong>Error</strong> en <code>examples/</code>. falta o está vacía. agrega un ejemplo resuelto.</li><li><strong>Error</strong> en <code>tests/</code>. falta o está vacía. agrega las pruebas de los scripts.</li><li><strong>Error</strong> en <code>scripts/</code>. no hay validador por consola. agrega un script que compruebe el entregable.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="fix" data-scope="notion" data-key="verificar-movil" data-sessions="0">
+        <th scope="row">
+          <span class="skill-name">verificar-movil</span>
+          <span class="secondary">Activo · Skills-Privado · main · v1.0.0</span>
+          <span class="links"><a href="https://app.notion.com/p/4261a7d06388815c844ae235f1a1a602">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/verificar-movil">Fuente</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">0</strong><span class="secondary">Sin sesiones registradas</span></td>
+        <td>
+          <div class="result">
+          <span class="badge fix">Requiere ajustes</span>
+          <span class="secondary">Entregable · 5 errores · 0 avisos</span>
+          <span class="secondary">3 evals · 2 de freno</span>
+          </div>
+          <p>Evals ausentes o por completar. Faltan estas piezas. plantilla, ejemplo resuelto, pruebas, validador.</p>
+          <p class="catalogue">La carpeta existe en main y está fuera del manifiesto de instalación del catálogo.</p>
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li></ul><p><strong>Registro y distribución</strong></p><ul><li>La carpeta existe en main y está fuera del manifiesto de instalación del catálogo.</li></ul><p><strong>Hallazgos del validador</strong></p><ul><li><strong>Error</strong> en <code>evals/evals.json</code>. tiene 3 casos (mínimo 5). agrega casos de ruta y de freno.</li><li><strong>Error</strong> en <code>templates/</code>. falta o está vacía. agrega la plantilla del entregable.</li><li><strong>Error</strong> en <code>examples/</code>. falta o está vacía. agrega un ejemplo resuelto.</li><li><strong>Error</strong> en <code>tests/</code>. falta o está vacía. agrega las pruebas de los scripts.</li><li><strong>Error</strong> en <code>scripts/</code>. no hay validador por consola. agrega un script que compruebe el entregable.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="fix" data-scope="notion" data-key="web-atomic-component-designer" data-sessions="0">
+        <th scope="row">
+          <span class="skill-name">web-atomic-component-designer</span>
+          <span class="secondary">Activo · Skills-Privado · main · v0.3.0</span>
+          <span class="links"><a href="https://app.notion.com/p/3f81a7d06388811d9078dec3be0002a4">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/web-atomic-component-designer">Fuente</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">0</strong><span class="secondary">Sin sesiones registradas</span></td>
+        <td>
+          <div class="result">
+          <span class="badge fix">Requiere ajustes</span>
+          <span class="secondary">Entregable · 4 errores · 1 avisos</span>
+          <span class="secondary">Sin casos en el archivo</span>
+          </div>
+          <p>Evals ausentes o por completar. Referencias extensas sin el índice que reconoce el validador. Faltan estas piezas. plantilla, pruebas.</p>
+          
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li></ul><p><strong>Hallazgos del validador</strong></p><ul><li><strong>Aviso</strong> en <code>SKILL.md</code>. el cuerpo tiene 140 líneas (objetivo 80). evalúa mover detalle condicional a references/.</li><li><strong>Error</strong> en <code>references/component-spec-template.md:1</code>. tiene 112 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>evals/evals.json</code>. no existe. escribe al menos 5 casos con templates/evals.plantilla.json.</li><li><strong>Error</strong> en <code>templates/</code>. falta o está vacía. agrega la plantilla del entregable.</li><li><strong>Error</strong> en <code>tests/</code>. falta o está vacía. agrega las pruebas de los scripts.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="warnings" data-scope="notion" data-key="em-orquestador-ux" data-sessions="9">
+        <th scope="row">
+          <span class="skill-name">em-orquestador-ux</span>
+          <span class="secondary">Activo · Skills-Privado · main · v2.1.4</span>
+          <span class="links"><a href="https://app.notion.com/p/3f81a7d06388816389c0da24367365f5">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/em-orquestador-ux">Fuente</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">9</strong><span class="secondary">Poco uso</span></td>
+        <td>
+          <div class="result">
+          <span class="badge warnings">Cumple con avisos</span>
+          <span class="secondary">Base · 0 errores · 1 avisos</span>
+          <span class="secondary">7 evals · 3 de freno</span>
+          </div>
+          <p>Pasa el nivel aplicado. Tiene un aviso sobre la extensión del cuerpo.</p>
+          
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li><li>Coordina a los especialistas y revisa sus entregas. Los especialistas producen los documentos.</li></ul><p><strong>Registro y distribución</strong></p><ul><li>Hay casos en el archivo del skill y falta su relación con la base Evals en Notion.</li></ul><p><strong>Hallazgos del validador</strong></p><ul><li><strong>Aviso</strong> en <code>SKILL.md</code>. el cuerpo tiene 96 líneas (objetivo 80). evalúa mover detalle condicional a references/.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="pass" data-scope="notion" data-key="em-constructor-de-skills" data-sessions="24">
+        <th scope="row">
+          <span class="skill-name">em-constructor-de-skills</span>
+          <span class="secondary">Activo · Skills-Privado · main · v2.2.0</span>
+          <span class="links"><a href="https://app.notion.com/p/3d61a7d063888193bc5bf79c10342d0d">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/em-constructor-de-skills">Fuente</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">24</strong><span class="secondary">Frecuente</span></td>
+        <td>
+          <div class="result">
+          <span class="badge pass">Cumple</span>
+          <span class="secondary">Entregable · 0 errores · 0 avisos</span>
+          <span class="secondary">11 evals · 5 de freno</span>
+          </div>
+          <p>Sin errores ni avisos en el nivel aplicado.</p>
+          <p class="catalogue">Versión en Notion 2.1.0. Fuente revisada 2.2.0.</p>
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li></ul><p><strong>Registro y distribución</strong></p><ul><li>Versión en Notion 2.1.0. Fuente revisada 2.2.0.</li><li>Hay casos en el archivo del skill y falta su relación con la base Evals en Notion.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="pass" data-scope="notion" data-key="em-gestion-tareas" data-sessions="1">
+        <th scope="row">
+          <span class="skill-name">em-gestion-tareas</span>
+          <span class="secondary">Activo · Skills-Privado · main · v1.2.1</span>
+          <span class="links"><a href="https://app.notion.com/p/4261a7d0638881e08613e3437a950f9b">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/em-gestion-tareas">Fuente</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">1</strong><span class="secondary">Casi sin uso</span></td>
+        <td>
+          <div class="result">
+          <span class="badge pass">Cumple</span>
+          <span class="secondary">Entregable · 0 errores · 0 avisos</span>
+          <span class="secondary">18 evals · 10 de freno</span>
+          </div>
+          <p>Sin errores ni avisos en el nivel aplicado.</p>
+          
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="pass" data-scope="notion" data-key="em-ux-accesibilidad" data-sessions="6">
+        <th scope="row">
+          <span class="skill-name">em-ux-accesibilidad</span>
+          <span class="secondary">Activo · Skills-Privado · main · v3.0.0</span>
+          <span class="links"><a href="https://app.notion.com/p/3fd1a7d0638881b881cfffbdfdc97d2b">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/em-ux-accesibilidad">Fuente</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">6</strong><span class="secondary">Poco uso</span></td>
+        <td>
+          <div class="result">
+          <span class="badge pass">Cumple</span>
+          <span class="secondary">Entregable · 0 errores · 0 avisos</span>
+          <span class="secondary">7 evals · 5 de freno</span>
+          </div>
+          <p>Sin errores ni avisos en el nivel aplicado.</p>
+          
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li></ul><p><strong>Registro y distribución</strong></p><ul><li>Hay casos en el archivo del skill y falta su relación con la base Evals en Notion.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="pass" data-scope="notion" data-key="em-ux-entrega-a-desarrollo" data-sessions="0">
+        <th scope="row">
+          <span class="skill-name">em-ux-entrega-a-desarrollo</span>
+          <span class="secondary">Activo · Skills-Privado · main · v3.0.0</span>
+          <span class="links"><a href="https://app.notion.com/p/3f81a7d0638881c7bb99d1f5c4953249">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/em-ux-entrega-a-desarrollo">Fuente</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">0</strong><span class="secondary">Sin sesiones registradas</span></td>
+        <td>
+          <div class="result">
+          <span class="badge pass">Cumple</span>
+          <span class="secondary">Entregable · 0 errores · 0 avisos</span>
+          <span class="secondary">7 evals · 5 de freno</span>
+          </div>
+          <p>Sin errores ni avisos en el nivel aplicado.</p>
+          
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li></ul><p><strong>Registro y distribución</strong></p><ul><li>Hay casos en el archivo del skill y falta su relación con la base Evals en Notion.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="pass" data-scope="notion" data-key="em-ux-exploracion" data-sessions="2">
+        <th scope="row">
+          <span class="skill-name">em-ux-exploracion</span>
+          <span class="secondary">Activo · Skills-Privado · main · v3.0.0</span>
+          <span class="links"><a href="https://app.notion.com/p/3fd1a7d0638881248d52fa1dc3b08152">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/em-ux-exploracion">Fuente</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">2</strong><span class="secondary">Casi sin uso</span></td>
+        <td>
+          <div class="result">
+          <span class="badge pass">Cumple</span>
+          <span class="secondary">Entregable · 0 errores · 0 avisos</span>
+          <span class="secondary">6 evals · 3 de freno</span>
+          </div>
+          <p>Sin errores ni avisos en el nivel aplicado.</p>
+          
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li></ul><p><strong>Registro y distribución</strong></p><ul><li>Hay casos en el archivo del skill y falta su relación con la base Evals en Notion.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="pass" data-scope="notion" data-key="em-ux-flujos" data-sessions="2">
+        <th scope="row">
+          <span class="skill-name">em-ux-flujos</span>
+          <span class="secondary">Activo · Skills-Privado · main · v3.0.0</span>
+          <span class="links"><a href="https://app.notion.com/p/3f81a7d063888146b659f3a4e9adab6c">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/em-ux-flujos">Fuente</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">2</strong><span class="secondary">Casi sin uso</span></td>
+        <td>
+          <div class="result">
+          <span class="badge pass">Cumple</span>
+          <span class="secondary">Entregable · 0 errores · 0 avisos</span>
+          <span class="secondary">6 evals · 3 de freno</span>
+          </div>
+          <p>Sin errores ni avisos en el nivel aplicado.</p>
+          
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li></ul><p><strong>Registro y distribución</strong></p><ul><li>Hay casos en el archivo del skill y falta su relación con la base Evals en Notion.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="pass" data-scope="notion" data-key="em-video-antes-despues" data-sessions="">
+        <th scope="row">
+          <span class="skill-name">em-video-antes-despues</span>
+          <span class="secondary">Activo · Skills-Privado · main · v1.0.0</span>
+          <span class="links"><a href="https://app.notion.com/p/4341a7d06388816fb52bdcdfd099cd52">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/em-video-antes-despues">Fuente</a></span>
+        </th>
+        <td class="usage"><span class="usage-missing">Sin medición</span></td>
+        <td>
+          <div class="result">
+          <span class="badge pass">Cumple</span>
+          <span class="secondary">Entregable · 0 errores · 0 avisos</span>
+          <span class="secondary">6 evals · 2 de freno</span>
+          </div>
+          <p>Sin errores ni avisos en el nivel aplicado.</p>
+          
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li></ul><p><strong>Registro y distribución</strong></p><ul><li>Hay casos en el archivo del skill y falta su relación con la base Evals en Notion.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="pass" data-scope="notion" data-key="ux-a-desarrollo" data-sessions="8">
+        <th scope="row">
+          <span class="skill-name">ux-a-desarrollo</span>
+          <span class="secondary">Activo · Skills-Privado · main · v2.0.1</span>
+          <span class="links"><a href="https://app.notion.com/p/3f81a7d063888129a1b1dcf6715c0688">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/ux-a-desarrollo">Fuente</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">8</strong><span class="secondary">Poco uso</span></td>
+        <td>
+          <div class="result">
+          <span class="badge pass">Cumple</span>
+          <span class="secondary">Entregable · 0 errores · 0 avisos</span>
+          <span class="secondary">9 evals · 5 de freno</span>
+          </div>
+          <p>Sin errores ni avisos en el nivel aplicado.</p>
+          
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li></ul><p><strong>Registro y distribución</strong></p><ul><li>Hay casos en el archivo del skill y falta su relación con la base Evals en Notion.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="pass" data-scope="notion" data-key="verificar-calidad" data-sessions="8">
+        <th scope="row">
+          <span class="skill-name">verificar-calidad</span>
+          <span class="secondary">Activo · Skills-Privado · main · v1.4.0</span>
+          <span class="links"><a href="https://app.notion.com/p/3f81a7d0638881e5af15e16ef7e5f589">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/verificar-calidad">Fuente</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">8</strong><span class="secondary">Poco uso</span></td>
+        <td>
+          <div class="result">
+          <span class="badge pass">Cumple</span>
+          <span class="secondary">Base · 0 errores · 0 avisos</span>
+          <span class="secondary">5 evals · 2 de freno</span>
+          </div>
+          <p>Sin errores ni avisos en el nivel aplicado.</p>
+          
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li><li>Ejecuta verificaciones existentes y devuelve un reporte de resultados durante la sesión.</li></ul><p><strong>Registro y distribución</strong></p><ul><li>El archivo y Notion difieren en estas casillas. Pruebas. El medidor detecta presencia de piezas.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="external" data-scope="notion" data-key="anatomy" data-sessions="2">
+        <th scope="row">
+          <span class="skill-name">anatomy</span>
+          <span class="secondary">Activo · Skills-Privado · main</span>
+          <span class="links"><a href="https://app.notion.com/p/4261a7d0638881efb962f9434eb4b407">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/anatomy">Fuente</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">2</strong><span class="secondary">Casi sin uso</span></td>
+        <td>
+          <div class="result">
+          <span class="badge external">Externo</span>
+          <span class="secondary">Base como referencia · 12 errores · 1 avisos</span>
+          <span class="secondary">5 evals · 0 de freno</span>
+          </div>
+          <p>12 diferencias marcadas al comparar con el molde interno. Consulta la referencia y su origen para decidir su mantenimiento.</p>
+          
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li></ul><p><strong>Hallazgos del validador</strong></p><ul><li><strong>Aviso</strong> en <code>SKILL.md</code>. el cuerpo tiene 177 líneas (objetivo 80). evalúa mover detalle condicional a references/.</li><li><strong>Error</strong> en <code>references/3d.md:1</code>. tiene 353 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/craft.md:1</code>. tiene 326 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/kit.md:1</code>. tiene 420 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/motion.md:1</code>. tiene 166 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/verify.md:1</code>. tiene 352 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/webgl.md:1</code>. tiene 474 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>evals/evals.json</code>. ningún caso es de tipo `frena`. agrega un caso donde el skill debe detenerse.</li><li><strong>Error</strong> en <code>evals/evals.json</code>. el caso 1 está incompleto. llena name, tipo, prompt, expected_output y 2 assertions.</li><li><strong>Error</strong> en <code>evals/evals.json</code>. el caso 2 está incompleto. llena name, tipo, prompt, expected_output y 2 assertions.</li><li><strong>Error</strong> en <code>evals/evals.json</code>. el caso 3 está incompleto. llena name, tipo, prompt, expected_output y 2 assertions.</li><li><strong>Error</strong> en <code>evals/evals.json</code>. el caso 4 está incompleto. llena name, tipo, prompt, expected_output y 2 assertions.</li><li><strong>Error</strong> en <code>evals/evals.json</code>. el caso 5 está incompleto. llena name, tipo, prompt, expected_output y 2 assertions.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="external" data-scope="notion" data-key="angular-developer" data-sessions="3">
+        <th scope="row">
+          <span class="skill-name">angular-developer</span>
+          <span class="secondary">Activo · Skills-Privado · main · v1.0</span>
+          <span class="links"><a href="https://app.notion.com/p/4261a7d0638881fa9103f72e5c6ffc59">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/angular-developer">Fuente</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">3</strong><span class="secondary">Poco uso</span></td>
+        <td>
+          <div class="result">
+          <span class="badge external">Externo</span>
+          <span class="secondary">Base como referencia · 12 errores · 1 avisos</span>
+          <span class="secondary">Sin casos en el archivo</span>
+          </div>
+          <p>12 diferencias marcadas al comparar con el molde interno. Consulta la referencia y su origen para decidir su mantenimiento.</p>
+          
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li></ul><p><strong>Hallazgos del validador</strong></p><ul><li><strong>Aviso</strong> en <code>SKILL.md</code>. el cuerpo tiene 136 líneas (objetivo 80). evalúa mover detalle condicional a references/.</li><li><strong>Error</strong> en <code>references/angular-animations.md:1</code>. tiene 161 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/angular-aria.md:1</code>. tiene 614 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/components.md:1</code>. tiene 136 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/di-fundamentals.md:1</code>. tiene 117 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/environment-configuration.md:1</code>. tiene 138 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/http-client.md:1</code>. tiene 109 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/inputs.md:1</code>. tiene 102 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/pipes.md:1</code>. tiene 146 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/reactive-forms.md:1</code>. tiene 119 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/signal-forms.md:1</code>. tiene 906 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/template-driven-forms.md:1</code>. tiene 115 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>evals/evals.json</code>. no existe. escribe al menos 5 casos con templates/evals.plantilla.json.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="external" data-scope="notion" data-key="angular-new-app" data-sessions="1">
+        <th scope="row">
+          <span class="skill-name">angular-new-app</span>
+          <span class="secondary">Activo · Skills-Privado · main · v1.0</span>
+          <span class="links"><a href="https://app.notion.com/p/4261a7d0638881838552e0a984f8d77f">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/angular-new-app">Fuente</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">1</strong><span class="secondary">Casi sin uso</span></td>
+        <td>
+          <div class="result">
+          <span class="badge external">Externo</span>
+          <span class="secondary">Base como referencia · 1 errores · 0 avisos</span>
+          <span class="secondary">Sin casos en el archivo</span>
+          </div>
+          <p>1 diferencias marcadas al comparar con el molde interno. Consulta la referencia y su origen para decidir su mantenimiento.</p>
+          
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li></ul><p><strong>Hallazgos del validador</strong></p><ul><li><strong>Error</strong> en <code>evals/evals.json</code>. no existe. escribe al menos 5 casos con templates/evals.plantilla.json.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="external" data-scope="notion" data-key="apple-design" data-sessions="0">
+        <th scope="row">
+          <span class="skill-name">apple-design</span>
+          <span class="secondary">Activo · Copia instalada · Claude Code</span>
+          <span class="links"><a href="https://app.notion.com/p/4261a7d0638881f395c8ed9d2cfc7104">Notion</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">0</strong><span class="secondary">Sin sesiones registradas</span></td>
+        <td>
+          <div class="result">
+          <span class="badge external">Externo</span>
+          <span class="secondary">Base como referencia · 162 errores · 1 avisos</span>
+          <span class="secondary">Sin casos en el archivo</span>
+          </div>
+          <p>162 diferencias marcadas al comparar con el molde interno. Consulta la referencia y su origen para decidir su mantenimiento.</p>
+          
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Hallazgos del validador</strong></p><ul><li><strong>Error</strong> en <code>SKILL.md:3</code>. la descripción tiene 1084 caracteres (máximo 1024). recórtala y mueve el detalle al cuerpo.</li><li><strong>Aviso</strong> en <code>SKILL.md</code>. el cuerpo tiene 420 líneas (objetivo 80). evalúa mover detalle condicional a references/.</li><li><strong>Error</strong> en <code>references/code-audit.md:1</code>. tiene 105 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/heritage.md:1</code>. tiene 268 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/hig/accessibility.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/accessibility.md:1</code>. tiene 150 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/hig/action-sheets.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/activity-views.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/airplay.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/alerts.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/app-clips.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/app-clips.md:1</code>. tiene 276 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/hig/app-icons.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/app-icons.md:1</code>. tiene 114 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/hig/app-shortcuts.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/apple-in-app-purchase.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/apple-in-app-purchase.md:1</code>. tiene 151 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/hig/apple-pay.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/apple-pay.md:1</code>. tiene 292 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/hig/apple-pencil-and-scribble.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/apple-pencil-and-scribble.md:1</code>. tiene 107 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/hig/augmented-reality.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/augmented-reality.md:1</code>. tiene 170 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/hig/boxes.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/branding.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/buttons.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/buttons.md:1</code>. tiene 148 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/hig/charting-data.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/charts.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/charts.md:1</code>. tiene 126 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/hig/collaboration-and-sharing.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/collections.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/color-wells.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/color.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/color.md:1</code>. tiene 194 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/hig/column-views.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/combo-boxes.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/context-menus.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/controls.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/dark-mode.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/design-principles.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/design-principles.md:1</code>. tiene 133 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/hig/designing-for-games.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/designing-for-ios.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/designing-for-ipados.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/designing-for-iphone-duo.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/designing-for-iphone-duo.md:1</code>. tiene 151 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/hig/designing-for-macos.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/disclosure-controls.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/dock-menus.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/drag-and-drop.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/edit-menus.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/entering-data.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/feedback.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/file-management.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/file-management.md:1</code>. tiene 109 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/hig/focus-and-selection.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/game-controls.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/game-controls.md:1</code>. tiene 101 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/hig/gauges.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/generative-ai.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/gestures.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/going-full-screen.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/gyro-and-accelerometer.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/home-screen-quick-actions.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/icloud.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/icons.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/icons.md:1</code>. tiene 196 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/hig/image-views.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/image-wells.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/images.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/inclusion.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/inclusion.md:1</code>. tiene 135 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/hig/keyboards.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/keyboards.md:1</code>. tiene 203 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/hig/labels.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/launching.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/layout.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/layout.md:1</code>. tiene 111 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/hig/liquid-glass.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/liquid-glass.md:1</code>. tiene 139 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/hig/lists-and-tables.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/live-activities.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/live-activities.md:1</code>. tiene 268 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/hig/live-viewing-apps.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/loading.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/machine-learning.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/machine-learning.md:1</code>. tiene 292 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/hig/managing-accounts.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/managing-notifications.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/maps.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/maps.md:1</code>. tiene 126 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/hig/materials.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/menus.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/menus.md:1</code>. tiene 119 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/hig/modality.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/motion.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/multitasking.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/nfc.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/notifications.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/offering-help.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/onboarding.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/outline-views.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/page-controls.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/panels.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/path-controls.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/pickers.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/playing-audio.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/playing-haptics.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/playing-video.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/pointing-devices.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/pointing-devices.md:1</code>. tiene 166 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/hig/pop-up-buttons.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/popovers.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/printing.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/privacy.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/privacy.md:1</code>. tiene 132 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/hig/progress-indicators.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/pull-down-buttons.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/rating-indicators.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/ratings-and-reviews.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/right-to-left.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/scroll-views.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/search-fields.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/search-fields.md:1</code>. tiene 112 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/hig/searching.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/segmented-controls.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/settings.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/sf-symbols.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/sf-symbols.md:1</code>. tiene 174 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/hig/sheets.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/sidebars.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/sign-in-with-apple.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/sign-in-with-apple.md:1</code>. tiene 176 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/hig/siri.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/siri.md:1</code>. tiene 120 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/hig/sliders.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/snippets.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/split-views.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/status-bars.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/steppers.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/tab-bars.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/tab-views.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/text-fields.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/text-views.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/the-menu-bar.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/the-menu-bar.md:1</code>. tiene 267 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/hig/toggles.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/token-fields.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/toolbars.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/toolbars.md:1</code>. tiene 120 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/hig/typography.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/typography.md:1</code>. tiene 650 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/hig/undo-and-redo.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/virtual-keyboards.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/voiceover.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/web-views.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/widgets.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/widgets.md:1</code>. tiene 296 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/hig/windows.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig/writing.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/hig-lookup.md:1</code>. tiene 244 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>evals/evals.json</code>. no existe. escribe al menos 5 casos con templates/evals.plantilla.json.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="external" data-scope="notion" data-key="m3-expressive" data-sessions="0">
+        <th scope="row">
+          <span class="skill-name">m3-expressive</span>
+          <span class="secondary">Activo · Skills-Privado · main</span>
+          <span class="links"><a href="https://app.notion.com/p/4261a7d06388819bb3a6cb8b8bb48985">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/m3-expressive">Fuente</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">0</strong><span class="secondary">Sin sesiones registradas</span></td>
+        <td>
+          <div class="result">
+          <span class="badge external">Externo</span>
+          <span class="secondary">Base como referencia · 26 errores · 1 avisos</span>
+          <span class="secondary">Sin casos en el archivo</span>
+          </div>
+          <p>26 diferencias marcadas al comparar con el molde interno. Consulta la referencia y su origen para decidir su mantenimiento.</p>
+          
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li></ul><p><strong>Hallazgos del validador</strong></p><ul><li><strong>Aviso</strong> en <code>SKILL.md</code>. el cuerpo tiene 123 líneas (objetivo 80). evalúa mover detalle condicional a references/.</li><li><strong>Error</strong> en <code>references/color-schemes.md:1</code>. tiene 545 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/color.md:1</code>. tiene 190 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/component-tokens.md:1</code>. tiene 1491 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/components/bars.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/components/bars.md:1</code>. tiene 456 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/components/buttons.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/components/buttons.md:1</code>. tiene 619 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/components/containment.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/components/containment.md:1</code>. tiene 719 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/components/fabs.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/components/fabs.md:1</code>. tiene 372 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/components/feedback.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/components/feedback.md:1</code>. tiene 788 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/components/input.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/components/input.md:1</code>. tiene 816 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/components/navigation.md</code>. la referencia está en una subcarpeta. muévela directo a references/.</li><li><strong>Error</strong> en <code>references/components/navigation.md:1</code>. tiene 452 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/expressive-tactics.md:1</code>. tiene 140 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/foundations.md:1</code>. tiene 540 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/interaction.md:1</code>. tiene 567 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/layout.md:1</code>. tiene 641 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/shape.md:1</code>. tiene 125 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/tokens.md:1</code>. tiene 225 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/transitions.md:1</code>. tiene 268 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/typography.md:1</code>. tiene 176 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>evals/evals.json</code>. no existe. escribe al menos 5 casos con templates/evals.plantilla.json.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="external" data-scope="notion" data-key="micro-interactions" data-sessions="1">
+        <th scope="row">
+          <span class="skill-name">micro-interactions</span>
+          <span class="secondary">Activo · Skills-Privado · main</span>
+          <span class="links"><a href="https://app.notion.com/p/4261a7d0638881708f94c6a40bca1c45">Notion</a> · <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/micro-interactions">Fuente</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">1</strong><span class="secondary">Casi sin uso</span></td>
+        <td>
+          <div class="result">
+          <span class="badge external">Externo</span>
+          <span class="secondary">Base como referencia · 3 errores · 0 avisos</span>
+          <span class="secondary">Sin casos en el archivo</span>
+          </div>
+          <p>3 diferencias marcadas al comparar con el molde interno. Consulta la referencia y su origen para decidir su mantenimiento.</p>
+          
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li></ul><p><strong>Hallazgos del validador</strong></p><ul><li><strong>Error</strong> en <code>SKILL.md:3</code>. la descripción tiene 1209 caracteres (máximo 1024). recórtala y mueve el detalle al cuerpo.</li><li><strong>Error</strong> en <code>SKILL.md</code>. el cuerpo tiene 551 líneas (límite 500). mueve protocolos y detalle a references/.</li><li><strong>Error</strong> en <code>evals/evals.json</code>. no existe. escribe al menos 5 casos con templates/evals.plantilla.json.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="external" data-scope="notion" data-key="mobile-app-ui-design" data-sessions="0">
+        <th scope="row">
+          <span class="skill-name">mobile-app-ui-design</span>
+          <span class="secondary">Activo · Copia instalada · Claude Code</span>
+          <span class="links"><a href="https://app.notion.com/p/4261a7d0638881e397f1f36c1ce5562f">Notion</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">0</strong><span class="secondary">Sin sesiones registradas</span></td>
+        <td>
+          <div class="result">
+          <span class="badge external">Externo</span>
+          <span class="secondary">Base como referencia · 2 errores · 1 avisos</span>
+          <span class="secondary">Sin casos en el archivo</span>
+          </div>
+          <p>2 diferencias marcadas al comparar con el molde interno. Consulta la referencia y su origen para decidir su mantenimiento.</p>
+          
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Hallazgos del validador</strong></p><ul><li><strong>Aviso</strong> en <code>SKILL.md</code>. el cuerpo tiene 149 líneas (objetivo 80). evalúa mover detalle condicional a references/.</li><li><strong>Error</strong> en <code>references/industry-conventions.md:1</code>. tiene 152 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>evals/evals.json</code>. no existe. escribe al menos 5 casos con templates/evals.plantilla.json.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="external" data-scope="notion" data-key="orca-computer-use" data-sessions="0">
+        <th scope="row">
+          <span class="skill-name">orca-computer-use</span>
+          <span class="secondary">Activo · Copia instalada · Claude Code</span>
+          <span class="links"><a href="https://app.notion.com/p/4261a7d06388813f9e0fe95d47b13873">Notion</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">0</strong><span class="secondary">Sin sesiones registradas</span></td>
+        <td>
+          <div class="result">
+          <span class="badge external">Externo</span>
+          <span class="secondary">Base como referencia · 1 errores · 0 avisos</span>
+          <span class="secondary">Sin casos en el archivo</span>
+          </div>
+          <p>1 diferencias marcadas al comparar con el molde interno. Consulta la referencia y su origen para decidir su mantenimiento.</p>
+          
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Hallazgos del validador</strong></p><ul><li><strong>Error</strong> en <code>evals/evals.json</code>. no existe. escribe al menos 5 casos con templates/evals.plantilla.json.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="external" data-scope="notion" data-key="orchestration" data-sessions="39">
+        <th scope="row">
+          <span class="skill-name">orchestration</span>
+          <span class="secondary">Activo · Copia instalada · Claude Code</span>
+          <span class="links"><a href="https://app.notion.com/p/4261a7d0638881b0a0b0fd63cf70dbc4">Notion</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">39</strong><span class="secondary">Frecuente</span></td>
+        <td>
+          <div class="result">
+          <span class="badge external">Externo</span>
+          <span class="secondary">Base como referencia · 1 errores · 0 avisos</span>
+          <span class="secondary">Sin casos en el archivo</span>
+          </div>
+          <p>1 diferencias marcadas al comparar con el molde interno. Consulta la referencia y su origen para decidir su mantenimiento.</p>
+          
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Hallazgos del validador</strong></p><ul><li><strong>Error</strong> en <code>evals/evals.json</code>. no existe. escribe al menos 5 casos con templates/evals.plantilla.json.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="retired" data-scope="notion" data-key="stitch-ui-generator" data-sessions="0">
+        <th scope="row">
+          <span class="skill-name">stitch-ui-generator</span>
+          <span class="secondary">Retirado · Copia histórica · Skills-Privado · v1.0.0</span>
+          <span class="links"><a href="https://app.notion.com/p/3f81a7d06388810eb9bdd3f2aee11466">Notion</a></span>
+        </th>
+        <td class="usage"><strong class="usage-value">0</strong><span class="secondary">Sin sesiones registradas</span></td>
+        <td>
+          <div class="result">
+          <span class="badge retired">Retirado</span>
+          <span class="secondary">Histórico · 1 errores · 0 avisos</span>
+          <span class="secondary">Sin casos en el archivo</span>
+          </div>
+          <p>Ficha retirada y fuente histórica disponible para consulta.</p>
+          
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Registro y distribución</strong></p><ul><li>Notion lo registra como retirado. La evidencia proviene de una copia histórica.</li></ul><p><strong>Hallazgos del validador</strong></p><ul><li><strong>Error</strong> en <code>evals/evals.json</code>. no existe. escribe al menos 5 casos con templates/evals.plantilla.json.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="fix" data-scope="repo" data-key="design-handoff" data-sessions="">
+        <th scope="row">
+          <span class="skill-name">design-handoff</span>
+          <span class="secondary">Sin ficha en Notion · Skills-Privado · main · v1.0.0</span>
+          <span class="links"><a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/design-handoff">Fuente</a></span>
+        </th>
+        <td class="usage"><span class="usage-missing">Sin medición</span></td>
+        <td>
+          <div class="result">
+          <span class="badge fix">Requiere ajustes</span>
+          <span class="secondary">Entregable · 14 errores · 1 avisos</span>
+          <span class="secondary">Sin casos en el archivo</span>
+          </div>
+          <p>Evals ausentes o por completar. Lectura obligatoria al inicio. Referencias extensas sin el índice que reconoce el validador. Faltan estas piezas. plantilla, ejemplo resuelto, pruebas, validador.</p>
+          <p class="catalogue">No encontré una ficha con este nombre en la base Skills.</p>
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Registro y distribución</strong></p><ul><li>No encontré una ficha con este nombre en la base Skills.</li><li>La carpeta existe en main y está fuera del manifiesto de instalación del catálogo.</li></ul><p><strong>Hallazgos del validador</strong></p><ul><li><strong>Aviso</strong> en <code>SKILL.md</code>. el cuerpo tiene 340 líneas (objetivo 80). evalúa mover detalle condicional a references/.</li><li><strong>Error</strong> en <code>SKILL.md:18</code>. ordena leer todas las referencias al iniciar. indica qué referencia se lee en cada paso.</li><li><strong>Error</strong> en <code>references/annotation.md:1</code>. tiene 395 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/decisiones.md:1</code>. tiene 329 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/doc-page.md:1</code>. tiene 398 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/extraction.md:1</code>. tiene 457 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/gaps.md:1</code>. tiene 177 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/spec-template.md:1</code>. tiene 407 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/states.md:1</code>. tiene 277 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>references/tokens.md:1</code>. tiene 161 líneas y no empieza con un índice. agrega `## Índice` con sus secciones.</li><li><strong>Error</strong> en <code>evals/evals.json</code>. no existe. escribe al menos 5 casos con templates/evals.plantilla.json.</li><li><strong>Error</strong> en <code>templates/</code>. falta o está vacía. agrega la plantilla del entregable.</li><li><strong>Error</strong> en <code>examples/</code>. falta o está vacía. agrega un ejemplo resuelto.</li><li><strong>Error</strong> en <code>tests/</code>. falta o está vacía. agrega las pruebas de los scripts.</li><li><strong>Error</strong> en <code>scripts/</code>. no hay validador por consola. agrega un script que compruebe el entregable.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="fix" data-scope="repo" data-key="ux-consultas-responder" data-sessions="">
+        <th scope="row">
+          <span class="skill-name">ux-consultas-responder</span>
+          <span class="secondary">Sin ficha en Notion · Skills-Privado · main · v1.1.1</span>
+          <span class="links"><a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/ux-consultas-responder">Fuente</a></span>
+        </th>
+        <td class="usage"><span class="usage-missing">Sin medición</span></td>
+        <td>
+          <div class="result">
+          <span class="badge fix">Requiere ajustes</span>
+          <span class="secondary">Entregable · 4 errores · 1 avisos</span>
+          <span class="secondary">6 evals · 3 de freno</span>
+          </div>
+          <p>Faltan estas piezas. plantilla, ejemplo resuelto, pruebas, validador.</p>
+          <p class="catalogue">No encontré una ficha con este nombre en la base Skills.</p>
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li></ul><p><strong>Registro y distribución</strong></p><ul><li>No encontré una ficha con este nombre en la base Skills.</li></ul><p><strong>Hallazgos del validador</strong></p><ul><li><strong>Aviso</strong> en <code>SKILL.md</code>. el cuerpo tiene 105 líneas (objetivo 80). evalúa mover detalle condicional a references/.</li><li><strong>Error</strong> en <code>templates/</code>. falta o está vacía. agrega la plantilla del entregable.</li><li><strong>Error</strong> en <code>examples/</code>. falta o está vacía. agrega un ejemplo resuelto.</li><li><strong>Error</strong> en <code>tests/</code>. falta o está vacía. agrega las pruebas de los scripts.</li><li><strong>Error</strong> en <code>scripts/</code>. no hay validador por consola. agrega un script que compruebe el entregable.</li></ul></details>
+        </td>
+      </tr>
+      <tr data-status="fix" data-scope="repo" data-key="ux-decision-aplicar" data-sessions="">
+        <th scope="row">
+          <span class="skill-name">ux-decision-aplicar</span>
+          <span class="secondary">Sin ficha en Notion · Skills-Privado · main · v1.1.0</span>
+          <span class="links"><a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/tree/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills/ux-decision-aplicar">Fuente</a></span>
+        </th>
+        <td class="usage"><span class="usage-missing">Sin medición</span></td>
+        <td>
+          <div class="result">
+          <span class="badge fix">Requiere ajustes</span>
+          <span class="secondary">Entregable · 3 errores · 1 avisos</span>
+          <span class="secondary">7 evals · 3 de freno</span>
+          </div>
+          <p>Faltan estas piezas. plantilla, ejemplo resuelto, pruebas.</p>
+          <p class="catalogue">No encontré una ficha con este nombre en la base Skills.</p>
+          <details><summary>Ver evidencia y pendientes</summary><p><strong>Evidencia</strong></p><ul><li>El SKILL.md coincide con la copia instalada de Codex y Claude Code.</li></ul><p><strong>Registro y distribución</strong></p><ul><li>No encontré una ficha con este nombre en la base Skills.</li></ul><p><strong>Hallazgos del validador</strong></p><ul><li><strong>Aviso</strong> en <code>SKILL.md</code>. el cuerpo tiene 112 líneas (objetivo 80). evalúa mover detalle condicional a references/.</li><li><strong>Error</strong> en <code>templates/</code>. falta o está vacía. agrega la plantilla del entregable.</li><li><strong>Error</strong> en <code>examples/</code>. falta o está vacía. agrega un ejemplo resuelto.</li><li><strong>Error</strong> en <code>tests/</code>. falta o está vacía. agrega las pruebas de los scripts.</li></ul></details>
+        </td>
+      </tr></tbody>
+  </table>
+</section>
+<section class="method" aria-labelledby="catalogue-notes">
+  <h2 id="catalogue-notes">Dónde difieren los inventarios</h2>
+  <p>La tabla reúne 47 fichas de Notion y 3 carpetas de <code>main</code> sin ficha con el mismo nombre. design-handoff, ux-consultas-responder, ux-decision-aplicar.</p>
+  <p>El manifiesto distribuye 39 de las 45 carpetas publicadas. Estas 5 tienen ficha en Notion y quedan fuera del manifiesto. flujo-app-movil, flujo-ds-movil, ilustraciones-ds, orquestador-desarrollo-movil, verificar-movil. <a href="https://github.com/iamacalupuenzo-ui/Skills-Privado/blob/2c2fa644f9dcf34e1c9f4333b7533ec3a066c1d7/skills-manifest.json">Manifiesto de instalación</a></p>
+</section>
+<section class="method" aria-labelledby="method-title">
+  <h2 id="method-title">Cómo se leyó el resultado</h2>
+  <ul>
+    <li>Ejecuté el validador del constructor en nivel base y entregable. Para decidir el nivel en la tabla, apliqué entregable cuando el skill produce un archivo, registro u otro artefacto verificable. Apliqué base a cinco flujos de coordinación o verificación. em-orquestador-ux, orquestacion-multi-harness, orquestador-desarrollo, orquestador-desarrollo-movil, verificar-calidad.</li>
+    <li>Contrasté las seis casillas medibles del molde, las versiones y el archivo principal de las copias instaladas. La casilla de Notion «Tiene evals» se mide desde tres casos. El validador del constructor exige cinco y al menos un caso de freno.</li>
+    <li><code>npm test</code> pasó en el repositorio, con 39 skills revisados por su control de catálogo, 25 avisos y 34 pruebas de paridad correctas. El constructor pasó sus 23 pruebas locales. Los casos de eval se comprobaron como archivos y quedaron pendientes las corridas de comportamiento con agentes.</li>
+    <li>Los externos conservan su origen como contexto. Los hallazgos indican qué detecta el molde interno en la copia revisada. La auditoría funcional por plataforma y la revisión semántica completa de los 29 criterios quedan fuera de este corte.</li>
+  </ul>
+</section>
+<section class="quiz" aria-labelledby="check-title">
+  <h2 id="check-title">Comprueba</h2>
+  <p>Si un skill tiene tres casos y la casilla «Tiene evals» está marcada, ¿qué le falta para pasar la regla de evals del constructor?</p>
+</section>
+</main>
+<script>
+const filters = document.getElementById('filters');
+const search = document.getElementById('search');
+const status = document.getElementById('status');
+const scope = document.getElementById('scope');
+const order = document.getElementById('order');
+const count = document.getElementById('visible-count');
+const body = document.querySelector('tbody');
+const rows = [...body.querySelectorAll('tr')];
+
+function compareSessions(a, b) {
+  const aSessions = a.dataset.sessions;
+  const bSessions = b.dataset.sessions;
+  if (aSessions === '') return bSessions === '' ? 0 : 1;
+  if (bSessions === '') return -1;
+  return order.value === 'most' ? Number(bSessions) - Number(aSessions) : Number(aSessions) - Number(bSessions);
+}
+
+function reorder() {
+  body.append(...(order.value === 'original' ? rows : [...rows].sort(compareSessions)));
+}
+
+function update() {
+  const term = search.value.trim().toLowerCase();
+  let shown = 0;
+  for (const row of rows) {
+    const visible =
+      row.dataset.key.includes(term) &&
+      (!status.value || row.dataset.status === status.value) &&
+      (!scope.value || row.dataset.scope === scope.value);
+    row.hidden = !visible;
+    if (visible) shown++;
+  }
+  count.textContent = shown + ' de ' + rows.length + ' skills visibles.';
+}
+
+filters.hidden = false;
+search.addEventListener('input', update);
+status.addEventListener('change', update);
+scope.addEventListener('change', update);
+order.addEventListener('change', reorder);
+</script>
+</body>
+</html>
