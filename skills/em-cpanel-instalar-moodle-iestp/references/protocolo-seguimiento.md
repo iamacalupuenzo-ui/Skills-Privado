@@ -10,6 +10,7 @@ proyecto. Se hace después de cada cambio, no al final del día.
 | Excel de estado | `Documents\Plataforma IESTP\01 Status\Plataforma IESTP - Módulos y estado por instituto.xlsx` | Solo Enzo |
 | Repo espejo | `github.com/iamacalupuenzo-ui/estado-plataforma-iestp` (privado) | Enzo |
 | Página de estado | `Estado.html` en el repo y `Estado por instituto.html` en `01 Status` | Enzo |
+| Página para el equipo | `iamacalupuenzo-ui.github.io/plataforma-iestp-estado` (pública, noindex) | Equipo |
 | Panel lateral | `plan-for-review.md` con casillas | Enzo, en la consola |
 
 ## Pasos
@@ -20,6 +21,9 @@ proyecto. Se hace después de cada cambio, no al final del día.
 3. Regenerar los derivados con los scripts del skill:
    - `py -3 scripts/md_estado.py <excel> <repo>/Estado por instituto.md`
    - `py -3 scripts/html_estado.py <excel> <repo>/Estado.html` (y la copia en `01 Status`)
+   - `py -3 scripts/html_estado.py <excel> <clon>/index.html --publico` en el clon de
+     `plataforma-iestp-estado` (GitHub Pages, público): solo estado y mensajes, sin correos
+     personales, teléfonos, detalle del hosting, tareas internas, seguridad ni notas. Commit y push.
 4. Commit en español en el repo espejo y push.
 5. Marcar la casilla del instituto en el panel lateral.
 6. Decir a Enzo qué guías o manuales cambian por este cambio, si alguno.
