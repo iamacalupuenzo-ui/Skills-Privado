@@ -46,7 +46,7 @@ Son lecturas locales de menos de un segundo. La revisión completa sigue siendo 
 BLOQUEADO: git push a la rama protegida develop
 Motivo: develop, integration, main y release están protegidas: nadie empuja directo, todo
 entra por merge request y lo fusiona quien revisa.
-Qué hacer: Productos: crea CLF_Feature_<historia> desde origin/develop, súbela y abre un MR a
+Qué hacer: Productos: crea CLF_Feature_<historia> desde origin/integration, súbela y abre un MR a
 integration (DEV) con Luis de revisor. DS: rama feature/<tema> y MR a develop con César.
 ```
 

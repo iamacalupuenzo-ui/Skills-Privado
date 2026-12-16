@@ -19,7 +19,7 @@
 
 - **Productos de CL2:** `CLF_Feature_<n>` (también `CLF_BugFix_<n>` y `CLF_Task_<n>`), con `n` = IID del issue de la historia en collaboration (id 622). Es la convención del equipo, verificada en 72 repos de CL2 (`<producto>_<tipo>_<número>`; `CL2_` y `D_` son de otros productos). Una rama por historia; si comparten código, apiladas.
 - **DS y knowledge-base:** `feature/<tema>` (o `fix/`, `docs/`, `ux/` en el KB).
-- Siempre desde `origin/develop`, traído de forma explícita. Antes de rebasar, `git fetch`.
+- Productos: siempre desde `origin/integration`, y el MR solo a `integration` (regla de Enzo, 2026-12-16: nada directo a `develop`). DS y knowledge-base: desde `origin/develop`. Traer la rama base de forma explícita y `git fetch` antes de rebasar.
 - No se trabaja ni se sube a `main`, `release` ni `integration`.
 
 ## Merge requests

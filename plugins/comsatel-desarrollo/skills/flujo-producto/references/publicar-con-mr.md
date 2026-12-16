@@ -2,7 +2,7 @@
 
 **Pregunta antes de leer:** ¿por qué nuestro MR va a `integration` y quién lo lleva después a `develop`?
 
-**En 30 segundos:** desde el 2026-11-12, en CL2 solo `integration` despliega en DEV. Cada historia tiene su rama (`CLF_Feature_<n>`), que sale de `develop` y llega a DEV con un MR hacia `integration` que revisa Luis. Nosotros (UX Engineering) no subimos a QA. Llevar la historia a `develop` le toca al equipo de desarrollo, con su propio MR y nunca desde `integration`.
+**En 30 segundos:** desde el 2026-11-12, en CL2 solo `integration` despliega en DEV. Cada historia tiene su rama (`CLF_Feature_<n>`), que sale de `integration` y llega a DEV con un MR hacia `integration` que revisa Luis. Nosotros (UX Engineering) no subimos a QA. Llevar la historia a `develop` le toca al equipo de desarrollo, con su propio MR y nunca desde `integration`.
 
 Todo paso de subida pide la confirmación del usuario (B1): una sola por la pareja de push y MR, no una por cada paso. Si el cambio depende de un DS sin publicar o el usuario pide subir sin fusionar, no abras MR: sigue `subir-sin-fusionar.md` y, para el orden en que se fusiona después, `orden-de-fusion-ds-sin-publicar.md`.
 
@@ -12,13 +12,14 @@ La regla está en el README de `comsatel/infrastructure/ci-cd`, sección «Rama 
 
 | Rama | Qué hace | Quién entra |
 |---|---|---|
-| `CLF_Feature_<n>` | Trabajo de una historia; solo corre sus pruebas, no despliega | Nosotros, desde `origin/develop` |
+| `CLF_Feature_<n>` | Trabajo de una historia; solo corre sus pruebas, no despliega | Nosotros, desde `origin/integration` |
 | `integration` | Única rama que construye y despliega en DEV (imagen `<versión>-dev`) | Por MR, revisa Luis (`lrodriguez`) |
 | `develop` | Base de QA | Cada rama por su lado, con su MR; lo decide desarrollo |
 
 - **`integration` nunca se mezcla hacia `develop`.** `integration` junta el trabajo de todos para DEV, así que mezclarla en `develop` arrastraría ramas de otras personas. El guardia bloquea ese MR.
 - **El equipo mantiene `integration` al día** mezclando `develop` en ella. Si nuestro MR choca con lo que integraron otros, el conflicto se resuelve en nuestro MR.
 - **Desarrollo puede crear su rama desde la nuestra** para conectar el backend real.
+- **Regla de Enzo (2026-12-16): en los productos nada se sube directo a `develop`.** Ni push ni MR. Nuestra rama sale de `origin/integration` y su único MR va a `integration`; no se abre la pareja `_develop`. Llevar la historia a `develop` es de Desarrollo, rama por rama. La única excepción es el knowledge-base, que va directo a `develop`.
 - **El DS (`ui-components`) y el knowledge-base no cambian:** rama `feature/<tema>`, MR a `develop` y revisor César.
 
 ## Nombre de la rama
@@ -35,7 +36,7 @@ La rama se llama `CLF_Feature_<n>`. `CLF` es Flotas y `n` es el IID del issue de
    - Tráelas de forma explícita: `git fetch origin develop:refs/remotes/origin/develop integration:refs/remotes/origin/integration`.
    - Compara el último commit con la API (`GET /projects/:id/repository/branches/develop`).
    - Revisa qué versión del producto y del DS fija cada `package.json`.
-2. **Crea la rama** `CLF_Feature_<n>` desde `origin/develop`. Si `develop` avanzó, rebasa sobre `origin/develop`.
+2. **Crea la rama** `CLF_Feature_<n>` desde `origin/integration`. Si `integration` avanzó, intégrala con `git merge` (sin rebase ni push forzado).
 3. **Haz commits temáticos.** La versión va en su propio commit.
 4. **Haz una mezcla de prueba contra `integration`** antes de subir: `git merge-tree --write-tree origin/integration <rama>`. Si hay conflictos, resuélvelos en tu rama antes de abrir el MR.
 

@@ -30,9 +30,11 @@ en el DS y el knowledge-base (MR a `develop`). La fusión es de quien revisa.
 
 Enzo es UX Engineering y apoya en el frontend. Nuestro tramo termina en **DEV**:
 
-1. Una rama por historia, `CLF_Feature_<n>` (n = IID del issue en collaboration), desde `develop`. Shell y micro UI con la misma rama.
+1. Una rama por historia, `CLF_Feature_<n>` (n = IID del issue en collaboration), desde `origin/integration`. Shell y micro UI con la misma rama.
 2. MR hacia `integration` con Luis de revisor. Al fusionarse, `integration` despliega en DEV.
 3. Desarrollo toma nuestra rama, conecta el backend real y lleva la historia a `develop` (QA) con su propio MR. `integration` nunca se mezcla hacia `develop`.
+
+**Regla de Enzo (2026-12-16): en los productos nada se sube directo a `develop`.** Ni push ni MR. Nuestra rama sale de `origin/integration` y su único MR va a `integration`; no se abre la pareja `_develop`. Llevar la historia a `develop` es de Desarrollo, rama por rama. La única excepción es el knowledge-base, que va directo a `develop`.
 4. Si la micro UI que corresponde existe solo con README, la empezamos nosotros con el estándar de César de las otras micro UI.
 
 El DS tiene su camino: `feature/<tema>` → `develop` (`-qa`) → `release` (`-pre`) → `main`, donde César ejecuta el job manual `publish` y el pipeline crea la etiqueta. Detalle en `flujo-ds`.
@@ -94,7 +96,7 @@ El desarrollo parte de documentación ya generada. Esa etapa tiene su propio orq
 ## Secuencia canónica y sus puertas
 
 1. **Alcance.** Qué cambia, en qué repos, qué depende de qué. Puerta: el usuario valida el alcance si toca el DS o varios repos.
-1b. **Dónde se desarrolla.** Rama nueva desde `origin/integration` cuando el equipo ya trabaja ahí (si no, desde `origin/develop`), en un worktree propio que no sea el del `ng serve`. Datos sin interfaz en `core/`, UI reutilizable en `shared/`, pantalla en `features/` (`angular-product-builder`, B20 a B24). Puerta: `simular_fusion.py` sin choques o con la integración decidida, y la búsqueda de trabajo existente hecha.
+1b. **Dónde se desarrolla.** Rama nueva siempre desde `origin/integration` (nunca desde `develop`), en un worktree propio que no sea el del `ng serve`. Datos sin interfaz en `core/`, UI reutilizable en `shared/`, pantalla en `features/` (`angular-product-builder`, B20 a B24). Puerta: `simular_fusion.py` sin choques o con la integración decidida, y la búsqueda de trabajo existente hecha.
 2. **Encargo de UX.** `ux-a-desarrollo`, modo BAJAR: el PRT con los estados, reglas, textos y datos simulados de cada SCR. Puerta: `validar_prt.py --kb` sin errores; lo pendiente del PO queda en el documento, nunca como rótulo en la UI.
 3. **Construcción.** `angular-product-builder` (o `flujo-ds` si es el DS). Mejoras pequeñas, directas; grandes, delegadas.
 4. **Verificación.** `verificar-calidad` (¿funciona?) y `ux-a-desarrollo`, modo VERIFICAR (¿es lo que decidió el diseño?; lo que cambió vuelve a la SCR, el FLW o el UXR). Puerta: `puertos_libres.py` antes de levantar; módulo verde, `lint` y `test:rules` en cada iteración, y verificado en el navegador. Antes de cada commit: `revisar_capas.py` (`angular-product-builder`) y `revisar_ds.py` (`flujo-producto`).

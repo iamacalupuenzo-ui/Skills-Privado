@@ -222,7 +222,7 @@ export function evaluar(cmd, cwd) {
     if (aProtegida) {
       return ['deny', `git push a la rama protegida ${aProtegida}`,
         'develop, integration, main y release están protegidas: nadie empuja directo, todo entra por merge request y lo fusiona quien revisa.',
-        `Productos: crea CLF_Feature_<historia> desde origin/develop, súbela y abre un MR a integration (DEV) con Luis de revisor. DS: rama feature/<tema> y MR a develop con César.`];
+        `Productos: crea CLF_Feature_<historia> desde origin/integration, súbela y abre un MR a integration (DEV) con Luis de revisor. DS: rama feature/<tema> y MR a develop con César.`];
     }
 
     // Fuera de Comsatel (repo privado de skills en GitHub) Enzo delega: el push pasa sin preguntar (2026-11-28).
