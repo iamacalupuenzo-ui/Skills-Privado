@@ -2,7 +2,7 @@
 name: em-ux-entrega-a-desarrollo
 description: Arma el pase a Desarrollo de un paquete de diseño de Comsatel cuando el prototipo está terminado y deja en la KB un HOF (UX Development Handoff) que enlaza la UXS y dice, por pantalla, qué prototipo se aprobó (código validado o Figma), qué construir o conectar, qué datos simulados reemplazar, qué decisiones respetar y qué falta. Calcula la preparación de cada pantalla desde la SCR (READY, CONDITIONAL o NOT_READY) y no deja pasar un paquete con bloqueos. Úsalo cuando pidan «arma el handoff», «haz el pase a Desarrollo», «¿está listo para desarrollo?» o «cierra el paquete de entrega», o cuando audit_ux.py avise la compuerta G7. No construye ni corrige el prototipo (usa ux-a-desarrollo), no evalúa accesibilidad (usa em-ux-accesibilidad), no valida Figma (usa figma-design-validator) ni aprueba; la aprobación del pase es de Enzo.
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
   origen: "Nació en el catálogo de Ilver; adaptado a la KB de Comsatel el 2026-11-28 sin DTM ni Stitch"
 ---
 
@@ -37,6 +37,7 @@ Declarar el modo, el paquete y las pantallas en la primera línea.
 | Al reunir lo que necesita Desarrollo | `references/armar-el-pase.md` |
 | Al escribir el HOF | `references/anatomia-del-hof.md` |
 | Al ubicar el pase en el flujo o en una compuerta | `references/quien-lo-usa.md` |
+| Al mostrar a Desarrollo un cambio de estado (error, corrección, confirmación) | skill `stageshow` (de terceros): una demo animada que se enlaza desde el HOF |
 | Antes de escribir en la KB | `references/reglas.md` |
 
 Plantilla en `templates/HOF.plantilla.md`; ejemplo resuelto en `examples/HOF-001-resumido.md`.

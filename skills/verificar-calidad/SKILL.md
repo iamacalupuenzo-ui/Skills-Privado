@@ -8,7 +8,7 @@ description: >
   servidores", "revisa en el navegador", "¿pasa todo?" o antes de publicar. No escribe el
   cambio (usa angular-product-builder) ni lo publica (usa flujo-producto o flujo-ds).
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
 ---
 
 # Verificar la calidad
@@ -23,6 +23,7 @@ de pruebas, una medida del navegador o una respuesta de QA. Lo que no se pudo ob
 - `scripts/puertas.py` — corre en orden `lint`, `test:rules` (si existe), `test:ci` y `build` sobre cada punta (exportada con `git archive` e instalada con `npm ci`, sin tocar el repo), resume con cifras y umbral de cobertura, repite sola la prueba que falla para marcar las inestables y separa lo que ya fallaba en la base de lo nuevo. Puerta obligatoria antes del push y del MR (B8).
 - `scripts/puertos_libres.py` — revisa que estén libres los puertos del levantamiento (8082, 4400, 4401, 4202, 3000, 4200, 4201, 4203) y dice qué proceso ocupa cada uno. Antes de levantar servidores (B10). Pruebas de ambos: `python -m unittest discover -s scripts/tests`.
 - `references/axe-movil-y-teclado.md` — cómo medir con axe, en móvil a 390 px y con el teclado en un combobox, con navegador visible y cifras. Leer antes de afirmar «sin violaciones» o «el teclado funciona».
+- `impeccable` (skill de terceros): su detector y su pulido revisan el foco, el tacto a 44 px y los textos de la interfaz. Correrlo al verificar UI, después de axe; sus cifras van al cierre. Si choca con el sistema de diseño, manda el sistema. Evidencia en el estudio `research/2026-12-skills-diseno-ui-terceros.md` de este repositorio.
 - `references/respuesta-de-cierre.md` — estructura única de la respuesta que cierra un paso (resultado, «Lo que hice», «Lo que necesito de ti», «Lo siguiente»). Leer antes de cerrar.
 
 ## GUARD — verificar contexto

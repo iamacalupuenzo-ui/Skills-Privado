@@ -11,7 +11,7 @@ description: >
   Instagram" o "ajusta el video". No diseña ni publica el sitio o la app, ni hace videos
   de otro tipo (usa hyperframes).
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # Videos de producto
@@ -48,6 +48,7 @@ Declarar el modo en la primera línea. Leer su protocolo antes de actuar.
 | Al componer o revisar el video web | `references/estilo-web.md` |
 | Al montar, componer o revisar el video vertical | `references/estilo-telefono.md` |
 | Entrada, cierre y música (los dos formatos) | `references/marca-y-musica.md` |
+| Para animar una interfaz simulada en vez de grabarla | skill `stageshow` (de terceros) |
 | Ante un atajo dudoso | `references/reglas.md` |
 
 Plantillas en `templates/` (web, vertical y montaje); ejemplos reales en `examples/geamedic/` y `examples/cflotas/`.

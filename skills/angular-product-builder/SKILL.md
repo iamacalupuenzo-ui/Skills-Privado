@@ -19,7 +19,7 @@ description: >
   componentes dentro del sistema de diseño, no clona su repositorio y no copia
   sus demos.
 metadata:
-  version: "2.11.2"
+  version: "2.12.0"
 ---
 
 # Angular Product Builder
@@ -51,6 +51,7 @@ Este skill diseña y construye. Versionar, publicar, desplegar y comprobar QA no
 - Versión del producto, MR en pareja, despliegue y diagnóstico de QA: `flujo-producto`.
 - Cambios al Design System y su publicación: `flujo-ds`.
 - Pruebas, navegador y servidores locales: `verificar-calidad`.
+- Calidad visual y de textos (paso 8 de CONSTRUIR): `hallmark` para una pantalla nueva e `impeccable` para pulir una existente, ambos de terceros; ver el estudio `research/2026-12-skills-diseno-ui-terceros.md` de este repositorio.
 
 ## Referencias
 
@@ -252,6 +253,11 @@ evaluar, no se edita.
    recorrido crítico con teclado, foco y mensajes accesibles; una demo del
    sistema de diseño o Storybook puede informar una composición, pero no
    sustituye la evidencia visual e interactiva en el producto consumidor.
+8. **Revisión de calidad visual y de textos.** Pasar `hallmark` en modo
+   revisión si la pantalla es nueva, o `impeccable` (critique y polish) si ya
+   existía. Aplicar solo los hallazgos que respetan el sistema de diseño y la
+   SCR: si uno pide cambiar un token, un componente público o un texto
+   aprobado, se anota como propuesta y no se aplica.
 
 ## Protocolo AUDITAR
 
