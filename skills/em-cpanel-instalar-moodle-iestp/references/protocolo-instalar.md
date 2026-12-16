@@ -59,6 +59,16 @@ primero uno solo cuando cambia el paquete o el script.
   `Fileman/get_file_content` (ya sanitizado). Si la base quedó a medias, no borrarla sin consultar.
 - «la base ya existe y no está en el .env»: alguien la creó; no se toca, consultar a Enzo.
 - Después de un corte, confirmar que no quedó ninguna línea temporal en el cron.
+- **Instalación a medias** (Huaycán, 16/12/2026): si `install.php` falla en la revisión del entorno
+  (por ejemplo, falta intl), el `config.php` ya quedó escrito y volver a correr el paso 4 no sirve.
+  Cuando el servidor cumpla: `ALTER DATABASE <base> utf8mb4_unicode_ci`, pasar la colación del
+  `config.php` de `general_ci` a `unicode_ci` y terminar con `admin/cli/install_database.php
+  --agree-license --lang=es --adminuser --adminpass --adminemail --fullname --shortname` por cron
+  temporal. Luego seguir `--desde 5`.
+- **Usar siempre `scripts/instalar.py` de este skill.** La copia de
+  `Documents\Plataforma IESTP\06 Herramientas\instalar.py` quedó atrasada: el 16/12/2026 se usó en
+  Fe y Alegría 61 y no puso el bloque en `moodle/public` (lib/upgrade.txt daba 200 y faltaba HSTS).
+  Ahora esa copia solo llama a la del skill.
 
 ## 5. Pruebas después de instalar
 
