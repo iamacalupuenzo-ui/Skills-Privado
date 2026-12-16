@@ -65,6 +65,12 @@ primero uno solo cuando cambia el paquete o el script.
   `config.php` de `general_ci` a `unicode_ci` y terminar con `admin/cli/install_database.php
   --agree-license --lang=es --adminuser --adminpass --adminemail --fullname --shortname` por cron
   temporal. Luego seguir `--desde 5`.
+- **Cron con `invaliddatarootpermissions`** (Seoane, 16/12/2026): en un servidor que comparten varias
+  cuentas, `/tmp/requestdir` lo crea la primera instalación y las demás no pueden escribir. El paso 5
+  agrega `$CFG->localrequestdir = $CFG->dataroot . '/localrequest';` al `config.php`. En una
+  instalación anterior, agregarlo con un script guardado en la carpeta de datos y ejecutado por cron
+  temporal (cPanel rechaza líneas de cron con esas comillas), volver a 0440 y comprobar `CRON 0s`.
+- **Cron temporal sin `FIN`**: confirmar que la línea se agregó (`linekey` no vacío) antes de esperar.
 - **Usar siempre `scripts/instalar.py` de este skill.** La copia de
   `Documents\Plataforma IESTP\06 Herramientas\instalar.py` quedó atrasada: el 16/12/2026 se usó en
   Fe y Alegría 61 y no puso el bloque en `moodle/public` (lib/upgrade.txt daba 200 y faltaba HSTS).
