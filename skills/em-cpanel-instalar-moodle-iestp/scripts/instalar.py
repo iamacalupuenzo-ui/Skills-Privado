@@ -26,12 +26,13 @@ import uuid
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from comun import HTACCESS, HTACCESS_PUBLIC, PARTES, PHP84, Cpanel, anexar_env, htaccess_public, respuesta_http  # noqa: E402
+from comun import HTACCESS, HTACCESS_PUBLIC, PARTES, PHP84, Cpanel, anexar_env, htaccess_public, respuesta_http, revisar_fpm  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument('instituto'); ap.add_argument('fq'); ap.add_argument('base'); ap.add_argument('nombre')
 ap.add_argument('--desde', type=int, default=1)
 ap.add_argument('--solo-revisar', action='store_true', help='muestra home, raíz, prefijo y PHP; no escribe nada')
+ap.add_argument('--sin-fpm', action='store_true', help='instala aunque el sitio no tenga PHP-FPM (solo con autorización)')
 a = ap.parse_args()
 
 INST, FQ, BASE, NOMBRE, DESDE = a.instituto, a.fq, a.base.strip('/'), a.nombre, a.desde
@@ -69,6 +70,12 @@ def P(n, titulo):
 def clave(n, sufijo):
     return ''.join(secrets.choice(string.ascii_letters + string.digits) for _ in range(n)) + sufijo
 
+
+# 0. El sitio debe tener PHP-FPM si la cuenta lo usa (si no, error 500 aunque la instalación termine bien)
+ok_fpm, txt_fpm = revisar_fpm(c, FQ)
+log('0. PHP del sitio:', txt_fpm)
+if not ok_fpm and not a.sin_fpm:
+    raise SystemExit('se detiene antes de instalar; usa --sin-fpm solo si Enzo autoriza instalar igual')
 
 # 1. Carpeta de datos y base de datos
 if P(1, 'carpeta de datos y base de datos'):

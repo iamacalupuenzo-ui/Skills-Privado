@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from comun import Cpanel  # noqa: E402
+from comun import Cpanel, revisar_fpm  # noqa: E402
 
 inst, dom = sys.argv[1], sys.argv[2]
 sub = sys.argv[3] if len(sys.argv) > 3 else 'aula'
@@ -22,6 +22,8 @@ if not r.get('status'):
 print(inst, fq, 'creado')
 v = c.uapi('LangPHP/php_set_vhost_versions', version='ea-php84', vhost=fq)
 print('  PHP ea-php84:', 'sí' if v.get('status') else v.get('errors'))
+ok_fpm, txt_fpm = revisar_fpm(c, fq)
+print('  PHP-FPM:', ('ok, ' if ok_fpm else 'FALTA: ') + txt_fpm)
 dr = c.uapi('DomainInfo/single_domain_data', domain=fq)['data']
 print('  raíz:', dr.get('documentroot', '').split(c.usuario + '/', 1)[-1], '| IP:', dr.get('ip'))
 print('  ojo: algunos servidores fuerzan la raíz dentro de public_html/; usa esa ruta como <base> al instalar')

@@ -197,3 +197,25 @@ def estado_http(url, verificar=True):
         return e.code
     except Exception as e:  # noqa: BLE001 — se informa, no se oculta
         return 'error: ' + str(e)[:60]
+
+
+def revisar_fpm(c, fq):
+    """Devuelve (ok, texto). En cuentas que usan PHP-FPM, el sitio de Moodle también debe tenerlo:
+    sin FPM, Apache lo atiende con otra versión y otro usuario, y no puede leer config.php (Villa María, 16/12/2026).
+    Si falta, intenta activarlo; desde cPanel suele no bastar y hay que pedirlo al proveedor (WHM > MultiPHP Manager)."""
+    def leer():
+        return {x['vhost']: (x.get('version'), bool(x.get('php_fpm'))) for x in c.uapi('LangPHP/php_get_vhost_versions')['data']}
+    vh = leer()
+    if fq not in vh:
+        return False, f'{fq} no aparece en MultiPHP'
+    ver, fpm = vh[fq]
+    if fpm:
+        return True, f'{ver} con PHP-FPM'
+    if not any(f for d, (_, f) in vh.items() if d != fq):
+        return True, f'{ver} sin PHP-FPM (la cuenta no usa FPM en ningún sitio)'
+    c.uapi('LangPHP/php_set_vhost_versions', version=ver or 'ea-php84', vhost=fq, php_fpm=1)
+    ver, fpm = leer().get(fq, (ver, False))
+    if fpm:
+        return True, f'{ver} con PHP-FPM (activado ahora)'
+    return False, (f'{fq} usa {ver} sin PHP-FPM y los demás sitios de la cuenta sí lo usan: el sitio daría error 500. '
+                   'Pedir al proveedor PHP-FPM para PHP 8.4 en ese subdominio (WHM > MultiPHP Manager)')
