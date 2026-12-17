@@ -2,7 +2,7 @@
 name: orquestacion-multi-harness
 description: Decide y ejecuta la orquestación de un trabajo entre los harnesses disponibles (Codex, Claude, OpenCode) vía Orca — detecta si el entorno soporta multi-agente, asigna el modelo según la capacidad que requiere cada fase, evita repartir contenido que exige un solo dueño (épica/historia de usuario/caso de uso) y maneja las fallas ya conocidas de la mecánica de Orca. No reemplaza al skill `orchestration` (la mecánica cruda: worker-start, check, recuperación) ni al `product-orchestrator` (el ruteo semántico entre skills dentro de un solo agente) — es la capa de política que decide cuándo usar cada uno.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Orquestación multi-harness
@@ -29,6 +29,7 @@ contenido en cuestión debe repartirse o no. Ejecutas la mecánica delegando en 
 - `references/artifact-locations.md` — convención de dónde va código vs. documentación
 - `references/protocol-multi-harness.md` — protocolo completo cuando se despacha de verdad vía Orca
 - `references/protocol-entorno-unico.md` — protocolo del modo fallback sin Orca
+- `references/arbol-de-espacios.md` — delegar en el árbol de Jarvis: crear el subworker con título, descripción y agente, la segunda vuelta al mismo subworker, y el cierre verificado. Leer antes de delegar.
 - `references/manual-orca.md` — manual práctico: saber si un worker de Codex trabaja de verdad, corregirlo por su terminal y esperar sin gastar tokens
 
 ## GUARD
@@ -86,6 +87,11 @@ Declarar el modo detectado en la primera línea de la respuesta antes de actuar.
   a veces no llega al agente (queda pegado o la pestaña está cerrada). El script lo detecta
   y lo reenvía; si lo reenvió a mano, el resultado se confirma leyendo el archivo de
   reporte, no el `worker_done`. Ver `references/known-issues.md`, «Prompt no entregado».
+
+- **B8 — Delegar dentro del árbol de espacios**: todo trabajo delegado se abre como hijo
+  del espacio que delega, con título `Proyecto · Frente · Punto` y una descripción con el
+  objetivo y el entregable. Una segunda vuelta va al mismo subworker. Ver
+  `references/arbol-de-espacios.md`.
 
 ## Racionalizaciones comunes
 
