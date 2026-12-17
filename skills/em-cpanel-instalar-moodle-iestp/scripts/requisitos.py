@@ -89,5 +89,12 @@ def veredicto(ev):
         if not ver.startswith('ea'):
             avisos.append(f'se usaría {ver} (selector de CloudLinux); revisar que el vhost lo tome')
 
+    fpm = ev.get('php_fpm_por_dominio')
+    if fpm:
+        ver_dom = ev.get('php_por_dominio') or {}
+        validos = [d for d, v in ver_dom.items() if re.sub(r'\D', '', v or '') in PHP_VALIDOS]
+        if any(fpm.values()) and validos and not any(fpm.get(d) for d in validos):
+            avisos.append('PHP-FPM: la cuenta usa FPM, pero ningún sitio con PHP 8.3 u 8.4 lo tiene; '
+                          'si al crear el subdominio queda sin FPM, pedir al proveedor PHP-FPM para 8.4 (WHM)')
     return {'veredicto': 'BLOQUEADO' if bloqueos else 'LISTO', 'php_elegido': ver,
             'bloqueos': bloqueos, 'avisos': avisos}

@@ -9,7 +9,7 @@ description: >
   "crea el subdominio aula", "instala Moodle en <instituto>" o "actualiza el estado de los
   institutos". No diseña el tema ni los manuales (eso es del repo plataforma-educativa).
 metadata:
-  version: "1.2.1"
+  version: "1.3.0"
 ---
 
 # cPanel: instalar Moodle en los IESTP

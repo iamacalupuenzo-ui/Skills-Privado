@@ -71,6 +71,11 @@ primero uno solo cuando cambia el paquete o el script.
   instalación anterior, agregarlo con un script guardado en la carpeta de datos y ejecutado por cron
   temporal (cPanel rechaza líneas de cron con esas comillas), volver a 0440 y comprobar `CRON 0s`.
 - **Cron temporal sin `FIN`**: confirmar que la línea se agregó (`linekey` no vacío) antes de esperar.
+- **Error 500 sin log de PHP y `Permission denied` en `public/config.php`** (Villa María, 16/12/2026):
+  el subdominio quedó con PHP 8.4 sin PHP-FPM y el resto de la cuenta usa FPM con 8.5; Apache lo atiende
+  con otra versión y otro usuario. Desde cPanel no se activa: pedir al proveedor PHP-FPM para 8.4
+  (WHM > MultiPHP Manager). El paso 0 del instalador y `crear_subdominio.py` ya lo revisan; el
+  instalador se detiene salvo `--sin-fpm` con autorización de Enzo.
 - **Usar siempre `scripts/instalar.py` de este skill.** La copia de
   `Documents\Plataforma IESTP\06 Herramientas\instalar.py` quedó atrasada: el 16/12/2026 se usó en
   Fe y Alegría 61 y no puso el bloque en `moodle/public` (lib/upgrade.txt daba 200 y faltaba HSTS).

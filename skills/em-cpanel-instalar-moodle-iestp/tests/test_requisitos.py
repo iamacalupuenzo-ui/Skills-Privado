@@ -27,6 +27,16 @@ class Veredicto(unittest.TestCase):
         self.assertEqual(r['veredicto'], 'LISTO')
         self.assertEqual(r['php_elegido'], 'ea84')
 
+    def test_sin_fpm_en_84_avisa(self):
+        r = veredicto(base(php_por_dominio={'web': 'ea-php85', 'campus': 'ea-php84'},
+                           php_fpm_por_dominio={'web': True, 'campus': False}))
+        self.assertTrue(any('PHP-FPM' in x for x in r['avisos']))
+
+    def test_fpm_en_84_no_avisa(self):
+        r = veredicto(base(php_por_dominio={'web': 'ea-php85', 'aula': 'ea-php84'},
+                           php_fpm_por_dominio={'web': True, 'aula': True}))
+        self.assertFalse(any('PHP-FPM' in x for x in r['avisos']))
+
     def test_mariadb_vieja_bloquea(self):
         r = veredicto(base(base_datos='mariadb 10.6.21'))
         self.assertEqual(r['veredicto'], 'BLOQUEADO')

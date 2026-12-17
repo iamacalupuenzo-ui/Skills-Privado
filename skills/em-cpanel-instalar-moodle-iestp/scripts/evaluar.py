@@ -49,6 +49,7 @@ def evaluar(inst, con_ext=True):
                 'adicionales': d.get('addon_domains') or []}
     ev['dominios'] = intento('dominios', dominios)
     ev['php_por_dominio'] = intento('php por dominio', lambda: {x['vhost']: x['version'] for x in c.uapi('LangPHP/php_get_vhost_versions')['data']})
+    ev['php_fpm_por_dominio'] = intento('php-fpm por dominio', lambda: {x['vhost']: bool(x.get('php_fpm')) for x in c.uapi('LangPHP/php_get_vhost_versions')['data']})
     ev['bases'] = intento('bases', lambda: len(c.uapi('Mysql/list_databases')['data']))
     ev['prefijo_bd'] = intento('prefijo', lambda: c.uapi('Mysql/get_restrictions')['data'].get('prefix'))
     ev['public_html'] = intento('public_html', lambda: sorted(c.listar('public_html')))

@@ -7,6 +7,7 @@ Leer en EVALUAR y antes de decir a Enzo que un instituto está listo o bloqueado
 | Pieza | Exigido | Bloquea si |
 |---|---|---|
 | PHP | 8.3 u 8.4 (se instala con ea-php84) | No hay 8.3 ni 8.4; 8.5 no sirve |
+| PHP-FPM | El sitio de Moodle con FPM si la cuenta lo usa en sus otros sitios | Sin FPM: error 500; lo activa el proveedor desde WHM (aviso en la evaluación, bloqueo en el instalador) |
 | Base de datos | MariaDB 11.4 o superior | MariaDB 10.x o MySQL |
 | Disco libre | 20 GB como mínimo (aviso bajo 30) | Menos de 20 GB libres |
 
