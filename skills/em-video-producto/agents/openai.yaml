@@ -1,4 +1,4 @@
 interface:
   display_name: "Videos de producto"
-  short_description: "Graba y compone videos de producto: antes y después web y demostraciones verticales de apps en el teléfono"
+  short_description: "Graba y compone videos de producto: antes y después web, tutoriales con voz y demostraciones verticales de apps"
   default_prompt: "Usa $em-video-producto para grabar el producto con ritmo humano y armar el video con la marca de enke."

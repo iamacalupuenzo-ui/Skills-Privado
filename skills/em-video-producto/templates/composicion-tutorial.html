@@ -1,0 +1,135 @@
+<!doctype html>
+<!--
+  Plantilla del modo TUTORIAL de em-video-producto. No se edita a mano: armar_tutorial.mjs
+  reemplaza cada marcador entre llaves dobles con los datos de <video>/video.json.
+  Es un video de capacitación, no de marca: la plataforma ocupa casi toda la pantalla (1824 × 953),
+  arriba va el paso, y los resaltados numerados señalan el punto exacto, como los números de las guías.
+  Línea de tiempo: marca 0–2,2 s; título del video 2,4–5,4 s; la ventana sube en 5,6 s y la toma
+  empieza en INICIO_TOMA (6,2 s); un título por paso; resaltados y acercamientos; cierre con la marca.
+-->
+<html lang="es" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>{{CODIGO}} - {{TITULO}}</title>
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Marca"; src: url("assets/fonts/PublicSans-500.woff2") format("woff2"); font-weight: 500; }
+      @font-face { font-family: "Marca"; src: url("assets/fonts/PublicSans-600.woff2") format("woff2"); font-weight: 600; }
+      :root { --ground: #e6eef8; --ink: #0e1a2b; --soft: #4a5560; --accent: #1d4e89; --oro: #f2a900; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: "Marca", sans-serif; color: var(--ink); }
+      .full { position: absolute; inset: 0; }
+      #fondo { background: var(--ground); }
+      .centro { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      .marca { display: block; width: 640px; height: 118px; }
+      #portada { gap: 18px; }
+      #chip { font-weight: 600; font-size: 20px; color: var(--accent); background: #fff; border-radius: 999px; padding: 8px 20px; opacity: 0; }
+      #chip b { color: var(--oro); }
+      .grande { font-weight: 500; font-size: 46px; letter-spacing: -0.025em; line-height: 1.15; text-align: center; }
+      .m { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+      .w { display: inline-block; }
+      .paso { position: absolute; left: 36px; top: 26px; z-index: 20; padding: 6px 18px 6px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.94); box-shadow: 0 6px 20px -10px rgba(14, 26, 43, 0.35); display: flex; align-items: center; gap: 16px; white-space: nowrap; opacity: 0; }
+      .paso .n { font-weight: 600; font-size: 18px; color: #fff; background: var(--accent); border-radius: 999px; padding: 6px 14px; }
+      .paso .titulo { font-weight: 600; font-size: 32px; line-height: 1.1; letter-spacing: -0.03em; }
+      #dominio { position: absolute; z-index: 20; right: 48px; top: 34px; height: 38px; padding: 0 18px 0 40px; border-radius: 19px; background: #fff; font-size: 18px; line-height: 38px; color: var(--soft); opacity: 0; }
+      #dominio svg { position: absolute; left: 16px; top: 11px; width: 14px; height: 16px; }
+      #ventana { position: absolute; left: 48px; top: 104px; width: 1824px; height: 953px; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(29, 78, 137, 0.12), 0 24px 60px -30px rgba(29, 78, 137, 0.35); }
+      #lienzo { position: absolute; left: 0; top: 0; width: 1824px; height: 953px; overflow: hidden; }
+      #lienzo > img, #lienzo > video { position: absolute; left: 0; top: 0; width: 1824px; height: 953px; }
+      .resalta { position: absolute; border: 4px solid var(--oro); border-radius: 10px; box-shadow: 0 0 0 4000px rgba(14, 26, 43, 0.32); opacity: 0; z-index: 5; }
+      .resalta b { position: absolute; left: -20px; top: -20px; width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 600; font-size: 20px; line-height: 36px; text-align: center; box-shadow: 0 0 0 3px #fff; }
+      #outro { opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{{DURACION}}" data-width="1920" data-height="1080">
+      <div id="fondo" class="full"></div>
+
+      <div id="entrada" class="full centro">
+        <img class="marca" id="marca1" src="assets/marca.svg" alt="" />
+      </div>
+      <div id="portada" class="full centro">
+        <p id="chip">{{CODIGO}} <b>·</b> {{ROL}}</p>
+        <p class="grande palabras" id="titulo">{{TITULO}}</p>
+      </div>
+
+{{PASOS_HTML}}
+
+      <p id="dominio"><svg viewBox="0 0 14 16"><path d="M3 7V5a4 4 0 0 1 8 0v2h1v9H2V7zm2 0h4V5a2 2 0 0 0-4 0z" fill="#4a5560"/></svg>{{DOMINIO}}</p>
+      <div id="ventana" data-layout-allow-overflow>
+        <div id="lienzo">
+          <img src="assets/toma-0.jpg" alt="" />
+          <video id="v-toma" class="clip" data-start="{{INICIO_TOMA}}" data-duration="{{TOMA_DURACION}}" data-media-start="0" data-track-index="1" src="assets/toma.mp4" muted playsinline></video>
+{{RESALTA_HTML}}
+        </div>
+      </div>
+
+{{VOZ_HTML}}
+      <audio id="musica" class="clip" data-start="0" data-duration="{{DURACION}}" data-track-index="2" data-volume="0.3" data-fade-out="3" src="assets/audio/musica.m4a"></audio>
+      <div id="outro" class="full centro">
+        <img class="marca" id="marca2" src="assets/marca.svg" alt="" />
+      </div>
+    </div>
+    <script>
+      // Divide en palabras los textos con clase «palabras» (cada palabra sube desde una máscara).
+      document.querySelectorAll(".palabras").forEach((el) => {
+        el.innerHTML = el.textContent.trim().split(/\s+/).map((w) => `<span class="m"><span class="w">${w}</span></span>`).join(" ");
+      });
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const EM = "expo.out";
+      const to = (s, v, t) => tl.to(s, v, t);
+      const paso = (id, a, b) => {
+        tl.set(id, { opacity: 1 }, a);
+        tl.fromTo(id + " .n", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.6, ease: EM }, a);
+        tl.fromTo(id + " .w", { yPercent: 110 }, { yPercent: 0, duration: 0.8, ease: EM, stagger: 0.05 }, a + 0.08);
+        to(id + " .w", { yPercent: -110, duration: 0.34, ease: "power2.in", stagger: 0.02 }, b);
+        to(id + " .n", { opacity: 0, duration: 0.3, ease: "power2.in" }, b + 0.05);
+        to(id, { opacity: 0, duration: 0.3, ease: "power2.in" }, b + 0.15); // también la píldora blanca
+      };
+      // Resaltado: marco dorado con número sobre el punto exacto; oscurece suavemente el resto.
+      const resalta = (id, a, b) => {
+        tl.fromTo(id, { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 0.45, ease: EM }, a);
+        to(id, { opacity: 0, duration: 0.3, ease: "power2.in" }, b);
+      };
+      // Acercamiento: lleva el punto (x, y) del lienzo (px de 1824 × 953) hacia el centro y lo agranda.
+      const acerca = (a, b, x, y, s) => {
+        // Centra el punto y luego limita el desplazamiento para que no se vean los bordes de la ventana.
+        const lim = (v, min, max) => Math.min(max, Math.max(min, v));
+        const tx = lim(960 - (48 + x), 1920 - 48 - x * (1 - s) - 1824 * s, -48 - x * (1 - s));
+        const ty = lim(560 - (104 + y), 1080 - 104 - y * (1 - s) - 953 * s, -104 - y * (1 - s));
+        tl.set("#ventana", { transformOrigin: `${x}px ${y}px` }, a);
+        to("#ventana", { scale: s, x: tx, y: ty, duration: 1.1, ease: "power3.inOut" }, a);
+        to("#ventana", { scale: 1, x: 0, y: 0, duration: 1.0, ease: "power3.inOut" }, b);
+      };
+
+      tl.set("#ventana", { y: 1000 }, 0);
+
+      // Marca (0–2,2 s)
+      tl.fromTo("#marca1", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.9, ease: EM }, 0.15);
+      to("#marca1", { opacity: 0, y: -14, duration: 0.4, ease: "power2.in" }, 1.9);
+
+      // Título del video (2,4–5,4 s)
+      tl.fromTo("#chip", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.7, ease: EM }, 2.4);
+      tl.fromTo("#titulo .w", { yPercent: 110 }, { yPercent: 0, duration: 0.85, ease: EM, stagger: 0.06 }, 2.55);
+      to("#chip", { opacity: 0, y: -10, duration: 0.35, ease: "power2.in" }, 5.1);
+      to("#titulo .w", { yPercent: -110, duration: 0.35, ease: "power2.in", stagger: 0.02 }, 5.1);
+
+      // Toma: la ventana sube, aparece la dirección y cada paso se titula con los tiempos del montaje
+      to("#ventana", { y: 0, duration: 1.2, ease: EM }, 5.6);
+      tl.fromTo("#dominio", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 6.2);
+      to("#dominio", { opacity: 0, duration: 0.4 }, {{CIERRE}} - 0.3);
+{{PASOS_JS}}
+{{RESALTA_JS}}
+{{ACERCA_JS}}
+
+      // Cierre ({{CIERRE}}): sale la ventana y vuelve la marca, sin texto adicional
+      to("#ventana", { y: 1000, duration: 0.9, ease: "power3.in" }, {{CIERRE}});
+      tl.set("#outro", { opacity: 1 }, {{CIERRE}} + 0.8);
+      tl.fromTo("#marca2", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 1.0, ease: EM }, {{CIERRE}} + 0.9);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
