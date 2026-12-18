@@ -2,7 +2,7 @@
 
 | Regla | Atajo previsible | Qué hacer |
 |---|---|---|
-| B1 Chrome al frente | Grabar con Chrome detrás para no molestar | Avisar a Enzo y grabar con la pestaña visible; en segundo plano sale congelado |
+| B1 Grabar sin molestar | Grabar con `grabar_ventana.ps1` el Chrome de Enzo en segundo plano, o abrirle ventanas mientras trabaja | Si el sitio está publicado, `grabar_sitio.mjs` sin interfaz; si es una vista previa con sesión, avisar y grabar su Chrome al frente (detrás sale congelado) |
 | B2 «Antes» primero | Publicar y luego intentar capturar el sitio antiguo | Fotografiar el sitio publicado antes de cualquier publicación |
 | B3 No mover al usuario | Cambiar de pestaña o de página por él | Pedirle que deje visible la pestaña; si el script dice «Interrumpido», preguntar |
 | B4 No publicar | Publicar el sitio para grabarlo «en producción» | Grabar la vista previa; publicar solo si Enzo lo pide |

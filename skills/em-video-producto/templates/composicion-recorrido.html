@@ -1,0 +1,119 @@
+<!doctype html>
+<!--
+  Plantilla del modo RECORRIDO (references/protocolo-recorrido.md). Reemplaza cada {{MARCADOR}}.
+  Tiempos: la toma empieza en 3 s; los títulos y el cierre se calculan con el total del montaje.
+  La toma es una sola (assets/recorrido.mp4, montada con montar.py a <= 1,35x) y ya trae el cursor,
+  el hover y el clic grabados; la composición solo pone la ventana, los títulos, la entrada y el cierre.
+-->
+<html lang="es" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>{{CLIENTE}}: recorrido del sitio</title>
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Marca"; src: url("assets/fonts/{{FUENTE}}-500.woff2") format("woff2"); font-weight: 500; }
+      @font-face { font-family: "Marca"; src: url("assets/fonts/{{FUENTE}}-600.woff2") format("woff2"); font-weight: 600; }
+      :root { --ground: {{COLOR_FONDO}}; --ink: #0e121a; --soft: #4b5260; --accent: {{COLOR_MARCA}}; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: "Marca", sans-serif; color: var(--ink); }
+      .full { position: absolute; inset: 0; }
+      #fondo { background: var(--ground); }
+      #intro, #outro { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      #dupla { display: flex; align-items: center; gap: 44px; }
+      #ee-in { width: 118px; height: 60px; overflow: hidden; }
+      #ee-in img { display: block; width: 118px; height: 60px; }
+      #raya { display: block; width: 2px; height: 78px; background: rgba(14, 18, 26, 0.22); transform-origin: 50% 50%; }
+      #logo1 { display: block; width: 300px; }
+      #outro { opacity: 0; }
+      #logo2 { display: block; width: 340px; }
+      .m { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+      .w { display: inline-block; }
+      .titulo { position: absolute; left: 200px; top: 96px; font-weight: 600; font-size: 32px; line-height: 1.1; letter-spacing: -0.03em; white-space: nowrap; opacity: 0; }
+      #ventana { position: absolute; left: 200px; top: 160px; width: 1520px; height: 839px; border-radius: 18px; overflow: hidden; background: #0e121a; box-shadow: 0 40px 90px -30px rgba(10, 58, 120, 0.35); }
+      #barra { position: absolute; left: 0; top: 0; width: 100%; height: 45px; background: #fff; border-bottom: 1px solid #e1e8f2; z-index: 9; }
+      #barra span { position: absolute; top: 16px; width: 13px; height: 13px; border-radius: 50%; background: #cfdcec; }
+      #barra em { position: absolute; left: 50%; top: 8px; width: 420px; margin-left: -210px; height: 29px; border-radius: 15px; background: #f4f6fa; font-style: normal; font-size: 16px; line-height: 29px; text-align: center; color: var(--soft); }
+      #lienzo { position: absolute; left: 0; top: 45px; width: 1520px; height: 794px; overflow: hidden; }
+      #lienzo > img, #lienzo > video { position: absolute; left: 0; top: 0; width: 1520px; height: 794px; }
+      #firma { position: absolute; left: 754px; top: 0; width: 420px; height: 1080px; opacity: 0; }
+      #iso { position: absolute; left: 0; top: 478px; width: 420px; height: 124px; }
+      .pz { position: absolute; inset: 0; }
+      .pz img { position: absolute; left: 0; top: 0; width: 420px; height: 124px; }
+      #pz-e1 { clip-path: inset(0 50.9% 0 18.5%); } #pz-e2 { clip-path: inset(0 19.4% 0 49.1%); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{{DURACION}}" data-width="1920" data-height="1080">
+      <div id="fondo" class="full"></div>
+
+      <div id="intro" class="full">
+        <div id="dupla">
+          <div id="ee-in"><img src="assets/enke/enke-ee.png" alt="" /></div>
+          <span id="raya"></span>
+          <img id="logo1" src="assets/logo.svg" alt="" />
+        </div>
+      </div>
+
+      <p class="titulo" id="t1"><span class="m"><span class="w">{{TITULO_1}}</span></span></p>
+      <p class="titulo" id="t2"><span class="m"><span class="w">{{TITULO_2}}</span></span></p>
+      <p class="titulo" id="t3"><span class="m"><span class="w">{{TITULO_3}}</span></span></p>
+      <p class="titulo" id="t4"><span class="m"><span class="w">{{TITULO_4}}</span></span></p>
+
+      <div id="ventana" data-layout-allow-overflow>
+        <div id="barra"><span style="left: 20px"></span><span style="left: 42px"></span><span style="left: 64px"></span><em>{{DOMINIO}}</em></div>
+        <div id="lienzo">
+          <img src="assets/recorrido-0.jpg" alt="" />
+          <video id="v-recorrido" class="clip" data-start="3" data-duration="{{TOMA_DURACION}}" data-media-start="0" data-track-index="1" src="assets/recorrido.mp4" muted playsinline></video>
+        </div>
+      </div>
+
+      <audio id="musica" class="clip" data-start="0" data-duration="{{DURACION}}" data-track-index="2" data-volume="0.9" data-fade-out="3" src="assets/audio/musica.m4a"></audio>
+      <div id="outro" class="full">
+        <img id="logo2" src="assets/logo.svg" alt="" />
+      </div>
+      <div id="firma">
+        <div id="iso">
+          <div class="pz" id="pz-e1"><img src="assets/enke/enke-iso.png" alt="" /></div>
+          <div class="pz" id="pz-e2"><img src="assets/enke/enke-iso.png" alt="" /></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const EM = "expo.out";
+      const to = (s, v, t) => tl.to(s, v, t);
+      const titulo = (id, a, b) => {
+        tl.set(id, { opacity: 1 }, a);
+        tl.fromTo(id + " .w", { yPercent: 110 }, { yPercent: 0, duration: 0.8, ease: EM }, a);
+        to(id + " .w", { yPercent: -110, duration: 0.34, ease: "power2.in" }, b);
+      };
+
+      tl.set("#ventana", { y: 960 }, 0);
+
+      // Entrada (0-3 s): «ee │ cliente»
+      tl.fromTo("#ee-in img", { yPercent: 110 }, { yPercent: 0, duration: 0.9, ease: EM }, 0.2);
+      tl.fromTo("#raya", { scaleY: 0 }, { scaleY: 1, duration: 0.7, ease: "power3.out" }, 0.55);
+      tl.fromTo("#logo1", { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: 0.9, ease: EM }, 0.75);
+      to("#dupla", { opacity: 0, y: -14, duration: 0.4, ease: "power2.in" }, 2.6);
+
+      // Recorrido: la ventana sube con el preloader del sitio; la toma empieza en 3 s
+      to("#ventana", { y: 0, duration: 1.3, ease: EM }, 3.0);
+      titulo("#t1", 4.0, {{T1_FIN}});
+      titulo("#t2", {{T2_INICIO}}, {{T2_FIN}});
+      titulo("#t3", {{T3_INICIO}}, {{T3_FIN}});
+      titulo("#t4", {{T4_INICIO}}, {{T4_FIN}});
+
+      // Cierre ({{CIERRE}} = 3 + toma - 0,9; DURACION = CIERRE + 6,5): sale la ventana, logo del cliente y luego solo los ojitos
+      to("#ventana", { y: 980, duration: 0.9, ease: "power3.in" }, {{CIERRE}});
+      tl.set("#outro", { opacity: 1 }, {{CIERRE}} + 0.8);
+      tl.fromTo("#logo2", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 1.1, ease: EM }, {{CIERRE}} + 0.9);
+      to("#logo2", { opacity: 0, y: -14, duration: 0.45, ease: "power2.in" }, {{CIERRE}} + 3.3);
+      tl.set("#firma", { opacity: 1 }, {{CIERRE}} + 3.8);
+      tl.fromTo(["#pz-e1 img", "#pz-e2 img"], { yPercent: 110 }, { yPercent: 0, duration: 0.9, ease: EM, stagger: 0.08 }, {{CIERRE}} + 3.9);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

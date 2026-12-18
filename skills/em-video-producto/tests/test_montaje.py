@@ -18,6 +18,12 @@ class Plan(unittest.TestCase):
         self.assertAlmostEqual(total, 9.65 + 10.0 + 1.4)
         self.assertAlmostEqual(tramos[1]["congela_desde"], 9.65 + 10.0)
 
+    def test_recorrido_sin_fundido_suma_tramos(self):
+        cfg = json.loads(json.dumps(CFG)); cfg["fundido"] = 0
+        dur, inicio, total, _ = planear(cfg)
+        self.assertAlmostEqual(inicio[1], 10.0)
+        self.assertAlmostEqual(total, 10.0 + 10.0 + 1.4)
+
     def test_rechaza_velocidad_mecanica(self):
         cfg = json.loads(json.dumps(CFG)); cfg["tramos"][1][4] = 3.0
         with self.assertRaises(ValueError):

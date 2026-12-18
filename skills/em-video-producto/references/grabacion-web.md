@@ -1,7 +1,7 @@
 # Grabación del sitio en el computador
 
 Se lee en los pasos 2 y 3 del protocolo. Resume lo que funcionó y lo que falló al
-grabar GEAMEDIC en Windows con el Chrome del usuario.
+grabar GEAMEDIC (Chrome del usuario) e Ivendario (Chrome sin interfaz) en Windows.
 
 ## Índice
 
@@ -11,6 +11,7 @@ grabar GEAMEDIC en Windows con el Chrome del usuario.
 4. Pasos de grabar_ventana.ps1
 5. Sincronizar el clic con el video
 6. Lo que no funciona
+7. Sin pantalla: grabar_sitio.mjs
 
 ## 1. Qué se graba y con qué
 
@@ -19,6 +20,7 @@ grabar GEAMEDIC en Windows con el Chrome del usuario.
 | Página antigua completa | `scripts/fotografiar_sitio.mjs` (Playwright con el Chrome instalado) | Tramos `antes-NN-Y.png` |
 | Página nueva completa | `scripts/grabar_ventana.ps1` con `paso` | Tramos `ahora-NN-Y.png` |
 | Animaciones, menú, cambio de idioma | `scripts/grabar_ventana.ps1` con `graba` | `NOMBRE.mp4` a 60 fps |
+| Sitio publicado, recorrido o animaciones | `scripts/grabar_sitio.mjs` (sin interfaz, sección 7) | `NOMBRE.mp4` a 60 fps y registro |
 | Página larga en una imagen | `scripts/unir_tramos.mjs` | `antes.jpg`, `ahora.jpg` |
 
 Las dos versiones deben tener **el mismo ancho de vista** (en GEAMEDIC, 1904 × 910) para
@@ -40,7 +42,8 @@ repita en la imagen larga. Medirlo en el primer tramo.
 ## 3. El «ahora»: versión nueva en el Chrome del usuario
 
 La versión nueva suele estar en borrador (vista previa de Framer, staging), con la sesión
-del usuario. Por eso se graba **su** Chrome, no un navegador automatizado.
+del usuario. Por eso se graba **su** Chrome, no un navegador automatizado. Si la versión
+nueva ya tiene una URL pública, usar la sección 7: no ocupa la pantalla de Enzo.
 
 1. Pedir a Enzo que deje **visible la pestaña** de la vista previa y no use el mouse
    mientras dura la toma (unos segundos por toma). Anunciar que Chrome pasará al frente.
@@ -81,10 +84,28 @@ powershell -File scripts/grabar_ventana.ps1 -Titulo "GEAMEDIC 2026" -Salida toma
    después del pulso del cursor (`pulsa(t)`), unos 0,2 s.
 
 ## 6. Lo que no funciona
+7. Sin pantalla: grabar_sitio.mjs
 
-- **Chrome en segundo plano**: deja de repintar y la toma sale congelada. Siempre al frente.
+- **Chrome en segundo plano** (con `grabar_ventana.ps1`): deja de repintar y la toma sale congelada. Siempre al frente.
+- **Chrome en modo `--app`**: no expone la página desplazable a UI Automation y el script
+  no la encuentra. Tampoco sirve si hay dos ventanas con el mismo título: toma la primera.
 - **`SetScrollPercent` mientras se graba**: salta de golpe. Usar `rueda`.
 - **Captura por `gfxcapture`**: no entrega cuadros. Usar `ddagrab` (lo hace el script).
 - **Clics por coordenadas en otras apps en segundo plano**: no llegan. El script activa Chrome.
 - **Pantalla con escala distinta de 100 %**: revisar la línea `vista:` que imprime el script;
   si el tamaño no coincide con lo esperado, ajustar las coordenadas.
+
+## 7. Sin pantalla: grabar_sitio.mjs
+
+Chrome sin interfaz (Playwright) con captura por CDP (`Page.startScreencast`): el sitio
+anima aunque nadie lo mire, no abre ventanas ni mueve el mouse de Enzo, y entrega ~50 fps
+reales que el script vuelve 60 fps constantes. Lo prefiere Enzo cuando el sitio está publicado.
+
+- Copiarlo a la carpeta del proyecto con `npm i playwright-core`; guion y pasos en su cabecera.
+- Oculta el sello «Made in Framer», la barra de edición de Framer y la barra de desplazamiento,
+  y dibuja el cursor dentro de la página (pulsa a 0,82 al hacer clic): no hace falta
+  sincronizarlo después. Decirle a Enzo que el sello se ocultó solo en la grabación.
+- Vista por defecto 1424 × 744 con nitidez 1,5×; salida de 1520 px de ancho.
+- `rueda` tarda cerca del doble de lo indicado; el registro trae los tiempos reales.
+- Para algo con tiempo propio (carrusel, contador), medir su ciclo antes con un script corto
+  de Playwright y esperar un ciclo completo.

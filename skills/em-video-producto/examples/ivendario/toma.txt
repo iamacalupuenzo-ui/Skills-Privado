@@ -1,0 +1,30 @@
+# Toma 4: home completo de arriba abajo (vista 1424 x 744)
+espera 4800          # preloader y fundido de entrada
+iratexto 1100 Cobra con Yape, Plin
+espera 1300          # el anuncio se oscurece en azul
+iratexto 800 Ver planes
+espera 1000          # el botón cambia de tono
+ir 1385 430 900
+rueda 541 2000       # los tres teléfonos completos bajo el menú
+espera 12500         # pasan los tres estados (Inicio, Gastos, Hoy), cada uno con su tarjeta
+rueda 509 1800       # statement se ilumina
+espera 400
+rueda 250 1500
+espera 1200
+rueda 600 1900       # funciones
+espera 2200
+rueda 850 2000       # cifras: ondas, sin pausa larga
+espera 1300
+rueda 670 1900       # planes
+espera 1800
+rueda 840 2100       # preguntas
+espera 1300          # título de Preguntas completo
+rueda 170 1000       # deja ver los chips
+espera 500
+iratexto 1100 ¿Puedo cobrar con Yape o Plin?
+espera 800           # chip gris a celeste
+clic
+espera 4000          # burbuja azul y respuesta
+ir 1385 430 900
+rueda 800 2200       # footer
+espera 2800
