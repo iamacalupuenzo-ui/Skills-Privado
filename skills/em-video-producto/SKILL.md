@@ -2,17 +2,19 @@
 name: em-video-producto
 description: >
   Produce videos de producto con calidad de estudio: el antes y después de un sitio web
-  o su recorrido de arriba abajo (horizontal, para el cliente) y la demostración de una
-  app o un sitio en el teléfono (vertical, para Instagram y WhatsApp). Graba con ritmo de
-  persona (Chrome sin interfaz en segundo plano, Chrome al frente o scrcpy en el
-  teléfono), monta casi a velocidad real, compone en HyperFrames con marco real del
-  teléfono, toques visibles, acercamientos, la marca de enke y música propia, y
-  renderiza el MP4. Usar cuando pidan "haz el video del antes y después", "haz el
-  recorrido del home", "graba la app para un video", "haz un video vertical del sitio
-  para Instagram" o "ajusta el video". No diseña ni publica el sitio o la app, ni hace
-  videos de otro tipo (usa hyperframes).
+  o su recorrido de arriba abajo (horizontal, para el cliente), los tutoriales paso a
+  paso de una plataforma web (guía con voz en off, recuadros numerados y música muy
+  baja) y la demostración de una app o un sitio en el teléfono (vertical, para Instagram
+  y WhatsApp). Graba con ritmo de persona (Chrome sin interfaz en segundo plano, Chrome
+  al frente o scrcpy en el teléfono), monta casi a velocidad real, compone en
+  HyperFrames con marco real del teléfono, toques visibles, acercamientos, la marca de
+  enke y música propia, y renderiza el MP4. Usar cuando pidan "haz el video del antes y
+  después", "haz el recorrido del home", "haz los videos tutoriales de la plataforma",
+  "graba la app para un video", "haz un video vertical del sitio para Instagram" o
+  "ajusta el video". No diseña ni publica el sitio o la app, ni hace videos de otro tipo
+  (usa hyperframes).
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
 ---
 
 # Videos de producto
@@ -39,6 +41,7 @@ Declarar el modo en la primera línea. Leer su protocolo antes de actuar.
 |---|---|---|
 | `WEB` | «antes y después», «mejoras del sitio», video horizontal para el cliente | `references/protocolo-web.md` |
 | `RECORRIDO` | «recorrido del home», «video del sitio de arriba abajo», animaciones y hovers sin «antes» | `references/protocolo-recorrido.md` |
+| `TUTORIAL` | «videos tutoriales», «video de guía o capacitación», «paso a paso para estudiantes o docentes», con voz en off | `references/protocolo-tutorial.md` |
 | `TELÉFONO` | «video de la app», «graba el flujo en el teléfono», «vertical para Instagram o WhatsApp», sitio en el teléfono | `references/protocolo-telefono.md` |
 | `AJUSTAR` | «cambia el video», «la barra se ve cortada», «quita la palabra», hay un `index.html` previo | `references/protocolo-ajustar.md` |
 
@@ -54,13 +57,16 @@ Declarar el modo en la primera línea. Leer su protocolo antes de actuar.
 | Para animar una interfaz simulada en vez de grabarla | skill `stageshow` (de terceros) |
 | Ante un atajo dudoso | `references/reglas.md` |
 
-Plantillas en `templates/` (web, recorrido, vertical y montaje); ejemplos reales en `examples/geamedic/`, `examples/ivendario/` y `examples/cflotas/`.
+Plantillas en `templates/` (web, recorrido, tutorial, vertical y montaje); ejemplos reales en `examples/geamedic/`, `examples/ivendario/` y `examples/cflotas/`.
 
 ## Scripts
 
 ```bash
 # Web: fotografiar_sitio.mjs, grabar_ventana.ps1 y unir_tramos.mjs (uso en grabacion-web.md)
 node scripts/grabar_sitio.mjs <url> <guion.txt> <salida> [ensayo]   # sin pantalla (protocolo-recorrido.md)
+node scripts/grabar_tutorial.mjs <url> <guion.txt> <salida> [ensayo]   # tutorial: escribe, clic por texto, cuentas
+node scripts/voz_kokoro.mjs <frases.txt> <carpeta>     # voz en off local (Kokoro ef_dora)
+node scripts/armar_tutorial.mjs <video> <plantilla>    # video.json → index.html; adelanta la voz 0,5 s
 bash scripts/toma_telefono.sh ensayo|grabar <pasos.sh>     # usa scripts/adb-ui.sh
 python scripts/montar_toma.py <montaje.json>     # "fundido": 0 para un recorrido continuo
 python scripts/insertar_toques.py <index.html> <montaje.json> [--inicio 1.4]
@@ -90,6 +96,7 @@ Detalle en `references/reglas.md`.
 - **B16** — Marco real del teléfono (Android Studio), del mismo sistema que la app.
 - **B17** — La barra de estado no tiene fondo propio: solo cambia el color de los íconos.
 - **B18** — Proyectos y renders en `E:\` (SSD); `D:\` si falta.
+- **B19–B21** — Tutorial: lo que gasta datos se ensaya sin pulsar y se graba una vez; ninguna clave en pantalla, guion ni archivo; la voz dice lo que se ve y el MP4 se revisa entero.
 
 ## Cierre
 

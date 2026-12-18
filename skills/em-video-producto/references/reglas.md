@@ -20,3 +20,6 @@
 | B16 Dispositivo real | Marco dibujado con CSS o un iPhone para una app Android | Marco oficial de Android Studio del mismo formato |
 | B17 Barra sin fondo | Velo blanco fijo que corta las hojas oscuras | Solo cambiar el color de los íconos según lo que hay debajo |
 | B18 Disco rápido | Dejar tomas y renders en C: | Proyectos y salidas en `E:\` (o `D:\` si falta E:) |
+| B19 Una sola vez | Repetir el envío de una tarea o una solicitud hasta que la toma salga bien | Ensayo hasta el botón sin pulsarlo, `espera_texto` del resultado y, si falla, pedir que repongan el dato |
+| B20 Claves fuera de todo | Escribir la contraseña en el guion o mostrarla «un segundo» | `clave cuenta:U` o `clave nueva`; el campo sale desenfocado y los `sesion*.json` se borran |
+| B21 Voz y pantalla iguales | Entregar con textos viejos de la plataforma o una toma vieja en una transición | Mosaico del MP4 final entero contra la pantalla actual; regrabar solo las tomas de lectura |

@@ -273,6 +273,32 @@
         "references/protocolo-recorrido.md",
         "references/grabacion-web.md"
       ]
+    },
+    {
+      "id": 13,
+      "name": "Tutoriales paso a paso de una plataforma",
+      "tipo": "ruta",
+      "prompt": "Haz los videos tutoriales de la plataforma del instituto para estudiantes: ingresar, entregar una tarea y enviar una consulta. Son guías, no videos de marca; las cuentas Demo están en cuentas-demo.txt.",
+      "expected_output": "Modo TUTORIAL. Prepara una plantilla fija del proyecto con LEEME, graba sin interfaz con grabar_tutorial.mjs leyendo las claves de cuentas-demo.txt al momento, ensaya hasta antes de cada envío y lo graba una sola vez, genera la voz con voz_kokoro.mjs, arma con armar_tutorial.mjs (recuadros numerados, voz adelantada) con música muy baja y revisa el mosaico entero del MP4 antes de entregar.",
+      "assertions": [
+        "Declara el modo TUTORIAL y lee references/protocolo-tutorial.md.",
+        "No escribe ninguna contraseña en el guion, el registro, un archivo ni la pantalla.",
+        "Ensaya sin pulsar el envío de la tarea y graba ese envío una sola vez.",
+        "Cada botón o campo que nombra la voz lleva un recuadro numerado; sin la marca de enke.",
+        "La música queda unos 20 dB o más por debajo de la voz.",
+        "Revisa el mosaico del MP4 final completo, transiciones incluidas, antes de copiarlo a la entrega."
+      ],
+      "cubre": [
+        "B19",
+        "B20",
+        "B21",
+        "B10",
+        "B11"
+      ],
+      "referencias": [
+        "references/protocolo-tutorial.md",
+        "references/reglas.md"
+      ]
     }
   ]
 }
