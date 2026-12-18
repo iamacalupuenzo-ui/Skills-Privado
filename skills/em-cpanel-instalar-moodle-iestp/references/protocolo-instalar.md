@@ -48,7 +48,7 @@ primero uno solo cuando cambia el paquete o el script.
 | 3 | Raíz `<base>/moodle/public`, ea-php84, límites de PHP, `.htaccess` de la carpeta base y bloque de protección en `<base>/moodle/public/.htaccess` |
 | 4 | Colación utf8mb4_unicode_ci e `install.php` por cron; clave del admin al `.env` |
 | 5 | `config.php` (colación, `preventexecpath`, `routerconfigured`), permisos y 0440 |
-| 6 | Tema iestp, color #0f6cbf, bloqueo tras 5 intentos, sin autorregistro y cron de Moodle |
+| 6 | Tema iestp, color #0f6cbf, bloqueo tras 5 intentos, sin autorregistro, hora de Lima (America/Lima), bienvenida de la página de acceso y cron de Moodle |
 | 7 | AutoSSL y pruebas de seguridad (sección 5) |
 
 ## 4. Si algo falla

@@ -221,13 +221,28 @@ if P(5, 'ajustes de config.php, permisos y solo lectura'):
     log('  config.php en solo lectura (0440)')
 
 # 6. Tema, bloqueo de cuentas y cron de Moodle
-if P(6, 'tema iestp, bloqueo tras 5 intentos y cron de Moodle'):
+if P(6, 'tema iestp, bloqueo tras 5 intentos, hora de Lima, bienvenida y cron de Moodle'):
     C = f'{MOODLE}/admin/cli'
     t = c.cron_una_vez(LOGD, 'ajustes',
                        f'{PHP84} {C}/cfg.php --name=theme --set=iestp; {PHP84} {C}/cfg.php --component=theme_iestp --name=brandcolor --set=#0f6cbf; '
                        f'{PHP84} {C}/cfg.php --name=lockoutthreshold --set=5; {PHP84} {C}/cfg.php --name=registerauth --set=; '
                        f'{PHP84} {C}/purge_caches.php; {PHP84} {C}/cfg.php --name=theme; {PHP84} {C}/cfg.php --name=lockoutthreshold')
     log('  ajustes:', ' | '.join(t.strip().splitlines()[-3:]))
+    # Hora de Lima y bienvenida de la página de acceso (sin esto quedan Europa/Londres y el texto de fábrica de Moodle).
+    AJ = r"""<?php define('CLI_SCRIPT', true); require $argv[1].'/config.php';
+set_config('timezone', 'America/Lima');
+set_config('auth_instructions', '<h2 class="h3 mb-3 d-none d-lg-block">Plataforma Virtual del instituto</h2>' . "\n" .
+    '<p>Aquí encuentras tus unidades didácticas, materiales, tareas, notas y asistencia.</p>' . "\n" .
+    '<p class="mb-0">Ingresa con el usuario y la contraseña que te entregó el instituto. Si no la recuerdas, recupérala desde el formulario de acceso.</p>');
+purge_all_caches();
+echo 'AJ|' . get_config('core', 'timezone') . '|' . (get_config('core', 'auth_instructions') ? 'bienvenida' : 'sin bienvenida') . "\n";
+"""
+    c.guardar(LOGD, 'ajustes.php', AJ)
+    try:
+        t = c.cron_una_vez(LOGD, 'ajustes2', f'{PHP84} {LOGD}/ajustes.php {MOODLE}')
+    finally:
+        c.borrar(f'{LOGD}/ajustes.php')
+    log('  hora y bienvenida:', next((x[3:] for x in t.splitlines() if x.startswith('AJ|')), t[-200:]))
     CMD = f'{PHP84} {C}/cron.php >/dev/null 2>&1'
     if not any(x.get('command') == CMD for x in c.api2('Cron', 'listcron')['data']):
         c.api2('Cron', 'add_line', command=CMD, minute='*', hour='*', day='*', month='*', weekday='*')
