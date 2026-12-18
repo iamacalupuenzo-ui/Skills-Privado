@@ -1,5 +1,6 @@
-"""Arma el montaje de una toma del teléfono: tramos casi a velocidad real, fundidos cortos,
-pausas congeladas y la lista de toques convertida a tiempos del montaje.
+"""Arma el montaje de una toma (teléfono o recorrido web): tramos casi a velocidad real,
+fundidos cortos (o ninguno, con "fundido": 0), pausas congeladas y la lista de toques
+convertida a tiempos del montaje.
 
 Uso: python montar_toma.py <montaje.json>
 El JSON (ver templates/montaje.json) define tomas, toques, desfase, fundido, salida y tramos:
@@ -64,8 +65,11 @@ def main(argv=None):
         tp = f",tpad=stop_mode=clone:stop_duration={c}" if c else ""
         f.append(f"[{ent.index(tm)}:v]trim={a}:{b},{BASE},setpts=(PTS-STARTPTS)/{v},fps=60{tp},format=yuv420p,settb=1/60[s{i}]")
     prev = "s0"
-    for i in range(1, len(T)):
-        f.append(f"[{prev}][s{i}]xfade=transition=fade:duration={fundido}:offset={inicio[i]:.4f}[x{i}]"); prev = f"x{i}"
+    if fundido <= 0:  # recorrido: tramos seguidos de la misma toma, sin fundido (solo cambia la velocidad)
+        f.append("".join(f"[s{i}]" for i in range(len(T))) + f"concat=n={len(T)}:v=1:a=0[c]"); prev = "c"
+    else:
+        for i in range(1, len(T)):
+            f.append(f"[{prev}][s{i}]xfade=transition=fade:duration={fundido}:offset={inicio[i]:.4f}[x{i}]"); prev = f"x{i}"
     salida = cfg["salida"]
     subprocess.run(["ffmpeg", "-v", "error", "-y", *sum((["-i", cfg["tomas"][k]] for k in ent), []), "-filter_complex", ";".join(f),
                     "-map", f"[{prev}]", "-c:v", "libx264", "-preset", "slow", "-crf", "14", "-r", "60", "-movflags", "+faststart", salida], check=True)

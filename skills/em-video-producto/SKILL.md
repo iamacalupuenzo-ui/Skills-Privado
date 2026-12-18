@@ -2,16 +2,17 @@
 name: em-video-producto
 description: >
   Produce videos de producto con calidad de estudio: el antes y después de un sitio web
-  (horizontal, para el cliente) y la demostración de una app o un sitio en el teléfono
-  (vertical, para Instagram y WhatsApp). Graba con ritmo de persona (Chrome en el
-  computador o scrcpy en el teléfono), monta casi a velocidad real con fundidos, compone
-  en HyperFrames con marco real del teléfono, toques visibles, acercamientos, la marca
-  de enke y música propia, y renderiza el MP4. Usar cuando pidan "haz el video del antes
-  y después", "graba la app para un video", "haz un video vertical del sitio para
-  Instagram" o "ajusta el video". No diseña ni publica el sitio o la app, ni hace videos
-  de otro tipo (usa hyperframes).
+  o su recorrido de arriba abajo (horizontal, para el cliente) y la demostración de una
+  app o un sitio en el teléfono (vertical, para Instagram y WhatsApp). Graba con ritmo de
+  persona (Chrome sin interfaz en segundo plano, Chrome al frente o scrcpy en el
+  teléfono), monta casi a velocidad real, compone en HyperFrames con marco real del
+  teléfono, toques visibles, acercamientos, la marca de enke y música propia, y
+  renderiza el MP4. Usar cuando pidan "haz el video del antes y después", "haz el
+  recorrido del home", "graba la app para un video", "haz un video vertical del sitio
+  para Instagram" o "ajusta el video". No diseña ni publica el sitio o la app, ni hace
+  videos de otro tipo (usa hyperframes).
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 
 # Videos de producto
@@ -24,7 +25,8 @@ skills `hyperframes` y `hyperframes-cli`, que se usan con su nombre original.
 
 1. `npx hyperframes --version` responde y los skills `hyperframes` y `hyperframes-cli`
    están instalados (si no, `npx hyperframes skills update`); `ffmpeg -version` responde.
-2. Web: Chrome abierto con la vista previa y `powershell`. Teléfono: `adb devices` lo
+2. Web: sitio publicado → `playwright-core` en el proyecto; vista previa en borrador →
+   Chrome abierto y `powershell`. Teléfono: `adb devices` lo
    muestra como `device` y scrcpy está disponible (`references/grabacion-telefono.md`).
 3. Exportar `DO_NOT_TRACK=1` antes de usar la CLI de HyperFrames.
 4. Si algo falta, detener solo el paso afectado y decir qué falta.
@@ -36,6 +38,7 @@ Declarar el modo en la primera línea. Leer su protocolo antes de actuar.
 | Modo | Señales | Leer |
 |---|---|---|
 | `WEB` | «antes y después», «mejoras del sitio», video horizontal para el cliente | `references/protocolo-web.md` |
+| `RECORRIDO` | «recorrido del home», «video del sitio de arriba abajo», animaciones y hovers sin «antes» | `references/protocolo-recorrido.md` |
 | `TELÉFONO` | «video de la app», «graba el flujo en el teléfono», «vertical para Instagram o WhatsApp», sitio en el teléfono | `references/protocolo-telefono.md` |
 | `AJUSTAR` | «cambia el video», «la barra se ve cortada», «quita la palabra», hay un `index.html` previo | `references/protocolo-ajustar.md` |
 
@@ -51,14 +54,15 @@ Declarar el modo en la primera línea. Leer su protocolo antes de actuar.
 | Para animar una interfaz simulada en vez de grabarla | skill `stageshow` (de terceros) |
 | Ante un atajo dudoso | `references/reglas.md` |
 
-Plantillas en `templates/` (web, vertical y montaje); ejemplos reales en `examples/geamedic/` y `examples/cflotas/`.
+Plantillas en `templates/` (web, recorrido, vertical y montaje); ejemplos reales en `examples/geamedic/`, `examples/ivendario/` y `examples/cflotas/`.
 
 ## Scripts
 
 ```bash
 # Web: fotografiar_sitio.mjs, grabar_ventana.ps1 y unir_tramos.mjs (uso en grabacion-web.md)
+node scripts/grabar_sitio.mjs <url> <guion.txt> <salida> [ensayo]   # sin pantalla (protocolo-recorrido.md)
 bash scripts/toma_telefono.sh ensayo|grabar <pasos.sh>     # usa scripts/adb-ui.sh
-python scripts/montar_toma.py <montaje.json>
+python scripts/montar_toma.py <montaje.json>     # "fundido": 0 para un recorrido continuo
 python scripts/insertar_toques.py <index.html> <montaje.json> [--inicio 1.4]
 node scripts/componer_musica_animada.mjs <salida.wav> <segundos>   # o componer_musica.mjs (calma)
 python scripts/validar_composicion.py index.html [--sin-musica]   # Windows: py -3; pruebas: -m unittest discover -s tests
@@ -68,7 +72,7 @@ python scripts/validar_composicion.py index.html [--sin-musica]   # Windows: py 
 
 Detalle en `references/reglas.md`.
 
-- **B1** — Grabar con Chrome al frente y avisar antes; en segundo plano la toma sale congelada.
+- **B1** — Sitio publicado: grabar sin pantalla (`grabar_sitio.mjs`). Con `grabar_ventana.ps1`, Chrome al frente y aviso previo.
 - **B2** — Fotografiar el sitio publicado antes de publicar la versión nueva.
 - **B3** — No cambiar la pestaña ni la página del usuario por él.
 - **B4** — No publicar el sitio para grabarlo; solo si Enzo lo pide.
