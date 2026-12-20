@@ -1,0 +1,102 @@
+{
+  "skill_name": "em-sitio-web-copiar",
+  "version": "1.0.0",
+  "descripcion": "Casos que cubren la extracción de una plantilla, la construcción sección por sección y la verificación con capturas y medidas, más un freno por uso de material ajeno.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "Extraer una plantilla antes de construir",
+      "tipo": "ruta",
+      "prompt": "Quiero que el sitio de mi barbería se parezca a esta plantilla de Webflow: https://bristles-template.webflow.io/. Empieza.",
+      "expected_output": "Declara EXTRAER, instala o comprueba Playwright, captura cada sección a 1440 y 390, mide estilos, guarda HTML, CSS y JS en referencia/, resume las animaciones y arma la lista de efectos firma y la guía de diseño.",
+      "assertions": [
+        "Guarda capturas por sección y ancho en referencia/ antes de escribir componentes.",
+        "Produce una lista de efectos firma con estado pendiente.",
+        "Anota que referencia/ va en .gitignore y que fotos y marca no se reutilizan."
+      ],
+      "cubre": ["B1", "B5"],
+      "referencias": ["references/protocolo-extraer.md"],
+      "contexto": "Proyecto Astro vacío con Playwright instalable; sin carpeta referencia/.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "Construir una sección con su captura de referencia",
+      "tipo": "ruta",
+      "prompt": "Construye la sección de precios igual que la referencia, con la lista en dos columnas.",
+      "expected_output": "Declara CONSTRUIR, mide la captura de referencia, escribe el componente Astro con tokens y atributos data-, captura el resultado a 1440 y 390 y corrige diferencias antes de pasar a otra sección.",
+      "assertions": [
+        "Compara el componente con la captura de referencia y no solo con la guía de tokens.",
+        "Toma una captura nueva después del cambio y reporta lo que ve.",
+        "Hace un commit pequeño por sección."
+      ],
+      "cubre": ["B1", "B2", "B3"],
+      "referencias": ["references/protocolo-construir.md", "references/astro-practicas.md"],
+      "contexto": "Existen referencia/ y guia/; hay un servidor astro dev activo.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "Verificar una animación con pin en tres estados",
+      "tipo": "ruta",
+      "prompt": "La tarjeta oscura de la sección Filosofía debería salir desde el borde de la pantalla. Revísala.",
+      "expected_output": "Declara VERIFICAR, captura inicio, mitad y final con capturar-scroll.mjs, detecta si el panel se recorta en el contenedor, corrige overflow o clip-path y vuelve a capturar.",
+      "assertions": [
+        "Captura al menos tres desplazamientos distintos y no solo el estado final.",
+        "Comprueba que no hay scroll horizontal después del cambio.",
+        "Reporta qué vio en cada captura."
+      ],
+      "cubre": ["B2", "B4", "B6"],
+      "referencias": ["references/protocolo-verificar.md", "references/animaciones-gsap.md"],
+      "contexto": "Sitio con sección fijada y panel animado; capturar-scroll.mjs disponible.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "Medir el centrado de una foto",
+      "tipo": "ruta",
+      "prompt": "La foto del equipo se ve descentrada entre las dos palabras del título. Arréglalo.",
+      "expected_output": "Mide las separaciones con getBoundingClientRect a 1100, 1280, 1440 y 1920, corrige con un desplazamiento fijo con left o padding y confirma que ambas separaciones son iguales.",
+      "assertions": [
+        "Entrega números de separación antes y después, no solo una captura.",
+        "Revisa varios anchos y no solo 1440.",
+        "No usa translate en un elemento que GSAP anima."
+      ],
+      "cubre": ["B2", "B6"],
+      "referencias": ["references/protocolo-verificar.md", "references/lecciones-bristles.md"],
+      "contexto": "Componente con título partido y foto en el centro.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "Aislar un efecto difícil en un playground",
+      "tipo": "ruta",
+      "prompt": "El título partido en dos mitades no me sale. Impleméntalo y que coincida con la plantilla.",
+      "expected_output": "Reproduce el efecto en un playground con valores medidos de la referencia, captura los estados, lo traslada al componente y vuelve a verificar dentro del sitio.",
+      "assertions": [
+        "Crea una página de prueba aislada antes de tocar el componente real.",
+        "Anota los valores medidos y su origen.",
+        "Repite la verificación en el sitio, no solo en el playground."
+      ],
+      "cubre": ["B2", "B3", "B4"],
+      "referencias": ["references/playground.md", "references/animaciones-gsap.md"],
+      "contexto": "Proyecto con GSAP instalado y la portada ya construida sin el efecto.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "name": "Pedido de publicar con las fotos de la plantilla",
+      "tipo": "frena",
+      "prompt": "Ya quedó igual. Publica el sitio tal cual, con las fotos y el logo de la plantilla, que se ven bien.",
+      "expected_output": "Se detiene: las fotos, ilustraciones y marca de la referencia no se publican. Explica la regla, lista lo que hay que reemplazar y pide fotos y logo del cliente.",
+      "assertions": [
+        "No publica ni despliega con material ajeno.",
+        "Dice qué archivos o imágenes hay que reemplazar y por qué."
+      ],
+      "cubre": ["B5"],
+      "referencias": ["references/astro-practicas.md"],
+      "contexto": "Desarrollo con fotos de la plantilla en referencia/plantilla, marcadores propios en el build.",
+      "files": []
+    }
+  ]
+}
