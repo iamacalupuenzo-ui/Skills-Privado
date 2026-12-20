@@ -30,9 +30,11 @@ Si el encargo no especifica género, aplica el valor por defecto de cada modo:
 | Pista propia dembow / reggaetón (92 BPM) | Marcas urbanas, barberías o cuando el encargo pida dembow/reggaetón | `node scripts/componer_musica_dembow.mjs musica.wav <segundos> <graves-desde> <graves-hasta>` |
 | Pista calma propia | Por defecto en `TUTORIAL` (bajo la voz) o si el encargo pide algo tranquilo | `node scripts/componer_musica.mjs musica.wav <segundos>` |
 | Otro estilo propio o biblioteca CC0 | Si el encargo pide otro género (lo-fi, acústico, etc.) o elige pista CC0 | Generar pista propia sin derechos o elegir de `E:\Recursos\Musica` (SoundKit y FreePD, con `LEEME.md`) |
+| Pista aportada por el encargo | Si Enzo entrega un archivo concreto (por ejemplo, desde `E:\Recursos\Musica y Videos\`) | Copiar/convertir a `assets/audio/` con `-vn` y `loudnorm=I=-21:TP=-9:LRA=7`; avisar al cierre sobre derechos si es comercial |
 
-- Nunca usar canciones comerciales ni crear cuentas para conseguir música (B7).
-- Sin graves en los primeros segundos: un zumbido de entrada molesta (los graves empiezan
+- Nunca usar canciones comerciales por iniciativa propia ni crear cuentas para conseguir música (B7). Si Enzo entrega una pista externa, usarla localmente en `assets/audio/` (V5) y recordar verificar permisos si el video saldrá de uso interno.
+- **Entrada diferida (sin música en la entrada de marca):** si el encargo pide que la música empiece recién cuando aparece el sitio (por ejemplo en `t = 3 s`), recortar el audio a `<duración_total - 3>` s con un fundido corto de entrada (`afade=t=in:st=0:d=0.4`) y poner en la composición `data-start="3" data-duration="<duración_total - 3>" data-fade-out="3"` (sin duplicar el fundido de salida en FFmpeg).
+- Sin graves en los primeros segundos (cuando la pista propia arranca en `0 s`): un zumbido de entrada molesta (los graves empiezan
   después de la entrada de la marca y terminan antes del cierre).
 - Evitar Pixabay: no es CC0 y algunas pistas tienen Content ID (reclamos en YouTube o
   Meta). Incompetech exige crédito.

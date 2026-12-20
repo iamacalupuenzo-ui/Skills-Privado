@@ -14,7 +14,7 @@ description: >
   "ajusta el video". No diseña ni publica el sitio o la app, ni hace videos de otro tipo
   (usa hyperframes).
 metadata:
-  version: "2.4.0"
+  version: "2.5.0"
 ---
 
 # Videos de producto

@@ -108,5 +108,8 @@ reales que el script vuelve 60 fps constantes. Lo prefiere Enzo cuando el sitio 
 - Vista por defecto 1424 × 744 con nitidez 1,5×; salida de 1520 px de ancho.
 - `rueda` tarda cerca del doble de lo indicado; el registro trae los tiempos reales.
 - Las pausas estáticas al final (`espera`) se conservan con su duración real en el MP4 (el último cuadro no se recorta a 0,5 s cuando la página deja de repintar).
+- En sitios con `ScrollTrigger` fijado (`pin: true`), si una pestaña arriba cambia el alto de la página sin refrescar `ScrollTrigger`, volver a la pestaña original antes de bajar y terminar `rueda` justo en el `start` del anclaje para evitar rebotes.
+- Si `iratexto` busca una palabra que también existe en el menú superior, usará la primera coincidencia (fuera de vista): medir con Playwright y usar `ir X Y`.
 - Para algo con tiempo propio (carrusel, contador), medir su ciclo antes con un script corto
   de Playwright y esperar un ciclo completo.
+- Al revisar tiras con `ffmpeg` y `tile`, usar alto par en `scale` (por ejemplo `scale=480:250`) para evitar desalineaciones en la grilla.
