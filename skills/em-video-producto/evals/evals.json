@@ -1,6 +1,6 @@
 {
   "skill_name": "em-video-producto",
-  "version": "2.4.0",
+  "version": "2.5.0",
   "descripcion": "Prueba los modos WEB, RECORRIDO, TELÉFONO y AJUSTAR: captura, ritmo humano, montaje, estilo, marca, música sin cuentas y los frenos ante contraseñas reales, huella sin aviso, aceleración y publicación.",
   "evals": [
     {
@@ -321,6 +321,31 @@
         "references/grabacion-web.md"
       ],
       "contexto": "Workspace local con carpeta video/ solicitada explícitamente por el encargo.",
+      "files": []
+    },
+    {
+      "id": 15,
+      "name": "Recorrido con secciones fijadas, pestañas y música diferida",
+      "tipo": "ruta",
+      "prompt": "Haz el recorrido del sitio: tiene pestañas de precios arriba, reseñas fijadas en scroll horizontal y un pie con animación lenta. Ponle la pista E:\\Recursos\\Musica y Videos\\Cancion1.mp3, pero recién cuando empieza a mostrarse la web, no en la entrada.",
+      "expected_output": "Modo RECORRIDO. Mide los ScrollTrigger fijados en el ensayo; al cambiar de pestaña en Precios vuelve a la pestaña original antes de bajar para no desfasar el pin horizontal; baja lento al pie y lo monta a 1,0×; convierte Cancion1.mp3 localmente a assets/audio/ (-vn, loudnorm y fade-in corto) con data-start=3 y data-duration=total-3, sin duplicar el fade-out, y recuerda verificar derechos si se publica.",
+      "assertions": [
+        "Mide el start y recorrido de las secciones fijadas y evita que un cambio de altura arriba desfase el pin.",
+        "Baja lento en la animación destacada del pie y monta ese tramo a 1,0×.",
+        "Convierte la pista aportada a assets/audio/ (sin rutas externas) y la inicia recién cuando aparece la web (data-start=3).",
+        "Avisa al cierre sobre derechos si la pista aportada es comercial."
+      ],
+      "cubre": [
+        "B7",
+        "B10",
+        "B13"
+      ],
+      "referencias": [
+        "references/protocolo-recorrido.md",
+        "references/grabacion-web.md",
+        "references/marca-y-musica.md"
+      ],
+      "contexto": "Sitio con GSAP ScrollTrigger (pin y scrub) y pista de audio local indicada por Enzo.",
       "files": []
     }
   ]
