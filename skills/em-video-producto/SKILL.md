@@ -14,7 +14,7 @@ description: >
   "ajusta el video". No diseña ni publica el sitio o la app, ni hace videos de otro tipo
   (usa hyperframes).
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
 ---
 
 # Videos de producto
@@ -70,7 +70,7 @@ node scripts/armar_tutorial.mjs <video> <plantilla>    # video.json → index.ht
 bash scripts/toma_telefono.sh ensayo|grabar <pasos.sh>     # usa scripts/adb-ui.sh
 python scripts/montar_toma.py <montaje.json>     # "fundido": 0 para un recorrido continuo
 python scripts/insertar_toques.py <index.html> <montaje.json> [--inicio 1.4]
-node scripts/componer_musica_animada.mjs <salida.wav> <segundos>   # o componer_musica.mjs (calma)
+node scripts/componer_musica_animada.mjs <salida.wav> <segundos>   # o componer_musica_dembow.mjs / componer_musica.mjs (calma)
 python scripts/validar_composicion.py index.html [--sin-musica]   # Windows: py -3; pruebas: -m unittest discover -s tests
 ```
 
@@ -95,7 +95,7 @@ Detalle en `references/reglas.md`.
 - **B15** — Modo claro y app reinstalada antes de grabar.
 - **B16** — Marco real del teléfono (Android Studio), del mismo sistema que la app.
 - **B17** — La barra de estado no tiene fondo propio: solo cambia el color de los íconos.
-- **B18** — Proyectos y renders en `E:\` (SSD); `D:\` si falta.
+- **B18** — Proyectos y renders en la ruta del encargo; por defecto en `E:\` (SSD), o `D:\` si falta.
 - **B19–B21** — Tutorial: lo que gasta datos se ensaya sin pulsar y se graba una vez; ninguna clave en pantalla, guion ni archivo; la voz dice lo que se ve y el MP4 se revisa entero.
 
 ## Cierre

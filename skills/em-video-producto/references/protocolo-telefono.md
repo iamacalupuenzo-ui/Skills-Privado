@@ -20,7 +20,7 @@ Reunir, sin preguntar lo que ya esté en la conversación:
 - APK de prueba (o URL del sitio), paquete y actividad (`aapt dump badging` o el `AndroidManifest`).
 - Flujo a mostrar, en orden, con los momentos clave para acercar (campos, validaciones, avisos).
 - Cuenta de demostración (B11) y si hay huella: cuántas veces y cuándo (B12).
-- Carpeta del proyecto en `E:\Videos\<PRODUCTO>` (B18) con `scripts/`, `tomas/`, `edicion/` y `video/`.
+- Carpeta del proyecto: la que indique el encargo o, por defecto, `E:\Videos\<PRODUCTO>` (B18) con `scripts/`, `tomas/`, `edicion/` y `video/`.
 
 ## 2. Preparar el teléfono
 

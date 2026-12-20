@@ -42,7 +42,7 @@ giros de cámara, destellos ni rebotes. Si una animación se nota más que la p�
   cliente, no en una página interna.
 - **Páginas nuevas**: mostrar cómo se llega desde el menú y luego recorrerlas.
 - **Cierre**: logo del cliente y luego **solo los ojitos de enke**. Sin texto.
-- **Música**: pista propia animada, baja, con fundido al final (`marca-y-musica.md`).
+- **Música**: pista propia o CC0 según el estilo del encargo (por defecto animada), a volumen moderado y con fundido al final (`marca-y-musica.md`).
 - Duración orientativa: 60–70 s.
 
 ## Cuidado con el contenido
