@@ -69,7 +69,8 @@ para HyperFrames y extraer el primer cuadro como imagen bajo el video.
 `templates/composicion-recorrido.html`: entrada «ee │ logo», ventana que sube con el
 preloader del sitio, un título de 32 px por sección (Portada, Funciones, Planes,
 Preguntas), cierre con el logo del cliente y luego solo los ojitos. El título entra
-cuando la sección ya llena la vista, no mientras sale la anterior. Música animada a la
-duración exacta. Revisión, render y entrega como en `protocolo-web.md` (pasos 6 y 7),
-con un primer corte para Enzo antes de copiar a `E:\Videos\Entregables`.
+cuando la sección ya llena la vista, no mientras sale la anterior. Música a la duración exacta según el estilo del encargo (por defecto animada, ver
+`marca-y-musica.md`). Revisión, render y entrega como en `protocolo-web.md` (pasos 6 y 7),
+con un primer corte para Enzo antes de copiar a la carpeta de entrega (por defecto
+`E:\Videos\Entregables`, B18).
 Ejemplo real: `examples/ivendario/`.

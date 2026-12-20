@@ -18,7 +18,7 @@ Reunir, sin preguntar lo que ya esté en la conversación:
 - Qué mostrar: secciones que más cambiaron, traducción, páginas nuevas.
 - Logo del cliente (PNG), color de marca, fuente (woff2) y dominio para la barra del navegador.
 - Los ojitos de enke (`E:\Empresa\Logos`) para la entrada «ee │ cliente» y el cierre.
-- Carpeta del proyecto: `E:\Videos\<CLIENTE>\antes-despues` con `assets/` y `tomas/` (B18).
+- Carpeta del proyecto: la que indique el encargo o, por defecto, `E:\Videos\<CLIENTE>\antes-despues` con `assets/` y `tomas/` (B18).
 
 Crear el proyecto con `npx hyperframes init` (skill `hyperframes-cli`) y copiar
 `templates/composicion-web.html` como `index.html`. Copiar `gsap.min.js` a `assets/`.

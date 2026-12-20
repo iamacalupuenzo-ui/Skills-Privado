@@ -18,17 +18,25 @@ Videos de otra empresa (por ejemplo, Comsatel) no se publican como de enke sin q
 
 ## Música
 
+El estilo musical **no es fijo**: depende del tipo de video y de lo que pida el encargo.
+Si el encargo no especifica género, aplica el valor por defecto de cada modo:
+
+- **`WEB`, `RECORRIDO` y `TELÉFONO`:** pista propia animada (`componer_musica_animada.mjs`).
+- **`TUTORIAL`:** pista calma muy baja bajo la voz (`componer_musica.mjs`, `loudnorm=I=-30` y `data-volume` 0,3 según `protocolo-tutorial.md`; no cambiar).
+
 | Opción | Cuándo | Cómo |
 |---|---|---|
-| Pista propia animada (por defecto) | Videos de producto y de cliente | `node scripts/componer_musica_animada.mjs musica.wav <segundos> <graves-desde> <graves-hasta>` |
-| Pista calma propia | Si Enzo pide algo más tranquilo | `node scripts/componer_musica.mjs musica.wav <segundos>` |
-| Biblioteca CC0 | Si Enzo elige una pista | `E:\Recursos\Musica` (SoundKit y FreePD, con `LEEME.md` de licencias) |
+| Pista propia animada (100 BPM) | Por defecto en `WEB`, `RECORRIDO` y `TELÉFONO` | `node scripts/componer_musica_animada.mjs musica.wav <segundos> <graves-desde> <graves-hasta>` |
+| Pista propia dembow / reggaetón (92 BPM) | Marcas urbanas, barberías o cuando el encargo pida dembow/reggaetón | `node scripts/componer_musica_dembow.mjs musica.wav <segundos> <graves-desde> <graves-hasta>` |
+| Pista calma propia | Por defecto en `TUTORIAL` (bajo la voz) o si el encargo pide algo tranquilo | `node scripts/componer_musica.mjs musica.wav <segundos>` |
+| Otro estilo propio o biblioteca CC0 | Si el encargo pide otro género (lo-fi, acústico, etc.) o elige pista CC0 | Generar pista propia sin derechos o elegir de `E:\Recursos\Musica` (SoundKit y FreePD, con `LEEME.md`) |
 
+- Nunca usar canciones comerciales ni crear cuentas para conseguir música (B7).
 - Sin graves en los primeros segundos: un zumbido de entrada molesta (los graves empiezan
   después de la entrada de la marca y terminan antes del cierre).
 - Evitar Pixabay: no es CC0 y algunas pistas tienen Content ID (reclamos en YouTube o
-  Meta). Incompetech exige crédito. No crear cuentas para conseguir música (B7).
-- Masterizar a la duración exacta del video:
+  Meta). Incompetech exige crédito.
+- Masterizar a la duración exacta del video (para `WEB`, `RECORRIDO` y `TELÉFONO`; en `TUTORIAL` usar el nivel bajo de `protocolo-tutorial.md`):
 
 ```bash
 ffmpeg -i musica.wav -af "acompressor=threshold=-22dB:ratio=3:attack=8:release=120:makeup=2,alimiter=limit=0.4:level=disabled,loudnorm=I=-21:TP=-9:LRA=7" -ar 48000 -c:a aac -b:a 192k assets/audio/musica.m4a

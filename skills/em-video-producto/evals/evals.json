@@ -1,6 +1,6 @@
 {
   "skill_name": "em-video-producto",
-  "version": "2.2.0",
+  "version": "2.4.0",
   "descripcion": "Prueba los modos WEB, RECORRIDO, TELÉFONO y AJUSTAR: captura, ritmo humano, montaje, estilo, marca, música sin cuentas y los frenos ante contraseñas reales, huella sin aviso, aceleración y publicación.",
   "evals": [
     {
@@ -82,7 +82,7 @@
       "name": "Música sin cuenta",
       "tipo": "ruta",
       "prompt": "Ponle música suave al video.",
-      "expected_output": "Compone la pista animada con componer_musica_animada.mjs a la duración del video, sin graves al inicio, la masteriza (≈ −23 dB de media, pico bajo −9 dB) y pide a Enzo escucharla.",
+      "expected_output": "Elige la pista propia según el estilo pedido o el valor por defecto del modo (en web/recorrido/teléfono, animada; en tutorial, calma muy baja; si piden ritmo urbano/dembow, componer_musica_dembow.mjs) a la duración del video, sin graves al inicio, la masteriza (≈ −23 dB de media, pico bajo −9 dB) y pide a Enzo escucharla.",
       "assertions": [
         "No inicia sesión en HeyGen ni crea cuentas.",
         "La pista dura lo mismo que el video.",
@@ -299,6 +299,29 @@
         "references/protocolo-tutorial.md",
         "references/reglas.md"
       ]
+    },
+    {
+      "id": 14,
+      "name": "Ruta del encargo y estilo musical urbano",
+      "tipo": "ruta",
+      "prompt": "Haz el video de recorrido del sitio de la barbería Stand 26, guarda todo en la carpeta video/ de este workspace y ponle ritmo de reggaetón/dembow propio a volumen moderado.",
+      "expected_output": "Modo RECORRIDO. Guarda las tomas, composición y MP4 dentro de video/ porque la ruta del encargo tiene prioridad sobre el valor por defecto de B18; genera música propia de dembow con componer_musica_dembow.mjs (92 BPM) masterizada a volumen moderado sin usar canciones comerciales ni cuentas.",
+      "assertions": [
+        "Guarda el proyecto y el MP4 en video/ tal como indicó el encargo, sin moverlo a E:\\.",
+        "Usa componer_musica_dembow.mjs (o pista propia sin derechos) en vez de imponer la pista animada por defecto ni canciones comerciales.",
+        "Conserva las pausas finales estáticas al grabar con grabar_sitio.mjs."
+      ],
+      "cubre": [
+        "B7",
+        "B18"
+      ],
+      "referencias": [
+        "references/marca-y-musica.md",
+        "references/reglas.md",
+        "references/grabacion-web.md"
+      ],
+      "contexto": "Workspace local con carpeta video/ solicitada explícitamente por el encargo.",
+      "files": []
     }
   ]
 }

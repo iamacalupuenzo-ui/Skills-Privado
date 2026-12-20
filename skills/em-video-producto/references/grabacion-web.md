@@ -107,5 +107,6 @@ reales que el script vuelve 60 fps constantes. Lo prefiere Enzo cuando el sitio 
   sincronizarlo después. Decirle a Enzo que el sello se ocultó solo en la grabación.
 - Vista por defecto 1424 × 744 con nitidez 1,5×; salida de 1520 px de ancho.
 - `rueda` tarda cerca del doble de lo indicado; el registro trae los tiempos reales.
+- Las pausas estáticas al final (`espera`) se conservan con su duración real en el MP4 (el último cuadro no se recorta a 0,5 s cuando la página deja de repintar).
 - Para algo con tiempo propio (carrusel, contador), medir su ciclo antes con un script corto
   de Playwright y esperar un ciclo completo.
