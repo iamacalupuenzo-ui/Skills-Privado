@@ -45,7 +45,11 @@
     "hallmark",
     "stageshow",
     "diseno-movil-comsatel",
-    "em-cpanel-instalar-moodle-iestp"
+    "em-cpanel-instalar-moodle-iestp",
+    "flujo-app-movil",
+    "flujo-ds-movil",
+    "orquestador-desarrollo-movil",
+    "verificar-movil"
   ],
   "origen": {
     "em-orquestador-ux": {

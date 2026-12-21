@@ -10,7 +10,7 @@ description: >
   plugin mobile-application-design), no es para web ni Angular (usa orquestador-desarrollo) y no
   gestiona épicas ni Notion.
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
 ---
 
 # Orquestador de desarrollo móvil — Comsatel Flotas
@@ -84,7 +84,7 @@ de ti**: se cumplen igual (B1, B6, B8).
 3. **Construcción.** `flujo-ds-movil` o `flujo-app-movil`. Solo componentes y tokens del sistema; si falta uno, se pregunta.
 4. **Verificación.** `verificar-movil`. Puerta: `flutter analyze` sin hallazgos, pruebas verdes con cifras reales, contraste AA en claro y oscuro, y probado en el emulador con capturas de cada estado.
 5. **Confirmación.** El usuario valida lo visual. Nada se sube sin ese visto bueno.
-6. **Entrega.** Rama `feature/*` desde `origin/develop`. Biblioteca: MR a `develop`, lo fusiona el agente y avisa a César. App: MR a `integration` (DEV) con César como revisor; lo fusiona Enzo y `develop` lo lleva el equipo móvil. Si cambian las dos, la biblioteca se fusiona primero.
+6. **Entrega.** La rama sale de la rama destino. Biblioteca: rama desde `origin/develop` y MR a `develop`, lo fusiona el agente y avisa a César. App: rama desde `origin/integration` y MR a `integration` (DEV) con César como revisor; lo fusiona Enzo, y `develop` lo lleva el equipo móvil. **Nada de la app va a `develop`.** Si cambian las dos, la biblioteca se fusiona primero.
 7. **Versión.** Tras fusionar la biblioteca, el agente crea la etiqueta `flutter-vX.Y.Z` sobre el commit de la fusión; después la app cambia su referencia a esa etiqueta, quita el `pubspec_overrides.yaml` local y vuelve a correr pruebas y compilación.
 8. **Documentación.** README, notas de versión y registro de decisiones al día.
 
@@ -123,11 +123,13 @@ Cuando UX o Enzo revisan lo que construyó Desarrollo, se levanta en local Shell
 | «Subo la app y la biblioteca en el mismo MR» | Son repositorios distintos: dos MR, la biblioteca primero. |
 | «El color se ve bien, lo escribo en hexadecimal» | Se rompe el modo oscuro y el contraste (B4). |
 | «Pongo el APK en el repositorio para que lo prueben» | Pesa cientos de MB y no se versiona (B10). |
+| «Saco la rama de la app desde `develop`, como la biblioteca» | `develop` e `integration` divergen en la app: el MR arrastraría commits ajenos. La rama sale de `origin/integration` (Enzo, 2026-12-20). |
 
 ## Señales de alerta
 
 - La app fija una versión de la biblioteca que no existe como rama ni etiqueta.
 - Un MR de la app se fusiona antes que el de la biblioteca de la que depende.
+- Una rama de la app sacada de `develop`, o un MR de la app con destino `develop`.
 - Texto o íconos con el color escrito a mano, o tamaños de letra fijos que rompen con letra grande.
 - Se afirma que algo funciona en el teléfono sin una captura del emulador.
 

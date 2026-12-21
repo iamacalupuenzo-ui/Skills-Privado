@@ -20,12 +20,12 @@ a resolver.
 
 ## Actualizar a una versión nueva
 
-1. Confirmar que la etiqueta existe en GitLab (la crea César después de fusionar la biblioteca).
+1. Confirmar que la etiqueta existe en GitLab (la crea el agente sobre el commit de la fusión de la biblioteca).
 2. Cambiar el `ref` en `pubspec.yaml`.
 3. `flutter pub get` (ver abajo) y revisar el cambio de `pubspec.lock`: `resolved-ref` debe ser el commit de la etiqueta.
 4. `flutter analyze` y `flutter test`: si la biblioteca cambió una API, aparece aquí.
 5. Probar el recorrido en el emulador (`verificar-movil`).
-6. MR a `develop` con César; la descripción nombra la versión anterior y la nueva.
+6. MR a `integration`, desde una rama que sale de `origin/integration`, con César; la descripción nombra la versión anterior y la nueva. Nunca a `develop`.
 
 ## Resolver `pub get` con credenciales sin escribirlas
 

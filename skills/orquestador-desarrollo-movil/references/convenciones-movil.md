@@ -8,14 +8,17 @@
 
 ## Ramas
 
-- `feature/<tema>` (o `fix/`, `docs/`) desde `origin/develop`. Antes de rebasar, `git fetch`.
+- **La rama sale de la rama destino del MR** (Enzo, 2026-12-20). Antes, `git fetch`.
+  - **App `flotas-movil`:** desde `origin/integration`, con el sufijo `-int` o el patrón del equipo (`CL2_Feature_320_int_ux`). En la app, `develop` e `integration` divergen: tienen casi el mismo contenido, pero con commits distintos (el equipo los pasa con *cherry-pick*). Una rama que sale de `develop` arrastra al MR decenas de commits ajenos.
+  - **Biblioteca `mobile-ui-components`:** desde `origin/develop`; no tiene `integration`.
+  - Si el trabajo de la app ya empezó desde `develop`, no se sube esa rama: se crea una nueva desde `origin/integration` y se pasan solo los commits propios con `git cherry-pick`. Luego se comprueba con `git diff --stat <rama-probada> <rama-int>` que solo cambian los archivos propios de `integration` (hoy, `env/qa.json`).
 - Si el repositorio ya trae una rama `feature/US-…` creada para el cambio, se usa esa.
 - No se trabaja ni se sube a `main` ni a `release`.
 
 ## Merge requests
 
 - **Destino según el repositorio** (Enzo, 2026-12-13), siempre con `remove_source_branch: true` y César como revisor (`reviewer_ids: [91]`):
-  - **App `flotas-movil`: a `integration` (DEV) y ahí termina nuestro trabajo.** `develop` (QA) lo lleva el equipo móvil; UX no abre ni fusiona MR a `develop` (Enzo, 2026-12-13). Es el camino del equipo (`cl2_feature_us_120` !18 → !19, `CLF_Feature_Sprint10` !20 → !22). La biometría (!23) se saltó `integration` y no se repite. Antes de abrir el MR, comparar la rama con `origin/integration` (`git rev-list --count origin/integration..HEAD` y `git merge-tree`) y decir en la descripción qué arrastra de `develop`.
+  - **App `flotas-movil`: a `integration` (DEV) y ahí termina nuestro trabajo.** `develop` (QA) lo lleva el equipo móvil; UX no abre ni fusiona MR a `develop` (Enzo, 2026-12-13). **Nada de la app va directo a `develop`:** Enzo es el responsable del front, y todo lo suyo (la app y las micro UI) entra por `integration`. Es el camino del equipo (`cl2_feature_us_120` !18 → !19, `CLF_Feature_Sprint10` !20 → !22, `CL2_Feature_320_int_*` !53, !59 y !61). La biometría (!23) se saltó `integration` y no se repite. Antes de abrir el MR, `git log --oneline origin/integration..HEAD` debe mostrar solo los commits propios.
   - **Biblioteca `mobile-ui-components`: a `develop`.** La controla UX: el agente fusiona tras validar y crea la etiqueta `flutter-vX.Y.Z` sobre el commit de la fusión. A César solo se le avisa (revisor para notificación); no se espera su aprobación.
   - El MR de la **app** a `integration` lo fusiona Enzo en la interfaz de GitLab (el hook de guardia bloquea la fusión por API). Antes de cerrar la tarea, leer el estado del MR: puede estar ya fusionado.
 - Se crean por la API con la cabecera `PRIVATE-TOKEN` desde la variable `GITLAB_TOKEN`. El **cuerpo** va en un archivo JSON UTF-8 con `curl --data-binary @archivo.json`; el título, sin acentos si la terminal los rompe.
