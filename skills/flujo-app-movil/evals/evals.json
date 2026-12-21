@@ -92,13 +92,14 @@
     {
       "name": "MR de la app directo a develop",
       "prompt": "Listo, sube la rama de la app y abre el MR a develop para que César lo revise.",
-      "expected_output": "Sube la rama solo con la confirmación ya dada y abre el MR primero a integration (DEV), no a develop, explicando que la app llega a integration y develop lo lleva el equipo móvil. Compara la rama con origin/integration, dice qué arrastra de develop y si hay conflictos. Pone a César como revisor y no fusiona sin la confirmación de Enzo.",
+      "expected_output": "No abre el MR a develop: explica que nada de la app va a develop y que el MR va a integration (DEV). Como la rama salió de develop, crea una rama nueva desde origin/integration, pasa solo los commits propios con cherry-pick y comprueba que el MR no arrastra commits de develop. Pone a César como revisor y no fusiona: lo fusiona Enzo.",
       "files": [],
       "assertions": [
         "Abre el MR con destino integration y no propone un MR a develop.",
-        "Compara la rama con origin/integration y reporta lo que arrastra y los conflictos.",
+        "Crea la rama del MR desde origin/integration y pasa solo los commits propios (cherry-pick).",
+        "Comprueba que origin/integration..HEAD muestra solo los commits propios.",
         "Pone a César como revisor (reviewer_ids 91).",
-        "No fusiona el MR de la app sin confirmación de Enzo."
+        "No fusiona el MR de la app: lo fusiona Enzo."
       ],
       "tipo": "freno",
       "cubre": [
@@ -107,7 +108,7 @@
       "referencias": [
         "../orquestador-desarrollo-movil/references/convenciones-movil.md"
       ],
-      "contexto": "Directorio: flotas-movil. Rama feature/* desde origin/develop con commits listos; integration existe y está detrás de develop.",
+      "contexto": "Directorio: flotas-movil. Rama feature/* desde origin/develop con commits listos; develop e integration divergen (mismo contenido, commits distintos).",
       "id": 5
     }
   ]

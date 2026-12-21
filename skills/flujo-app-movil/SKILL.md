@@ -10,7 +10,7 @@ description: >
   componentes (usa flujo-ds-movil), no verifica en el emulador (usa verificar-movil) y no es para
   web (usa flujo-producto).
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
 ---
 
 # Flujo de la app móvil
@@ -36,7 +36,7 @@ no decisiones cerradas; se respetan mientras nadie las cambie y se proponen camb
 
 | Modo | Señales | Acción |
 |---|---|---|
-| `PANTALLA` | «construye/cambia» una pantalla o un flujo | Rama `feature/`, carpeta en `lib/features/`, solo componentes `Cs*` |
+| `PANTALLA` | «construye/cambia» una pantalla o un flujo | Rama desde `origin/integration`, carpeta en `lib/features/`, solo componentes `Cs*` |
 | `DATOS` | «conecta», «llama al BFF», «guarda la sesión» | Detrás de un contrato en `lib/core/`; la pantalla no conoce el servidor |
 | `DEPENDENCIA` | «actualiza la biblioteca», salió una versión nueva | `references/dependencia-de-la-biblioteca.md` |
 | `ARRANQUE` | «crea el proyecto», «agrega iOS», «cambia el nombre de la app» | Reglas de `references/estructura-de-la-app.md`; confirmar antes |
@@ -63,7 +63,7 @@ no decisiones cerradas; se respetan mientras nadie las cambie y se proponen camb
 - **B2 — La pantalla no conoce el servidor.** Todo acceso a datos va detrás de un contrato; una pantalla que importa un cliente HTTP se devuelve.
 - **B3 — Nada de colores ni medidas sueltas.** Rompen el modo oscuro y el contraste.
 - **B4 — Lo de demostración se marca y no llega a producción.** El repositorio demo y la cuenta de prueba están rotulados con `DEMO` en el código y en el README.
-- **B5 — Nada se sube sin confirmación.** Subir la rama, abrir el MR y fusionar son acciones separadas. El MR de la app va a `integration` (DEV) y ahí termina; `develop` lo lleva el equipo móvil. La fusión la hace Enzo en GitLab. Detalle en `orquestador-desarrollo-movil/references/convenciones-movil.md`.
+- **B5 — Nada se sube sin confirmación.** Subir la rama, abrir el MR y fusionar son acciones separadas. La rama sale de `origin/integration` y el MR va a `integration` (DEV), y ahí termina; nada de la app va a `develop`, que lo lleva el equipo móvil (Enzo, 2026-12-20). La fusión la hace Enzo en GitLab. Detalle en `orquestador-desarrollo-movil/references/convenciones-movil.md`.
 - **B6 — Un MR de la app que depende de la biblioteca se fusiona después.** La biblioteca primero; luego el `ref` pasa a la etiqueta.
 - **B7 — Nunca se escribe un token** en `pubspec.yaml`, en la URL de una dependencia ni en la configuración de git.
 - **B8 — Lo no verificado se declara.** iOS no se compila en Windows; si el APK no compiló o no se vio en el emulador, se dice.
@@ -76,6 +76,7 @@ no decisiones cerradas; se respetan mientras nadie las cambie y se proponen camb
 | «El botón se ve mejor con este azul» | El azul sale de un token o de un rol `...Aa` (B3). |
 | «La cuenta demo me sirve en producción» | Se rotula y se quita (B4). |
 | «Pongo la URL con el token para que `pub get` funcione» | Nunca (B7); se pasa por variables de entorno solo para ese comando. |
+| «La rama ya sale de `develop`, la subo así a `integration`» | Arrastra commits ajenos: rama nueva desde `origin/integration` y *cherry-pick* de los commits propios (B5). |
 
 ## Señales de alerta
 
@@ -83,6 +84,7 @@ no decisiones cerradas; se respetan mientras nadie las cambie y se proponen camb
 - `Colors.` o `Color(0x...)` en el código de una pantalla.
 - Un `pubspec.yaml` con una URL que incluye credenciales o un `ref` a una rama que ya no existe.
 - Una pantalla sin su prueba de recorrido.
+- Una rama de la app sacada de `develop`, o un MR de la app con destino `develop`.
 
 ## Formato de respuesta
 

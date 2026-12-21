@@ -19,7 +19,7 @@ Raíz GitLab: `comsatel/development/products/clocator2/apps/` (servidor `project
 
 ## Ramas y quién fusiona
 
-- Trabajo: `feature/*` desde `origin/develop`.
+- Trabajo: la rama sale de la rama destino. App: desde `origin/integration` (sufijo `-int`). Biblioteca: desde `origin/develop`. Nada de la app va a `develop` (Enzo, 2026-12-20).
 - **Biblioteca:** MR a `develop`; la controla UX (Enzo, 2026-12-13): el agente fusiona tras validar y crea la etiqueta. César (`cquevedo`, 91) va como revisor para enterarse.
 - **App:** MR a `integration` (DEV) con César como revisor; lo fusiona Enzo en GitLab. `develop` (QA) lo lleva el equipo móvil. **El agente no fusiona la app.**
 - `develop`, `main` y `release` están protegidas: nadie empuja directo.
