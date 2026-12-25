@@ -17,9 +17,10 @@ Astro) que se ve y se mueve como la referencia, con contenido propio.
 
 1. Leer `references/astro-practicas.md` (pila, estructura, tokens) y
    `references/lecciones-bristles.md` (qué falló la primera vez).
-2. Confirmar la lista de efectos firma de EXTRAER; cada uno tiene dueño y sección.
-3. Crear el proyecto y volcar los tokens a `global.css` antes de la primera sección.
-4. Mostrar a Enzo un plan corto (secciones en orden y efectos firma) si el sitio es nuevo.
+2. Leer `guia/arquitectura.md` (B9): secciones, roles de botón, destinos y pares de color.
+3. Confirmar la lista de efectos firma de EXTRAER; cada uno tiene dueño y sección.
+4. Crear el proyecto y volcar los tokens a `global.css` antes de la primera sección.
+5. Crear el componente de botón con sus tres roles antes de la primera sección (B10).
 
 ## 2. Orden de construcción
 
@@ -39,7 +40,7 @@ Para cada sección, sin saltarse pasos:
    proporciones de la grilla).
 2. Escribir el componente con el HTML semántico y sus estilos.
 3. Añadir los atributos `data-*` de sus animaciones.
-4. Capturar con el script de VERIFICAR a 1440 y 390 y compararla con la referencia.
+4. Capturar a 1440 y 365 y comparar con la referencia; medir la altura con `medir-secciones.mjs`.
 5. Corregir las diferencias visibles. Solo entonces pasar a la siguiente.
 
 Reglas:
@@ -59,6 +60,7 @@ desplaza), aislarlo en una página de prueba antes de integrarlo. Detalle y plan
 - Las fotos de la referencia son provisionales y solo existen en local; el build usa
   marcadores propios. Se anota como pendiente reemplazarlas antes de publicar.
 - Mantener visible el aviso «contenido de ejemplo» mientras haya relleno.
+- Imágenes o video que falten: `references/medios-generados.md`.
 - Logo y firma: si se pide una ilustración o una marca, decidir con Enzo quién la hace
   (otro agente, un diseñador). No improvisar íconos donde se pidieron imágenes.
 

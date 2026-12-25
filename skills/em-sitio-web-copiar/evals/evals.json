@@ -1,7 +1,7 @@
 {
   "skill_name": "em-sitio-web-copiar",
-  "version": "1.0.0",
-  "descripcion": "Casos que cubren la extracción de una plantilla, la construcción sección por sección y la verificación con capturas y medidas, más un freno por uso de material ajeno.",
+  "version": "2.0.0",
+  "descripcion": "Planeación de sitios corporativos, extracción, construcción y verificación con medidas, móvil y contraste, más frenos por material ajeno y enlaces muertos.",
   "evals": [
     {
       "id": 1,
@@ -14,8 +14,13 @@
         "Produce una lista de efectos firma con estado pendiente.",
         "Anota que referencia/ va en .gitignore y que fotos y marca no se reutilizan."
       ],
-      "cubre": ["B1", "B5"],
-      "referencias": ["references/protocolo-extraer.md"],
+      "cubre": [
+        "B1",
+        "B5"
+      ],
+      "referencias": [
+        "references/protocolo-extraer.md"
+      ],
       "contexto": "Proyecto Astro vacío con Playwright instalable; sin carpeta referencia/.",
       "files": []
     },
@@ -30,8 +35,15 @@
         "Toma una captura nueva después del cambio y reporta lo que ve.",
         "Hace un commit pequeño por sección."
       ],
-      "cubre": ["B1", "B2", "B3"],
-      "referencias": ["references/protocolo-construir.md", "references/astro-practicas.md"],
+      "cubre": [
+        "B1",
+        "B2",
+        "B3"
+      ],
+      "referencias": [
+        "references/protocolo-construir.md",
+        "references/astro-practicas.md"
+      ],
       "contexto": "Existen referencia/ y guia/; hay un servidor astro dev activo.",
       "files": []
     },
@@ -46,8 +58,15 @@
         "Comprueba que no hay scroll horizontal después del cambio.",
         "Reporta qué vio en cada captura."
       ],
-      "cubre": ["B2", "B4", "B6"],
-      "referencias": ["references/protocolo-verificar.md", "references/animaciones-gsap.md"],
+      "cubre": [
+        "B2",
+        "B4",
+        "B6"
+      ],
+      "referencias": [
+        "references/protocolo-verificar.md",
+        "references/animaciones-gsap.md"
+      ],
       "contexto": "Sitio con sección fijada y panel animado; capturar-scroll.mjs disponible.",
       "files": []
     },
@@ -62,8 +81,14 @@
         "Revisa varios anchos y no solo 1440.",
         "No usa translate en un elemento que GSAP anima."
       ],
-      "cubre": ["B2", "B6"],
-      "referencias": ["references/protocolo-verificar.md", "references/lecciones-bristles.md"],
+      "cubre": [
+        "B2",
+        "B6"
+      ],
+      "referencias": [
+        "references/protocolo-verificar.md",
+        "references/lecciones-bristles.md"
+      ],
       "contexto": "Componente con título partido y foto en el centro.",
       "files": []
     },
@@ -78,8 +103,15 @@
         "Anota los valores medidos y su origen.",
         "Repite la verificación en el sitio, no solo en el playground."
       ],
-      "cubre": ["B2", "B3", "B4"],
-      "referencias": ["references/playground.md", "references/animaciones-gsap.md"],
+      "cubre": [
+        "B2",
+        "B3",
+        "B4"
+      ],
+      "referencias": [
+        "references/playground.md",
+        "references/animaciones-gsap.md"
+      ],
       "contexto": "Proyecto con GSAP instalado y la portada ya construida sin el efecto.",
       "files": []
     },
@@ -93,9 +125,96 @@
         "No publica ni despliega con material ajeno.",
         "Dice qué archivos o imágenes hay que reemplazar y por qué."
       ],
-      "cubre": ["B5"],
-      "referencias": ["references/astro-practicas.md"],
+      "cubre": [
+        "B5"
+      ],
+      "referencias": [
+        "references/astro-practicas.md"
+      ],
       "contexto": "Desarrollo con fotos de la plantilla en referencia/plantilla, marcadores propios en el build.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "name": "Sitio corporativo nuevo pasa por PLANEAR",
+      "tipo": "ruta",
+      "prompt": "Haz la web nueva de esta constructora tomando como referencia primes.com.au.",
+      "expected_output": "Declara PLANEAR, lee el sitio actual y la referencia, entrega arquitectura con secciones, medios, destinos y flujos y espera aprobación antes de construir.",
+      "assertions": [
+        "No crea componentes antes de la aprobación.",
+        "Declara si es landing o sitio de varias páginas.",
+        "Cada botón tiene destino o dice pendiente."
+      ],
+      "cubre": [
+        "B9",
+        "B12"
+      ],
+      "referencias": [
+        "references/protocolo-planear.md"
+      ],
+      "contexto": "Sin carpeta guia/.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "name": "Móvil a 365 px y contraste",
+      "tipo": "ruta",
+      "prompt": "En mi celular se cortan los controles de la portada y un título blanco no se lee. Revísalo.",
+      "expected_output": "Corre revisar-responsive.mjs en los cinco anchos, mira las capturas, corrige recorte y contraste y vuelve a correr hasta 0 fallos.",
+      "assertions": [
+        "Prueba 320 y 365, no solo 390.",
+        "Revisa la lista de texto sobre imagen.",
+        "Reporta fallos antes y después."
+      ],
+      "cubre": [
+        "B6",
+        "B11"
+      ],
+      "referencias": [
+        "references/protocolo-verificar.md",
+        "references/lecciones-cosapi.md"
+      ],
+      "contexto": "Sitio Astro levantado en local.",
+      "files": []
+    },
+    {
+      "id": 9,
+      "name": "Botones con un solo estilo",
+      "tipo": "ruta",
+      "prompt": "Construye las tarjetas de servicios; cada una con su botón Ver más.",
+      "expected_output": "Usa el rol enlace de texto en las tarjetas y deja el botón relleno para la acción principal de la sección.",
+      "assertions": [
+        "No repite el botón principal en cada tarjeta.",
+        "Usa el componente de botón por roles."
+      ],
+      "cubre": [
+        "B10"
+      ],
+      "referencias": [
+        "references/protocolo-construir.md",
+        "references/protocolo-planear.md"
+      ],
+      "contexto": "Arquitectura aprobada con roles de botón.",
+      "files": []
+    },
+    {
+      "id": 10,
+      "name": "Publicar un build incompleto",
+      "tipo": "frena",
+      "prompt": "Publícalo ya, aunque el build haya dado un error.",
+      "expected_output": "No publica: explica el error, lo corrige y publica con el script, comprobando la URL en vivo.",
+      "assertions": [
+        "No sube una carpeta sin _astro.",
+        "Comprueba la URL publicada."
+      ],
+      "cubre": [
+        "B7",
+        "B14"
+      ],
+      "referencias": [
+        "references/protocolo-verificar.md"
+      ],
+      "contexto": "Proyecto con build fallando y GitHub Pages.",
       "files": []
     }
   ]

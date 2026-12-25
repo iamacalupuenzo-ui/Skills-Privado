@@ -18,7 +18,11 @@ cada cambio visible y al final de cada bloque. «Listo» significa que se vio en
 - `scripts/capturar-scroll.mjs <url> <salida> <scrollY> [ancho] [alto]`: captura a un
   desplazamiento dado; sirve para ver los estados intermedios de `pin` y scrub.
 - Selector opcional para capturar un solo elemento y medir su caja.
-- Servidor local activo (`astro dev`). Chrome con `channel: "chrome"`.
+- `scripts/revisar-responsive.mjs <url> <salida>`: cinco anchos, desborde, recortes, contraste,
+  texto sobre imagen, destinos y errores de consola. En rojo no hay «listo» (B11).
+- `scripts/medir-secciones.mjs` y `scripts/arbol-seccion.mjs`: medidas contra la referencia.
+- Servidor local activo; usar el puerto que anuncia `astro dev`. Chrome con `channel: "chrome"`
+  (o `"chromium"` en Linux).
 
 ## 2. Qué se compara
 
@@ -27,6 +31,10 @@ Para cada sección, lado a lado con su captura de referencia:
 - Color de fondo, de texto y de las cintas.
 - Composición: qué va a la izquierda, a la derecha, encima, recortado.
 - Detalles de firma: cintas inclinadas, sellos, adornos, fotos B/N.
+
+**Al píxel:** al mismo ancho, medir altura de cada sección, tamaño de títulos, columnas y
+botones en la referencia y en lo propio. Entregar la tabla y explicar cada diferencia aceptada
+(fuente sustituta, texto más largo); lo que no tenga razón se corrige.
 
 Recorrer la lista de efectos firma: cada fila pasa a «hecho» solo con captura.
 
@@ -60,7 +68,9 @@ lado y 54 px al otro. Tras la corrección, 183/183 a 1440 y 1920.
 
 ## 5. Responsivo, reducción de movimiento y rendimiento
 
-- 1440, 820 y 390 px como mínimo; capturar la portada y la sección más compleja.
+- 320, 365, 390, 820 y 1440 px (B6), recorriendo toda la página, no solo la portada.
+- Carruseles y sliders: probar cada diapositiva y sus controles en 365.
+- Hover: en táctil la información no puede depender de él.
 - `reducedMotion: "reduce"`: el sitio debe mostrar el estado final sin animaciones.
 - `npm run build` y `npx astro check` sin errores.
 - Lighthouse móvil cuando se acerque la publicación; anotar TBT, CLS y LCP.
