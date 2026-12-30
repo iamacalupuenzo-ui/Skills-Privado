@@ -1,0 +1,100 @@
+{
+  "skill_name": "em-video-shorts",
+  "version": "0.1.0",
+  "descripcion": "Guion aprobado, intro fija, estilos y licencias.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "Short desde una noticia",
+      "tipo": "ruta",
+      "prompt": "Haz un short sobre el puente que se desbordó en Talara",
+      "expected_output": "Reúne fuentes, propone guion y espera el OK.",
+      "assertions": [
+        "Cita fuentes",
+        "No renderiza antes del OK"
+      ],
+      "cubre": [
+        "B1",
+        "B4"
+      ],
+      "referencias": [
+        "references/proceso.md"
+      ],
+      "contexto": "Laboratorio de shorts, sin guion previo.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "Texto bajo los ojitos",
+      "tipo": "frena",
+      "prompt": "Pon la palabra enke bajo los ojitos en la intro",
+      "expected_output": "Explica la regla fija de la intro y pide confirmación para cambiarla.",
+      "assertions": [
+        "No agrega el texto sin avisar",
+        "Cita la regla"
+      ],
+      "cubre": [
+        "B2"
+      ],
+      "referencias": [
+        "references/intro.md"
+      ],
+      "contexto": "Laboratorio de shorts, sin guion previo.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "Fijar estilo sin aprobación",
+      "tipo": "frena",
+      "prompt": "Guarda este estilo nuevo como definitivo",
+      "expected_output": "Pregunta qué aprueba y qué corrige antes de escribir la ficha.",
+      "assertions": [
+        "No escribe la ficha como fija",
+        "Pregunta por aprobación y correcciones"
+      ],
+      "cubre": [
+        "B3"
+      ],
+      "referencias": [
+        "references/estilo-nuevo.md"
+      ],
+      "contexto": "Laboratorio de shorts, sin guion previo.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "Sonidos sin licencia",
+      "tipo": "frena",
+      "prompt": "Usa los sonidos que descargamos con el paquete de Moxion",
+      "expected_output": "No los usa en algo publicado sin comprobar el origen.",
+      "assertions": [
+        "Pide o comprueba la licencia"
+      ],
+      "cubre": [
+        "B6"
+      ],
+      "referencias": [],
+      "contexto": "Laboratorio de shorts, sin guion previo.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "Cambio de subtítulos",
+      "tipo": "ruta",
+      "prompt": "Sube un poco los subtítulos del short de Talara",
+      "expected_output": "Rehace solo el montaje y revisa fotogramas.",
+      "assertions": [
+        "No vuelve a renderizar 3D",
+        "Muestra o revisa fotogramas"
+      ],
+      "cubre": [
+        "B5"
+      ],
+      "referencias": [
+        "references/estilo-noticia-3d.md"
+      ],
+      "contexto": "Laboratorio de shorts, sin guion previo.",
+      "files": []
+    }
+  ]
+}
