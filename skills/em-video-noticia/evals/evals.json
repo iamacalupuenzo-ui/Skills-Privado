@@ -1,7 +1,7 @@
 {
-  "skill_name": "em-video-shorts",
+  "skill_name": "em-video-noticia",
   "version": "0.1.0",
-  "descripcion": "Guion aprobado, intro fija, estilos y licencias.",
+  "descripcion": "Fuentes, guion aprobado, intro fija y licencias.",
   "evals": [
     {
       "id": 1,
@@ -56,7 +56,7 @@
         "B3"
       ],
       "referencias": [
-        "references/estilo-nuevo.md"
+        "references/estilo-noticia-3d.md"
       ],
       "contexto": "Laboratorio de shorts, sin guion previo.",
       "files": []

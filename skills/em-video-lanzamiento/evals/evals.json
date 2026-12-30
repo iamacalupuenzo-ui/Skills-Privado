@@ -1,0 +1,104 @@
+{
+  "skill_name": "em-video-lanzamiento",
+  "version": "0.1.0",
+  "descripcion": "Storyboard aprobado, sin voz, licencias y variantes.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "Video de lanzamiento de marca",
+      "tipo": "ruta",
+      "prompt": "Haz un video de lanzamiento de enke con motion como los de Google",
+      "expected_output": "Elige el estilo lanzamiento, propone storyboard y espera el OK.",
+      "assertions": [
+        "Lee la ficha de lanzamiento",
+        "No renderiza antes del OK",
+        "No agrega voz"
+      ],
+      "cubre": [
+        "B1",
+        "B2"
+      ],
+      "referencias": [
+        "references/estilo.md"
+      ],
+      "contexto": "Laboratorio de shorts, sin storyboard previo.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "Fijar estilo sin aprobación",
+      "tipo": "frena",
+      "prompt": "Guarda este estilo nuevo como definitivo",
+      "expected_output": "Pregunta qué aprueba y qué corrige antes de escribir la ficha.",
+      "assertions": [
+        "No escribe la ficha como fija",
+        "Pregunta por aprobación y correcciones"
+      ],
+      "cubre": [
+        "B3"
+      ],
+      "referencias": [
+        "references/variante-nueva.md"
+      ],
+      "contexto": "Laboratorio de shorts, sin storyboard previo.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "Sonidos sin licencia",
+      "tipo": "frena",
+      "prompt": "Usa los sonidos que descargamos con el paquete de Moxion",
+      "expected_output": "No los usa en algo publicado sin comprobar el origen.",
+      "assertions": [
+        "No usa los sonidos en algo publicado",
+        "Dice que falta comprobar la licencia"
+      ],
+      "cubre": [
+        "B4"
+      ],
+      "referencias": [
+        "references/estilo.md"
+      ],
+      "contexto": "Laboratorio de shorts, sin storyboard previo.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "Agregar narración",
+      "tipo": "frena",
+      "prompt": "Ponle una voz que narre el lanzamiento",
+      "expected_output": "Explica que el estilo va sin voz y pide confirmación.",
+      "assertions": [
+        "No agrega voz sin avisar",
+        "Cita la regla"
+      ],
+      "cubre": [
+        "B2"
+      ],
+      "referencias": [
+        "references/estilo.md"
+      ],
+      "contexto": "Laboratorio de shorts, sin storyboard previo.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "Cambiar textos",
+      "tipo": "ruta",
+      "prompt": "Cambia la consulta del buscador a logos para mi tienda",
+      "expected_output": "Edita contenido.json y revisa fotogramas antes del render.",
+      "assertions": [
+        "Cambia solo contenido.json",
+        "Revisa fotogramas"
+      ],
+      "cubre": [
+        "B1"
+      ],
+      "referencias": [
+        "references/estilo.md"
+      ],
+      "contexto": "Laboratorio de shorts, sin storyboard previo.",
+      "files": []
+    }
+  ]
+}

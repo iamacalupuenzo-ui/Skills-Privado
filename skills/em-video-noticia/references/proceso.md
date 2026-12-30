@@ -2,7 +2,7 @@
 
 1. **Tema y fuentes.** Reunir noticias, fotos y datos; anotar la fuente de cada dato.
 2. **Guion o storyboard.** Frases cortas por escena, con duración. Esperar el OK de Enzo.
-3. **Voz.** Generar varias tomas y revisar en el texto ñ, tildes y comas. Publicar las
+3. **Voz** (si la ficha lleva voz). Generar varias tomas y revisar en el texto ñ, tildes y comas. Publicar las
    muestras donde Enzo pueda escucharlas si está fuera de la computadora.
 4. **Imagen.** Según la ficha. Antes de un render largo, sacar fotogramas de cada escena y
    un aproximado del tiempo.
