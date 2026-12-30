@@ -7,7 +7,7 @@ description: >
   videos de lanzamiento de marca (usa em-video-lanzamiento), no graba sitios ni apps (usa
   em-video-producto) ni publica en redes.
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
 ---
 
 # Short de noticia explicada en 3D

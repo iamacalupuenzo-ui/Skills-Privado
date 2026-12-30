@@ -21,8 +21,8 @@ Fondo negro, ojitos blancos (`references/intro.md`).
 - Etiquetas: punto azul #183EEB, línea que crece y caja blanca con texto oscuro, peso 600.
   Máximo dos a la vez.
 - Titular de apertura: cajas blancas con texto oscuro, peso 700.
-- Subtítulo: blanco, 38 px sobre 720, borde negro suave (2 px, 67 %) y sombra, centrado
-  cerca del 77 % de la altura.
+- Subtítulo: blanco, 30 px sobre 720, borde negro suave (2 px, 67 %) y sombra, centrado
+  cerca del 83 % de la altura (como los reels de Yape; la interfaz de la red puede tapar la parte baja).
 
 ## Voz y sonido
 - Qwen3-TTS VoiceDesign, local: narrador masculino sereno, español latinoamericano con
@@ -30,7 +30,7 @@ Fondo negro, ojitos blancos (`references/intro.md`).
 - Música CC0 (FreePD), baja y atenuada bajo la voz; agua y derrumbe sintetizados.
 
 ## Corregido por Enzo
-- Subtítulos a 48 px al 72 % se veían grandes: más chicos y un poco más abajo.
+- Subtítulos a 48 px al 72 % y luego a 38 px al 77 % se veían grandes: pequeños, abajo y legibles.
 - Sin avisos arriba tipo «Recreación animada».
 - Verificar con fotos y noticias todo lo que se cayó antes de modelar.
 
