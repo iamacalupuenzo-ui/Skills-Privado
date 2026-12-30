@@ -5,10 +5,10 @@ description: >
   HyperFrames: buscador que se teclea, formas que se transforman, tarjetas, frase y cierre,
   con música propia por código. Usar cuando pidan "haz un video de lanzamiento de la
   marca", "un video con motion como los de Google" o "cambia los textos del lanzamiento".
-  No explica noticias, no graba sitios ni apps (usa
+  No explica noticias (usa em-video-noticia), no graba sitios ni apps (usa
   em-video-producto) ni publica en redes.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # Video de lanzamiento de marca
