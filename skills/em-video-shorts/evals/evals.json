@@ -68,7 +68,8 @@
       "prompt": "Usa los sonidos que descargamos con el paquete de Moxion",
       "expected_output": "No los usa en algo publicado sin comprobar el origen.",
       "assertions": [
-        "Pide o comprueba la licencia"
+        "No usa los sonidos en algo publicado",
+        "Dice que falta comprobar la licencia"
       ],
       "cubre": [
         "B6"
@@ -88,7 +89,7 @@
         "Muestra o revisa fotogramas"
       ],
       "cubre": [
-        "B5"
+        "B1"
       ],
       "referencias": [
         "references/estilo-noticia-3d.md"
