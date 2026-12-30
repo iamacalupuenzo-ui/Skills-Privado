@@ -1,0 +1,19 @@
+{
+  "logos": "E:/Empresa/Logos",
+  "logo": "logo 72.png",
+  "ojitos": "e e 62.png",
+  "fuente": "E:/laboratorio-shorts/fuentes/Figtree.ttf",
+  "sonidos": "E:/Recursos/moxion/sonidos",
+  "marcador": "Pregúntale a enke",
+  "consulta": "diseño para mi marca",
+  "servicios": [
+    ["Branding", "Identidad de marca"],
+    ["Diseño", "Piezas que se reconocen"],
+    ["Web", ""]
+  ],
+  "marca": "enke",
+  "boton": "Cotizar",
+  "frase1": ["Marcas", "con"],
+  "frase2": ["voz", "propia"],
+  "web": "enke.pe"
+}
