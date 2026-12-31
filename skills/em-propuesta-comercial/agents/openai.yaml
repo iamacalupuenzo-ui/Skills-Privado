@@ -1,0 +1,4 @@
+interface:
+  display_name: "Propuesta comercial enke"
+  short_description: "Cotiza un pedido y entrega el PDF A4 con el mensaje de envío"
+  default_prompt: "Usa $em-propuesta-comercial para preparar la propuesta de un cliente: alcance, precio, condiciones, PDF y mensaje."

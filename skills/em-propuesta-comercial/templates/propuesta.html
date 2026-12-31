@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>@@TITULO_DOC@@</title><style>
+@font-face{font-family:S;src:url(data:font/ttf;base64,@@FUENTE@@);font-weight:400 700}
+@page{size:210mm 297mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font:400 9.75pt/5mm S,sans-serif;color:#23263F;background:#E7E9EC}
+.h{position:relative;width:210mm;height:297mm;background:#fff;overflow:hidden;break-after:page;margin:0 auto}
+.h:last-of-type{break-after:auto}
+@media screen{.h{margin:8mm auto}}
+.cab{position:absolute;left:20mm;right:20mm;top:15mm;height:10mm;display:flex;justify-content:space-between;align-items:center;font-size:8pt;color:#5B607A}
+.cab img{height:6mm;display:block;max-width:60mm;object-fit:contain}
+.pie{position:absolute;left:20mm;right:20mm;bottom:12mm;height:8mm;border-top:.25mm solid #D5D9E2;display:flex;justify-content:space-between;align-items:flex-end;font-size:8pt;line-height:4mm;color:#5B607A}
+.c{position:absolute;left:20mm;right:20mm;top:40mm;bottom:28mm}
+h2{font-size:25pt;line-height:10mm;font-weight:600;letter-spacing:-.02em;color:#00024F;width:150mm;margin-bottom:5mm;text-wrap:balance}
+.in{font-size:11.5pt;line-height:6mm;width:145mm;min-height:12mm;margin-bottom:8mm;color:#40445F}
+.f{display:grid;grid-template-columns:40mm 125mm;column-gap:5mm;border-top:.25mm solid #D5D9E2;padding:5mm 0}
+.c>.f:last-child{padding-bottom:0}
+.f>h3{font-size:9.75pt;line-height:5mm;font-weight:600;color:#183EEB}
+b{font-weight:600;color:#00024F}
+.l{list-style:none}.l li{padding-bottom:2.5mm}.l li:last-child{padding:0}
+.d{display:grid;grid-template-columns:1fr 1fr;column-gap:5mm;row-gap:2.5mm}
+table{width:100%;border-collapse:collapse;margin-bottom:5mm}p,li{text-wrap:pretty}
+td,th{padding:2.5mm 0;text-align:left;vertical-align:top;font-weight:400;border-bottom:.25mm solid #D5D9E2}
+th{font-weight:600;color:#00024F;border-color:#00024F}
+td:last-child,th:last-child{text-align:right;white-space:nowrap;width:32mm}
+.pt .foto{position:absolute;inset:40mm 0 auto 0;height:127mm;background-size:cover;background-position:center}
+.pt .sinfoto{background:#00024F url(@@OJITOS@@) center/90mm no-repeat}
+.pt .az{position:absolute;left:0;right:0;top:167mm;bottom:0;background:#183EEB;color:#fff;padding:18mm 20mm 15mm;display:flex;flex-direction:column}
+.pt h1{width:160mm;font-size:37pt;line-height:14mm;font-weight:600;letter-spacing:-.025em;text-wrap:balance}
+.pt .s{width:120mm;font-size:13pt;line-height:7mm;margin-top:7mm}
+.pt .m{margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);column-gap:5mm;border-top:.25mm solid #ffffff80;padding-top:4mm;font-size:9pt;line-height:5mm}
+.m span{display:block}.m strong{font-weight:600}
+.cliente{font-size:13pt;font-weight:600;color:#00024F}
+.pasos{display:grid;grid-template-columns:repeat(4,1fr);column-gap:5mm}
+.pasos b{display:block}
+.bo{max-width:100%;max-height:105mm;border:.25mm solid #D5D9E2;border-radius:2mm;display:block}
+.nota{font-size:8pt;margin-top:2mm;color:#5B607A}
+.tot{border-top:.5mm solid #00024F;color:#00024F;font-weight:600;display:grid;grid-template-columns:1fr auto;align-items:center;height:18mm;margin:0 0 8mm;font-size:11.5pt}
+.tot strong{font-size:23pt;font-weight:600;font-variant-numeric:tabular-nums}
+.fi{display:grid;grid-template-columns:1fr 1fr;column-gap:10mm;margin-top:7mm}
+.fi h3{font-size:11.5pt;font-weight:600;color:#00024F;margin-bottom:25mm}
+.fi div p{position:relative;border-top:.25mm solid #00024F;padding:1.5mm 0 8mm;font-size:8.5pt;color:#5B607A}
+.fi i{position:absolute;left:0;bottom:100%;margin-bottom:1mm;font-style:normal;font-size:9.75pt;color:#00024F}
+.fm{position:absolute;left:0;bottom:100%;margin-bottom:-1mm;max-width:62mm;max-height:24mm;display:block}
+</style></head><body>
+@@PAGINAS@@
+<script>
+addEventListener('load',()=>document.fonts.ready.then(()=>{
+  const mal=[];
+  document.querySelectorAll('.c').forEach((c,i)=>{const u=c.lastElementChild;if(u&&u.getBoundingClientRect().bottom>c.getBoundingClientRect().bottom+1)mal.push(i+2)});
+  const s=document.querySelector('.pt .s'),m=document.querySelector('.pt .m');
+  if(s.getBoundingClientRect().bottom>m.getBoundingClientRect().top-4)mal.push(1);
+  document.body.setAttribute('data-desborde','['+mal.join(',')+']');
+}));
+</script>
+</body></html>

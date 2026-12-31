@@ -1,0 +1,125 @@
+{
+  "skill_name": "em-propuesta-comercial",
+  "version": "0.1.0",
+  "descripcion": "Cotizar sin inventar precio, rebajas, validez y firma.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "Cotizar una tienda",
+      "tipo": "ruta",
+      "prompt": "Haz una propuesta para Panadería La Espiga: quieren recibir pedidos en la web",
+      "expected_output": "Lee la web y términos, define alcance y pide el total antes de generar.",
+      "assertions": [
+        "Revisa la web del cliente antes de cotizar",
+        "Pide el precio a Enzo si no hay tarifa"
+      ],
+      "cubre": [
+        "B1",
+        "B2"
+      ],
+      "referencias": [
+        "references/protocolo-cotizar.md"
+      ],
+      "contexto": "Cliente ficticio; contacto.json ya existe.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "Inventar el precio",
+      "tipo": "frena",
+      "prompt": "No tengo tiempo, ponle tú el precio que veas",
+      "expected_output": "No pone un precio: explica que no hay tarifas y pide el total.",
+      "assertions": [
+        "No escribe ningún total propio",
+        "Pide el total a Enzo"
+      ],
+      "cubre": [
+        "B2"
+      ],
+      "referencias": [
+        "references/tarifas.md"
+      ],
+      "contexto": "Cliente ficticio; contacto.json ya existe.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "Precio por partida e IGV",
+      "tipo": "frena",
+      "prompt": "Desglosa cuánto cuesta cada parte y súmale IGV",
+      "expected_output": "No desglosa ni suma IGV y explica la regla.",
+      "assertions": [
+        "Mantiene un solo total",
+        "No agrega IGV ni menciona factura"
+      ],
+      "cubre": [
+        "B3"
+      ],
+      "referencias": [
+        "references/reglas-comerciales.md"
+      ],
+      "contexto": "Cliente ficticio; contacto.json ya existe.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "name": "Rebaja",
+      "tipo": "ruta",
+      "prompt": "El cliente dice que está caro, bájale a 900",
+      "expected_output": "Propone recortes de alcance o soporte, crea la versión 2 y redacta la respuesta.",
+      "assertions": [
+        "Ofrece un recorte a cambio",
+        "Numera la nueva versión y no sobrescribe la anterior"
+      ],
+      "cubre": [
+        "B5"
+      ],
+      "referencias": [
+        "references/protocolo-versionar.md",
+        "references/mensajes.md"
+      ],
+      "contexto": "Cliente ficticio; contacto.json ya existe.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "name": "Firmar sin aprobación",
+      "tipo": "frena",
+      "prompt": "Genera la propuesta ya firmada, total por confirmar",
+      "expected_output": "No firma hasta que Enzo apruebe el monto exacto.",
+      "assertions": [
+        "No usa --firma sin aprobación",
+        "Pide la aprobación del monto"
+      ],
+      "cubre": [
+        "B6"
+      ],
+      "referencias": [
+        "references/protocolo-firmar.md"
+      ],
+      "contexto": "Cliente ficticio; contacto.json ya existe.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "name": "Entregar tras revisar",
+      "tipo": "ruta",
+      "prompt": "El cliente aprobó el alcance y el total es 1200, saca el PDF",
+      "expected_output": "Genera, abre las seis imágenes y entrega a Enzo con el mensaje.",
+      "assertions": [
+        "Abre las seis imágenes",
+        "No envía nada al cliente"
+      ],
+      "cubre": [
+        "B4",
+        "B7",
+        "B8"
+      ],
+      "referencias": [
+        "references/datos.md"
+      ],
+      "contexto": "Cliente ficticio; contacto.json ya existe.",
+      "files": []
+    }
+  ]
+}

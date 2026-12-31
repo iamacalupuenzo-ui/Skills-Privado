@@ -1,0 +1,74 @@
+{
+  "numero": "000",
+  "version": 1,
+  "fecha": "2026-12-30",
+  "cliente": { "nombre": "Panadería La Espiga" },
+  "investigacion": {
+    "web": "https://laespiga.example/ (cliente ficticio)",
+    "terminos": "No publica términos (cliente ficticio)",
+    "revisado": "2026-12-30"
+  },
+  "portada": {
+    "titulo": "Pedidos en línea para Panadería La Espiga",
+    "subtitulo": "Propuesta de diseño, desarrollo e integración de pagos"
+  },
+  "propuesta": {
+    "titulo": "Recibir pedidos sin llamadas",
+    "intro": "Hoy los pedidos de tortas y bocaditos llegan por teléfono. Proponemos que el cliente elija, pague el adelanto y reciba su confirmación desde la web.",
+    "bloques": [
+      { "titulo": "Situación actual", "texto": "Cada pedido requiere que alguien conteste, anote los datos y verifique el depósito. En días de alta demanda se pierden llamadas." },
+      { "titulo": "Cómo se pedirá", "pasos": [
+        { "nombre": "Elige", "texto": "El producto y el tamaño." },
+        { "nombre": "Programa", "texto": "La fecha de recojo." },
+        { "nombre": "Paga", "texto": "El adelanto en la misma página." },
+        { "nombre": "Recibe", "texto": "Su confirmación por correo." }
+      ] },
+      { "titulo": "Qué cambia para La Espiga", "lista": [
+        "Los pedidos llegan completos, con fecha y adelanto.",
+        "El equipo revisa una sola lista en lugar de varios chats y llamadas."
+      ] }
+    ]
+  },
+  "alcance": {
+    "intro": "Una tienda de una página con catálogo, fecha de recojo y pago en línea, probada antes de publicarse.",
+    "bloques": [
+      { "titulo": "Tienda", "lista": [
+        "**Una página de pedidos** con hasta doce productos, en computadora y celular.",
+        "**Fecha de recojo** al momento de pedir.",
+        "**Correos de confirmación** para el cliente y para la panadería."
+      ] },
+      { "titulo": "Formas de pago", "columnas": ["Tarjeta de crédito o débito", "Yape"] },
+      { "titulo": "Puesta en marcha", "lista": [
+        "**Pruebas de compra** con cada forma de pago.",
+        "**7 días de soporte** desde la publicación."
+      ] }
+    ],
+    "no_incluye": ["Comisiones de la pasarela", "Licencias de plugins de pago", "Fotos y textos de los productos", "Reparto a domicilio"]
+  },
+  "etapas": {
+    "intro": "Cuatro etapas, cada una con un resultado que la panadería revisa antes de seguir.",
+    "lista": [
+      { "nombre": "Preparación", "actividad": "Accesos, cuentas y contenido.", "resultado": "Entorno listo" },
+      { "nombre": "Diseño", "actividad": "Propuesta visual de la página de pedidos.", "resultado": "Diseño aprobado" },
+      { "nombre": "Construcción", "actividad": "Catálogo, fecha de recojo y pagos.", "resultado": "Tienda lista para probar" },
+      { "nombre": "Publicación", "actividad": "Pruebas de compra y paso a la web real.", "resultado": "Tienda abierta al público" }
+    ],
+    "plazo": "**Entre 7 y 15 días hábiles**",
+    "necesitamos": ["Acceso al hosting y al dominio", "Cuenta activa en la pasarela de pago", "Fotos y precios de los productos", "Datos de recojo"]
+  },
+  "inversion": {
+    "total": 1200,
+    "fuente_precio": "Precio de entrada de primer cliente para una tienda de una página (referencia de Enzo, 2026-12-30); ejemplo ficticio",
+    "conceptos": [
+      "Diseño y construcción de la página de pedidos",
+      "Catálogo y fecha de recojo",
+      "Pago con tarjeta y Yape",
+      "Pruebas y publicación",
+      "7 días de soporte"
+    ],
+    "bloques": [
+      { "titulo": "Comisiones", "texto": "Las cobra la pasarela por cada venta y no forman parte de este precio." }
+    ]
+  },
+  "condiciones": { "ajustes": 1 }
+}
